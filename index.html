@@ -1,22 +1,291 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NIM của 27 ngân hàng Việt Nam, 2018–2023</title><meta name="description" content="Nghiên cứu các yếu tố quyết định biên lãi ròng (NIM) của 27 ngân hàng thương mại cổ phần Việt Nam, 2018–2023: bản trình bày cuộn, báo cáo, dữ liệu và mã ước lượng lại.">
-<style>:root{--bg:#0b1220;--card:#15203a;--ink:#e8eef9;--mut:#8b9bb8;--line:#26334f;--a:#2dd4bf;--b:#f5a524}@media(prefers-color-scheme:light){:root{--bg:#f6f3ec;--card:#fffdf8;--ink:#14213d;--mut:#5d6b86;--line:#d9d2c0;--a:#0d9488;--b:#d97706}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans",sans-serif;line-height:1.55}
-main{max-width:980px;margin:0 auto;padding:9vh 20px 60px}.eye{color:var(--a);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
-h1{font-size:clamp(30px,5vw,56px);line-height:1.08;letter-spacing:-.02em;margin:10px 0 14px}p.l{color:var(--mut);max-width:680px;font-size:18px}
-.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:34px}
-a.c{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;color:inherit;text-decoration:none;transition:transform .2s,border-color .2s}a.c:hover{transform:translateY(-4px);border-color:var(--a)}
-a.c b{display:block;font-size:20px;margin-bottom:4px}a.c span{color:var(--mut);font-size:14px}a.c i{display:block;font-style:normal;color:var(--b);font-size:12px;font-weight:700;letter-spacing:.1em;margin-bottom:10px}
-.s{display:flex;flex-wrap:wrap;gap:26px;margin-top:40px}.s div b{display:block;font-size:34px;color:var(--b);letter-spacing:-.02em}.s div span{color:var(--mut);font-size:13px}
-footer{margin-top:50px;color:var(--mut);font-size:13px}footer a{color:var(--a)}</style></head><body><main>
-<div class="eye">Thực hành nghề nghiệp · Banking research</div>
-<h1>Điều gì quyết định biên lãi của ngân hàng?</h1>
-<p class="l">Biên lãi ròng (NIM) của 27 ngân hàng thương mại cổ phần niêm yết, 2018–2023, với phần phân tích riêng về PGBank. <br><span lang="en">Net interest margin of 27 listed Vietnamese banks, 2018–2023, with a PGBank focus.</span></p>
-<div class="s"><div><b>27</b><span>ngân hàng</span></div><div><b>162</b><span>quan sát</span></div><div><b>6</b><span>biến giải thích</span></div><div><b>FGLS</b><span>mô hình báo cáo</span></div></div>
-<div class="g">
-<a class="c" href="presentation/"><i>TRÌNH BÀY</i><b>Bản trình bày cuộn</b><span>Biểu đồ, hình khối và thẻ hiện ra khi cuộn. VI/EN, sáng/tối.</span></a>
-<a class="c" href="report/"><i>BÁO CÁO</i><b>Báo cáo nghiên cứu</b><span>8 phần, kèm phụ lục đối chiếu số liệu và kiểm tra độc lập.</span></a>
-<a class="c" href="https://github.com/lenguyenquocthang/nim-determinants-vietnam-banks-2018-2023/tree/main/data"><i>DỮ LIỆU</i><b>Bảng dữ liệu</b><span>Panel 27 ngân hàng × 6 năm.</span></a>
-<a class="c" href="https://github.com/lenguyenquocthang/nim-determinants-vietnam-banks-2018-2023/tree/main/reestimation"><i>MÃ NGUỒN</i><b>Ước lượng lại bằng Python</b><span>Pooled, FEM, REM, bootstrap, kiểm tra ngoài mẫu.</span></a>
-</div>
-<footer>Sản phẩm học thuật; kết quả mô tả mẫu này, không khẳng định quan hệ nhân quả. · <a href="https://github.com/lenguyenquocthang/nim-determinants-vietnam-banks-2018-2023">Mã nguồn trên GitHub</a> · <a href="https://github.com/lenguyenquocthang/nim-determinants-vietnam-banks-2018-2023/blob/main/ERRATA.md">Ghi chú đối chiếu</a></footer>
-</main></body></html>
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biên lãi ròng ngân hàng Việt Nam 2018–2023</title><meta name="description" content="Determinants of net interest margin in 27 Vietnamese listed banks, 2018–2023.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>:root{--bg:#f6f4ef;--panel:#ffffff;--ink:#14212b;--mut:#5a6670;--line:#dcd8cf;--grid:rgba(20,33,43,.09);
+ --c1:#0f8f7e;--c1s:#0b7466;--c2:#d08a12;--c2s:#a86c06;--c3:#d4493f;--c3s:#b3352c;--c4:#4f5fd1;--ok:#16935f;--bad:#cf3b3b;--onacc:#ffffff;
+ --serif:"Noto Serif",Georgia,"Times New Roman",serif;--sans:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,Arial,sans-serif;--mono:"JetBrains Mono",Consolas,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1416;--panel:#172024;--ink:#e8eef0;--mut:#9aa9b0;--line:#2a363b;--grid:rgba(232,238,240,.08);
+ --c1:#3cc9b4;--c1s:#5fd8c5;--c2:#f0b54a;--c2s:#f5c46b;--c3:#ff7a6b;--c3s:#ff9487;--c4:#8f9bff;--ok:#43d08f;--bad:#ff6b6b;--onacc:#0f1416}}
+:root[data-theme=dark]{--bg:#0f1416;--panel:#172024;--ink:#e8eef0;--mut:#9aa9b0;--line:#2a363b;--grid:rgba(232,238,240,.08);
+ --c1:#3cc9b4;--c1s:#5fd8c5;--c2:#f0b54a;--c2s:#f5c46b;--c3:#ff7a6b;--c3s:#ff9487;--c4:#8f9bff;--ok:#43d08f;--bad:#ff6b6b;--onacc:#0f1416}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--sans);-webkit-font-smoothing:antialiased;transition:background .4s,color .4s}
+html[lang=vi] .en,html[lang=en] .vi{display:none!important}html[lang=vi] .vi,html[lang=en] .en{display:inline}html[lang=vi] .vi.b,html[lang=en] .en.b{display:block}
+a{color:var(--c1s)}
+svg.ch{width:100%;height:auto;display:block;overflow:visible}svg.ch text{font-family:var(--sans);paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round}svg.ch text[fill="var(--onacc)"]{stroke:none}
+#tip{position:fixed;z-index:90;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:6px 10px;border-radius:8px;font:12.5px/1.45 var(--sans);opacity:0;transition:opacity .15s;box-shadow:0 10px 28px -12px rgba(0,0,0,.45);max-width:260px}#tip.on{opacity:1}
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;padding:10px clamp(14px,3vw,32px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .brand{font:700 13px var(--sans);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.top nav{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none}.top nav::-webkit-scrollbar{display:none}
+.top nav a{color:var(--mut);text-decoration:none;font-size:13px;padding:6px 10px;border-radius:999px;white-space:nowrap}.top nav a:hover,.top nav a.on{color:var(--ink);background:color-mix(in srgb,var(--c1) 14%,transparent)}
+.btn{font:600 12.5px/1 var(--sans);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 12px;cursor:pointer;min-width:38px}.btn:hover{border-color:var(--c1)}
+.btn .on{font-weight:800}.btn .off{opacity:.45}
+.katex{font-size:1.04em}.katex-display{margin:.4em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.kpi b span,.grid b span{font:inherit!important;margin:0!important;color:inherit!important;display:inline}
+
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;align-items:center;padding:clamp(36px,7vh,80px) 0 30px}
+.eyebrow{font:700 11.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--c1s)}
+h1{font:700 clamp(30px,3.6vw,48px)/1.12 var(--serif);margin:12px 0 14px}
+.lede{font-size:clamp(16px,1.4vw,19px);color:var(--mut);margin:0 0 20px}
+.kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kpi div{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:14px}.kpi b{display:block;font:700 26px/1.1 var(--serif);color:var(--c1s)}.kpi span{font-size:13px;color:var(--mut);display:block;margin-top:6px;line-height:1.4}
+.figc{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px 18px 10px;box-shadow:0 30px 60px -44px rgba(0,0,0,.4)}.figc p{font-size:12.5px;color:var(--mut);margin:6px 2px 2px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0}
+.cards a{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 22px;transition:transform .25s,border-color .25s}.cards a:hover{transform:translateY(-3px);border-color:var(--c1)}
+.cards small{font:700 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--c2s)}.cards h3{font:700 21px/1.25 var(--serif);margin:8px 0 8px}.cards p{margin:0;font-size:14.5px;color:var(--mut)}
+h2{font:700 clamp(22px,2.4vw,30px)/1.2 var(--serif);margin:40px 0 14px}
+.find{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.find div{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:6px 14px 14px 6px;padding:14px 18px;font-size:15px}.find b{display:block;font:700 22px var(--serif);color:var(--c)}
+footer{margin:46px 0 40px;padding-top:18px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.cards,.find{grid-template-columns:1fr}}
+</style></head><body>
+<header class="top"><span class="brand">NIM · VN banks</span><nav></nav><button class="btn" id="lg"><span data-l="vi">VI</span> / <span data-l="en">EN</span></button><button class="btn" id="th" aria-label="theme">☾</button></header>
+<div class="wrap"><section class="hero"><div>
+<div class="eyebrow"><span class="vi">Nghiên cứu định lượng · Kinh tế lượng dữ liệu bảng</span><span class="en">Quantitative research · Panel econometrics</span></div>
+<h1><span class="vi">Các yếu tố tác động đến biên lãi ròng của ngân hàng thương mại Việt Nam, 2018–2023</span><span class="en">Determinants of the net interest margin of Vietnamese commercial banks, 2018–2023</span></h1>
+<p class="lede"><span class="vi">Dữ liệu bảng của 27 ngân hàng niêm yết, mô hình tác động cố định với sai số chuẩn cụm, kèm phân tích riêng về PGBank.</span><span class="en">A panel of 27 listed banks, fixed-effects estimation with clustered standard errors, and a PGBank case study.</span></p>
+<div class="kpi"><div><b>27 × 6</b><span class="vi">ngân hàng × năm = 162 quan sát</span><span class="en">banks × years = 162 observations</span></div><div><b><span class="vi">−0,055</span><span class="en">−0.055</span></b><span class="vi">hệ số nợ xấu (FEM), p &lt; 0,001</span><span class="en">NPL coefficient (FEM), p &lt; 0.001</span></div><div><b><span class="vi">+0,21</span><span class="en">+0.21</span></b><span class="vi">NIM khi tổng tài sản gấp đôi</span><span class="en">NIM per doubling of total assets</span></div><div><b>#18 / 27</b><span class="vi">thứ hạng NIM của PGBank</span><span class="en">PGBank NIM rank</span></div></div></div>
+<div class="figc"><div id="G"></div><p><span class="vi">Hệ số FEM và khoảng tin cậy 95%; sai số chuẩn cụm theo ngân hàng.</span><span class="en">FEM coefficients with 95% CI; bank-clustered standard errors.</span></p></div></section>
+<div class="cards">
+<a href="presentation/"><small><span class="vi">Trình bày</span><span class="en">Presentation</span></small><h3><span class="vi">Bản trình bày cuộn</span><span class="en">Scroll presentation</span></h3><p><span class="vi">20 phần từ câu hỏi nghiên cứu đến kết luận, biểu đồ tương tác, song ngữ VI/EN, sáng/tối.</span><span class="en">20 steps from research question to conclusion, interactive charts, VI/EN, light/dark.</span></p></a>
+<a href="report/"><small><span class="vi">Báo cáo</span><span class="en">Report</span></small><h3><span class="vi">Báo cáo nghiên cứu</span><span class="en">Research report</span></h3><p><span class="vi">Lý thuyết, dữ liệu, kiểm định, kết quả, độ vững, PGBank và phụ lục dữ liệu.</span><span class="en">Theory, data, tests, results, robustness, PGBank and a data appendix.</span></p></a>
+<a href="https://github.com/lenguyenquocthang/nim-determinants-vietnam-banks-2018-2023"><small><span class="vi">Mã nguồn</span><span class="en">Code</span></small><h3><span class="vi">Dữ liệu và mã Python</span><span class="en">Data and Python code</span></h3><p><span class="vi">Bảng dữ liệu 27 × 6 và mã tái lập mọi bảng, hình (linearmodels).</span><span class="en">The 27 × 6 panel and code that reproduces every table and figure (linearmodels).</span></p></a></div>
+<h2><span class="vi">Kết quả chính</span><span class="en">Key findings</span></h2>
+<div class="find">
+<div style="--c:var(--c3)"><b><span class="vi">Nợ xấu</span><span class="en">Bad loans</span></b><span class="vi">NPL tăng 1 điểm % đi kèm NIM giảm 0,055 điểm; vững qua mọi kiểm tra độ vững.</span><span class="en">A 1-pp higher NPL ratio goes with a 0.055-pp lower NIM; robust in every check.</span></div>
+<div style="--c:var(--c1)"><b><span class="vi">Quy mô</span><span class="en">Size</span></b><span class="vi">Tổng tài sản gấp đôi: NIM +0,21 điểm trong ngân hàng, +0,45 điểm giữa các ngân hàng.</span><span class="en">Doubling total assets: NIM +0.21 pp within a bank, +0.45 pp across banks.</span></div>
+<div style="--c:var(--c4)"><b><span class="vi">Vốn chủ sở hữu</span><span class="en">Equity</span></b><span class="vi">Chỉ giải thích khác biệt giữa các ngân hàng (+0,32), không có ý nghĩa trong từng ngân hàng.</span><span class="en">Explains cross-bank differences only (+0.32); insignificant within banks.</span></div>
+<div style="--c:var(--c2)"><b><span class="vi">Vĩ mô</span><span class="en">Macro</span></b><span class="vi">NIM cao hơn trong 2020–2022 và khi GDP tăng nhanh; chỉ sáu năm dữ liệu nên độ tin cậy hạn chế.</span><span class="en">Higher NIM in 2020–2022 and with faster GDP growth; only six years, so limited precision.</span></div></div>
+<footer>Lê Nguyễn Quốc Thắng · <span class="vi">Trường Đại học Tài chính – Marketing</span><span class="en">University of Finance – Marketing</span> · <span class="vi">Kết quả mô tả quan hệ thống kê, không phải tác động nhân quả.</span><span class="en">Results describe statistical associations, not causal effects.</span></footer></div>
+<div id="tip"></div>
+<script>const DATA={"R":{"tab":{"pooled":{"NPL":[-0.014201118898623116,0.045989056584007704,0.7578933142897899],"SIZE":[0.37303263596468017,0.09709630172531225,0.00017764656605473035],"CAP":[0.26825906050408094,0.0629837506655711,3.545318273586868e-05],"INF":[-0.13001152878651726,0.05437929595675462,0.018010186874711866],"GDP":[0.055730311492520536,0.015540490389800836,0.00044930349353818413],"COVID":[0.09490732156962567,0.07483091030788015,0.20659591207735858]},"fe":{"NPL":[-0.05514824897655634,0.010220717589844124,3.155526119060364e-07],"SIZE":[0.20715418061248128,0.11400514435755324,0.07152916094044905],"CAP":[0.038445189798551715,0.10719481975053201,0.7204448424684685],"INF":[-0.10476209860510377,0.0440122619642603,0.018762387152557645],"GDP":[0.06287450221798893,0.015105609301585617,5.717353346222903e-05],"COVID":[0.20876593038062055,0.07634401156361914,0.0071256020053994795]},"re":{"NPL":[-0.05635096387034436,0.007915329850133605,3.801362933533487e-11],"SIZE":[0.23132167913089186,0.07208686154873602,0.001619290611854846],"CAP":[0.09739265450266299,0.06886077347711364,0.15926721452257606],"INF":[-0.10640482166822025,0.04565660690371196,0.021066239454558055],"GDP":[0.06028894549263062,0.015151474063780122,0.00010595978325590547],"COVID":[0.18115175232933847,0.061512623227134335,0.0037280485745852126]}},"twfe":{"NPL":[-0.06796688251226962,0.015264971341240444,1.8382107461444502e-05],"SIZE":[-0.40436834216024575,0.4838911832881698,0.40491581574632973],"CAP":[0.023423073714315575,0.11798839573402628,0.8429555663156328]},"r2":{"pooled":0.4921135812544988,"fe_within":0.2008725588522252,"re_overall":0.3369001367386849,"twfe_within":0.1125213283366231},"F":{"stat":24.069790061667888,"p":1.2046167535142397e-37},"BP":{"LM":192.30343572709535,"p_chi2(1)":9.989788600139701e-44,"p_chibar2":4.994894300069851e-44},"hausman":{"H":22.72141588822642,"df":3,"p":4.615854112785132e-05,"psd":false},"mundlak":{"W":2.2357962854192954,"df":3,"p_chi2":0.5249320775898598,"p_F(k,N-1)":0.534877413860171,"vars":["NPL_bar","SIZE_bar","CAP_bar"]},"wool":{"rho_hat":-0.08676183777602219,"se":0.11462667488448136,"F":12.996591058557383,"p":0.0012975951858603064},"mwald":{"W":66019.89005626766,"df":27,"p":0.0},"cd_fe":{"CD":-0.4441983206468515,"p":0.6568992063040733,"pairs_used":351},"vif":{"NPL":1.04,"SIZE":1.05,"CAP":1.02,"INF":1.44,"GDP":1.52,"COVID":1.41},"wild":{"INF":{"b":-0.1047620986051036,"se_year":0.018989388061581534,"t":-5.516875965953506,"p_wild":0.103,"G":6},"GDP":{"b":0.06287450221798878,"se_year":0.006287041094737093,"t":10.00065074660022,"p_wild":0.084,"G":6},"COVID":{"b":0.20876593038062066,"se_year":0.02994904656015903,"t":6.970703723781987,"p_wild":0.014,"G":6}},"hs_GDP_INF":{"coef":{"const":-17.97288,"GDP":0.04834,"INF":-0.14878},"se":{"const":0.50174,"GDP":0.048,"INF":0.19064},"p":{"const":5e-05,"GDP":0.38806,"INF":0.49204}},"std":{"NPL":[-0.14775055841030485,-0.11876786340926637,2.915798224613327e-07],"SIZE":[0.3258202993085745,0.07694231464692443,0.07063232069319175],"CAP":[0.11738293987817358,0.04143666740242556,0.7195828931769574]},"sd":{"tot":{"NPL":2.6792,"SIZE":1.5728,"CAP":3.0533},"within":{"NPL":2.1536,"SIZE":0.3714,"CAP":1.0778}},"between":{"NPL":[0.11582570213446114,0.4673399714708436],"SIZE":[0.4542117452131775,0.0013469932454248234],"CAP":[0.3167103053392183,0.001074765109669061]},"winsor":{"NPL":[-0.12730768633092132,0.000978070122369278],"SIZE":[0.22144985596351413,0.042026118605211576],"CAP":[0.05578363679470847,0.5439517381739338],"INF":[-0.08081535187878518,0.05888524034011765],"GDP":[0.05797165004249811,7.784238145715588e-05],"COVID":[0.21004131594067357,0.006644150647149359]},"lobo_NPL":{"min":["NVB",-0.23331953368178424,0.0339032114763655],"max":["VPB",-0.05146023893863725,8.173517524202233e-33],"maxp":0.0339032114763655},"lobo_SIZE":{"min":["VIB",0.17357447556722233,0.16108519414542338],"max":["VPB",0.2829405702124286,0.0015355668199253038],"maxp":0.16108519414542338},"lobo_CAP":{"min":["SSB",0.009611715619242324,0.9341952322398304],"max":["VPB",0.16102668419181604,0.00010581345659999535],"maxp":0.9341952322398304},"rolling":{"fe":{"2021":0.6003,"2022":0.653,"2023":0.9171},"naive":{"2021":0.528,"2022":0.4977,"2023":0.6335},"pooled":{"2021":0.8521,"2022":6.0886,"2023":1.1789}},"rolling_mean":{"fe":0.7235,"naive":0.5531,"pooled":2.7066},"sens_COVID":{"covid":[0.20876593038062055,0.0071256020053994795],"gdp":[0.06287450221798893,5.717353346222903e-05]},"sens_COVID_data":{"covid":[0.1447668405147225,0.05896496715664503],"gdp":[0.04523559603290491,0.0011635882042291361]},"sens_COVID_2021":{"covid":[0.348391690859087,0.032267661502606765],"gdp":[0.11284996134846312,0.0006857993641061041]}},"X":{"desc":{"NIM":{"mean":3.2588457775308646,"sd":1.3836924777393995,"min":0.59462587,"max":9.42613804,"within":0.45602597831650477,"between":1.3271568656644985},"CAP":{"mean":8.568068313209876,"sd":3.0532542690840225,"min":4.15459991,"max":17.11466945,"within":1.07781149266134,"between":2.90211033614475},"SIZE":{"mean":47.63899495730954,"sd":1.57283960355152,"min":44.21176297296477,"max":51.03106597963169,"within":0.3714253529396968,"between":1.5526542363962714},"NPL":{"mean":2.1221285264197527,"sd":2.679152305871292,"min":0.46669446000000003,"max":29.75733942,"within":2.1536107784628853,"between":1.6190188714710303},"INF":{"mean":2.983458333333333,"sd":0.5625751257285638,"min":1.8346999999999998,"max":3.5395999999999996,"within":0.5625751257285638,"between":0.0},"GDP":{"mean":5.553947807839753,"sd":2.2214239406274667,"min":2.56156410670985,"max":8.01979237442838,"within":2.2214239406274667,"between":1.8101952483287254e-15},"COVID":{"mean":0.5,"sd":0.5015503913178175,"min":0.0,"max":1.0,"within":0.5015503913178175,"between":0.0}},"corr":{"NIM":{"NIM":1.0,"CAP":0.552,"SIZE":0.366,"NPL":-0.12,"INF":-0.04,"GDP":0.027,"COVID":0.07},"CAP":{"NIM":0.552,"CAP":1.0,"SIZE":-0.103,"NPL":-0.03,"INF":-0.005,"GDP":0.01,"COVID":0.045},"SIZE":{"NIM":0.366,"CAP":-0.103,"SIZE":1.0,"NPL":-0.169,"INF":-0.027,"GDP":-0.056,"COVID":0.066},"NPL":{"NIM":-0.12,"CAP":-0.03,"SIZE":-0.169,"NPL":1.0,"INF":0.074,"GDP":0.03,"COVID":-0.047},"INF":{"NIM":-0.04,"CAP":-0.005,"SIZE":-0.027,"NPL":0.074,"INF":1.0,"GDP":0.505,"COVID":-0.439},"GDP":{"NIM":0.027,"CAP":0.01,"SIZE":-0.056,"NPL":0.03,"INF":0.505,"GDP":1.0,"COVID":-0.484},"COVID":{"NIM":0.07,"CAP":0.045,"SIZE":0.066,"NPL":-0.047,"INF":-0.439,"GDP":-0.484,"COVID":1.0}},"ymean":{"NIM":{"2018":3.072168605185185,"2019":3.211014728888889,"2020":3.13078516,"2021":3.3425892785185187,"2022":3.592259152962963,"2023":3.2042577396296292},"CAP":{"2018":8.083016822592592,"2019":8.146027406666667,"2020":8.231909814444444,"2021":8.642521961851852,"2022":9.236143257407408,"2023":9.068790616296296},"SIZE":{"2018":47.131255844176,"2019":47.331008987200306,"2020":47.5435899533633,"2021":47.75624853677473,"2022":47.92680583308705,"2023":48.14506058925587},"NPL":{"2018":1.828281579259259,"2019":1.74486254,"2020":1.758895911851852,"2021":1.776038207037037,"2022":2.4510212448148145,"2023":3.1736716755555556},"INF":{"2018":3.5395999999999996,"2019":2.7958,"2020":3.2209000000000003,"2021":1.8346999999999998,"2022":3.1565000000000003,"2023":3.35325},"GDP":{"2018":7.46500685572751,"2019":7.35926270105006,"2020":2.8654132091227202,"2021":2.56156410670985,"2022":8.01979237442838,"2023":5.0526476}},"bankmean":{"VPB":7.990109858333333,"MBB":4.996422498333334,"TCB":4.804305448333333,"HDB":4.658468643333333,"VIB":4.263821846666667,"TPB":4.087356095,"ACB":3.852682091666667,"OCB":3.8339360166666663,"MSB":3.4556293433333334,"LPB":3.398118815,"SGB":3.210263,"VCB":3.0634469316666664,"SHB":3.040606556666667,"NAB":2.9515301333333333,"STB":2.879699515,"CTG":2.7740155650000005,"BID":2.731841475,"PGB":2.72572968,"ABB":2.5887574250000003,"SSB":2.5639746083333335,"KLB":2.5204931150000003,"EIB":2.422887755,"BVB":2.092614323333333,"BAB":2.0085395066666667,"VBB":1.735458555,"VAB":1.73049913,"NVB":1.6076280616666667},"pgb":{"NIM":{"2018":[3.03525223,11,3.072168605185185],"2019":[2.94595297,12,3.211014728888889],"2020":[2.8089956199999997,13,3.13078516],"2021":[2.00288807,24,3.342589278518518],"2022":[2.90358343,21,3.592259152962963],"2023":[2.65770576,18,3.20425773962963]},"CAP":{"2018":[12.33048804,3,8.083016822592594],"2019":[11.909804139999999,3,8.146027406666665],"2020":[10.87023914,5,8.231909814444444],"2021":[10.31771337,7,8.642521961851852],"2022":[9.35787222,14,9.236143257407408],"2023":[8.7710554,14,9.068790616296296]},"SIZE":{"2018":[44.765191785803864,26,47.131255844176],"2019":[44.84380612997684,26,47.331008987200306],"2020":[45.03918120025014,26,47.5435899533633],"2021":[45.20373686314075,26,47.75624853677472],"2022":[45.47758600801474,26,47.92680583308705],"2023":[45.65743423121496,26,48.14506058925587]},"NPL":{"2018":[3.06124389,2,1.8282815792592595],"2019":[3.15924109,2,1.74486254],"2020":[2.4400570900000003,5,1.758895911851852],"2021":[2.52350504,5,1.7760382070370373],"2022":[2.5628960999999997,7,2.4510212448148145],"2023":[2.56260561,11,3.173671675555556]}},"pgbmean":{"NIM":[2.72572968,3.2588457775308646,18],"CAP":[10.592862051666668,8.568068313209876,6],"SIZE":[45.16448936973355,47.63899495730954,26],"NPL":[2.7182581366666665,2.1221285264197527,3]},"covm":{"0":3.1624803579012344,"1":3.3552111971604934},"banks":["ABB","ACB","BAB","BID","BVB","CTG","EIB","HDB","KLB","LPB","MBB","MSB","NAB","NVB","OCB","PGB","SGB","SHB","SSB","STB","TCB","TPB","VAB","VBB","VCB","VIB","VPB"],"panel":[["ABB",2018,2.4766,7.6321,46.355,1.8861],["ABB",2019,2.7147,7.6472,46.5434,2.3104],["ABB",2020,2.2969,7.658,46.7257,2.0915],["ABB",2021,2.7704,9.6985,46.7812,2.3437],["ABB",2022,3.2121,10.0298,46.8871,2.8845],["ABB",2023,2.0617,8.3159,47.2038,2.9123],["ACB",2018,3.5621,6.382,48.2265,0.7266],["ACB",2019,3.5688,7.2397,48.4463,0.5394],["ACB",2020,3.6983,7.9743,48.6593,0.5909],["ACB",2021,4.0886,8.5077,48.9069,0.7735],["ACB",2022,4.3085,9.6136,49.1108,0.736],["ACB",2023,3.8899,9.8715,49.3526,1.2074],["BAB",2018,1.9062,7.2993,46.4635,0.7629],["BAB",2019,2.0518,7.2435,46.6166,0.6856],["BAB",2020,1.9676,7.1368,46.7358,0.7905],["BAB",2021,1.9801,7.5557,46.7675,0.7746],["BAB",2022,2.2062,7.6094,46.8721,0.546],["BAB",2023,1.9393,7.1246,47.1136,0.917],["BID",2018,2.8684,4.1546,50.2216,1.9017],["BID",2019,2.6444,5.2118,50.4042,1.7454],["BID",2020,2.4527,5.2514,50.4298,1.7598],["BID",2021,2.9167,4.9003,50.6459,1.0],["BID",2022,2.9302,4.9132,50.9134,1.1577],["BID",2023,2.5786,5.3423,51.0311,1.2505],["BVB",2018,2.0013,7.3853,45.4039,2.0578],["BVB",2019,2.0537,7.2092,45.5583,2.5085],["BVB",2020,2.099,6.367,45.7963,2.7906],["BVB",2021,2.2054,6.0633,46.1207,2.5349],["BVB",2022,2.3225,6.327,46.1681,2.7892],["BVB",2023,1.8738,6.6496,46.3207,3.3143],["CTG",2018,2.049,5.7818,50.0484,1.585],["CTG",2019,2.8683,6.2347,50.1401,1.1562],["CTG",2020,2.8641,6.3671,50.2528,0.9375],["CTG",2021,3.0158,6.1145,50.4439,1.2648],["CTG",2022,2.9794,5.9813,50.6837,1.2395],["CTG",2023,2.8675,6.2759,50.8523,1.1273],["EIB",2018,2.2562,9.75,47.1172,1.8464],["EIB",2019,2.1201,9.4004,47.2515,1.7069],["EIB",2020,2.1214,10.4837,47.189,2.5152],["EIB",2021,2.2579,10.7247,47.2367,1.9597],["EIB",2022,3.3151,11.0669,47.395,1.7981],["EIB",2023,2.4667,11.1436,47.5172,2.6535],["HDB",2018,4.0483,7.7887,47.6184,1.5308],["HDB",2019,4.6952,8.8815,47.7053,1.3645],["HDB",2020,4.7525,7.7411,48.1811,1.322],["HDB",2021,4.4403,8.2192,48.4124,1.6535],["HDB",2022,5.0768,9.3676,48.5645,1.6692],["HDB",2023,4.9378,7.7037,49.0975,1.7938],["KLB",2018,2.7292,8.8635,45.2661,0.9423],["KLB",2019,2.3612,7.4201,45.5384,1.0214],["KLB",2020,1.8917,6.8401,45.7031,5.4234],["KLB",2021,2.8904,5.5825,46.2524,1.8917],["KLB",2022,2.6556,6.0443,46.2854,1.8903],["KLB",2023,2.5949,6.62,46.3056,1.9342],["LPB",2018,3.1154,5.8259,47.3151,1.4099],["LPB",2019,3.3688,6.2258,47.5218,1.4448],["LPB",2020,3.1676,5.8726,47.784,1.4309],["LPB",2021,3.5316,5.8099,48.039,1.3704],["LPB",2022,3.9683,7.3396,48.2196,1.4551],["LPB",2023,3.237,8.9111,48.4438,1.3392],["MBB",2018,4.564,9.4315,48.3643,1.332],["MBB",2019,4.9045,9.6931,48.5478,1.1575],["MBB",2020,4.7534,10.1215,48.8144,1.0888],["MBB",2021,5.0893,10.2919,49.109,0.8989],["MBB",2022,5.7219,10.9279,49.372,1.0924],["MBB",2023,4.9456,10.2345,49.7472,1.6046],["MSB",2018,2.7944,10.0314,46.9692,3.0062],["MSB",2019,2.4651,9.4685,47.1576,2.0449],["MSB",2020,3.3521,9.5501,47.3283,1.9632],["MSB",2021,3.6552,10.8206,47.5332,1.7416],["MSB",2022,4.3638,12.5268,47.5963,1.7148],["MSB",2023,4.1031,11.7219,47.9239,2.8702],["NAB",2018,2.7314,5.6357,46.0931,1.5443],["NAB",2019,2.6925,5.2387,46.4282,1.9746],["NAB",2020,2.4155,4.9129,46.9326,0.8341],["NAB",2021,3.1242,5.2369,47.1228,1.5714],["NAB",2022,3.2045,7.1235,47.3355,1.3479],["NAB",2023,3.541,7.2616,47.5767,2.1134],["NVB",2018,1.6429,4.4638,46.0415,1.67],["NVB",2019,1.8249,5.357,46.1922,1.9258],["NVB",2020,2.1375,4.7575,46.3486,1.5103],["NVB",2021,2.0283,5.7794,46.0683,3.0023],["NVB",2022,1.4174,6.4156,46.3525,17.9298],["NVB",2023,0.5946,5.2932,46.4518,29.7573],["OCB",2018,3.9598,8.8004,46.5065,2.2877],["OCB",2019,3.9253,9.7386,46.7477,1.8416],["OCB",2020,3.8794,11.4309,47.1161,1.6904],["OCB",2021,3.6869,11.819,47.3905,1.3224],["OCB",2022,3.9648,13.0273,47.463,2.2295],["OCB",2023,3.5874,12.2825,47.7667,2.7549],["PGB",2018,3.0353,12.3305,44.7652,3.0612],["PGB",2019,2.946,11.9098,44.8438,3.1592],["PGB",2020,2.809,10.8702,45.0392,2.4401],["PGB",2021,2.0029,10.3177,45.2037,2.5235],["PGB",2022,2.9036,9.3579,45.4776,2.5629],["PGB",2023,2.6577,8.7711,45.6574,2.5626],["SGB",2018,3.4481,16.8595,44.2118,2.2014],["SGB",2019,3.6767,15.6105,44.3749,1.9393],["SGB",2020,2.722,15.1248,44.4447,1.444],["SGB",2021,2.6043,15.0719,44.4842,1.9712],["SGB",2022,3.5785,14.0769,44.6548,2.1246],["SGB",2023,3.232,12.9176,44.8404,2.0259],["SHB",2018,2.0007,5.0522,48.1998,2.3959],["SHB",2019,2.4887,5.067,48.3759,1.9067],["SHB",2020,2.7943,5.8244,48.552,1.8318],["SHB",2021,3.6795,7.0137,48.8479,1.6866],["SHB",2022,3.6458,7.788,48.9688,2.8143],["SHB",2023,3.6347,7.9121,49.1633,2.8469],["SSB",2018,1.9597,5.9091,46.9974,1.5085],["SSB",2019,2.1191,6.9415,47.1614,2.3121],["SSB",2020,1.9252,7.5859,47.3567,1.8563],["SSB",2021,2.8655,8.8174,47.5888,1.6495],["SSB",2022,3.4234,11.3352,47.7175,1.5979],["SSB",2023,3.0908,11.3851,47.919,1.9377],["STB",2018,2.3378,6.0665,48.5286,2.1286],["STB",2019,2.4667,5.8957,48.6884,1.9367],["STB",2020,2.739,5.8792,48.8072,1.6987],["STB",2021,2.5953,6.5746,48.8886,1.5033],["STB",2022,3.3519,6.5258,49.0724,0.9801],["STB",2023,3.7874,6.7815,49.2606,2.2754],["TCB",2018,4.2232,16.1322,48.1895,1.7528],["TCB",2019,4.4514,16.1774,48.447,1.3336],["TCB",2020,5.0053,16.9732,48.6432,0.4667],["TCB",2021,5.7942,16.3595,49.0147,0.6604],["TCB",2022,5.3192,16.226,49.3124,0.7212],["TCB",2023,4.0326,15.4951,49.5936,1.1567],["TPB",2018,3.695,7.7998,46.9525,1.1159],["TPB",2019,4.1176,7.9511,47.2245,1.2913],["TPB",2020,4.4766,8.116,47.5518,1.1838],["TPB",2021,4.3214,8.8745,48.057,0.8191],["TPB",2022,3.9873,9.81,48.2235,0.8432],["TPB",2023,3.9264,9.181,48.3414,2.0463],["VAB",2018,1.7749,5.9402,46.0188,2.4572],["VAB",2019,1.4949,5.8109,46.1195,2.3725],["VAB",2020,1.7614,6.615,46.2983,2.2982],["VAB",2021,1.862,6.3126,46.5218,1.8577],["VAB",2022,1.6316,6.9064,46.5794,1.5316],["VAB",2023,1.8582,7.1398,46.6732,1.593],["VBB",2018,2.4025,8.7219,45.5544,1.2498],["VBB",2019,2.2154,7.2806,45.9702,1.3174],["VBB",2020,0.7639,5.7677,46.3789,1.7516],["VBB",2021,1.5974,5.5565,46.5549,3.6514],["VBB",2022,1.7638,5.6302,46.6615,3.6526],["VBB",2023,1.6698,4.9877,46.9744,2.5647],["VCB",2018,2.7821,5.7894,49.932,0.9849],["VCB",2019,3.0995,6.6203,50.1191,0.7309],["VCB",2020,2.9213,7.0949,50.2363,0.6227],["VCB",2021,3.1576,7.7164,50.3297,0.6371],["VCB",2022,3.4055,7.4785,50.6879,0.683],["VCB",2023,3.0147,9.1638,50.708,0.9804],["VIB",2018,3.7856,7.6654,46.9838,2.5189],["VIB",2019,3.9362,7.2777,47.3909,1.9633],["VIB",2020,4.0463,7.346,47.7979,1.7446],["VIB",2021,4.3846,7.8479,48.137,2.3175],["VIB",2022,4.7252,9.5248,48.2844,2.4518],["VIB",2023,4.7052,9.2561,48.5422,3.1443],["VPB",2018,8.7985,10.7488,48.1998,3.4989],["VPB",2019,9.4261,11.1902,48.4223,3.4207],["VPB",2020,8.7174,12.5991,48.574,3.4125],["VPB",2021,7.7043,15.7612,48.9596,4.5722],["VPB",2022,7.608,16.4025,49.1647,5.7346],["VPB",2023,5.6863,17.1147,49.5386,5.0054]],"imputed":[["BVB",2018,2.057809],["VAB",2018,2.4571516],["VAB",2019,2.37250692]],"nvb":[[2018.0,1.6700037699999999],[2019.0,1.92581743],[2020.0,1.51025201],[2021.0,3.00234874],[2022.0,17.92976206],[2023.0,29.75733942]]}};
+/* ===== Shared data helpers and charts (theme-aware via CSS variables, bilingual) ===== */
+let LANG = (function () { try { const l = localStorage.getItem('nim_lang'); if (l === 'vi' || l === 'en') return l } catch (_) {} return (navigator.language || 'vi').toLowerCase().startsWith('vi') ? 'vi' : 'en' })();
+const T = (vi, en) => (LANG === 'en' ? en : vi);
+const NS = 'http://www.w3.org/2000/svg';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt = (v, d = 2) => { if (v == null || isNaN(v)) return '–'; const s = Math.abs(v) < 1e-12 ? (0).toFixed(d) : (+v).toFixed(d); return LANG === 'vi' ? s.replace('.', ',') : s };
+const fsgn = (v, d = 3) => (v > 0 ? '+' : v < 0 ? '−' : '') + fmt(Math.abs(v), d);
+const fp = p => p < 0.001 ? '< ' + fmt(0.001, 3) : fmt(p, 3);
+const R = DATA.R, X = DATA.X;
+const YEARS = [2018, 2019, 2020, 2021, 2022, 2023];
+const EXCH = { HOSE: ['ACB', 'BID', 'CTG', 'EIB', 'HDB', 'LPB', 'MBB', 'MSB', 'OCB', 'SHB', 'SSB', 'STB', 'TCB', 'TPB', 'VCB', 'VIB', 'VPB'], HNX: ['BAB', 'NVB'], UPCoM: ['ABB', 'BVB', 'KLB', 'NAB', 'PGB', 'SGB', 'VAB', 'VBB'] };
+const VARS = ['CAP', 'SIZE', 'NPL', 'INF', 'GDP', 'COVID'];
+const VNAME = {
+  NIM: ['Biên lãi ròng', 'Net interest margin'], CAP: ['Vốn chủ sở hữu / tổng tài sản', 'Equity / total assets'], SIZE: ['Quy mô (log₂ tổng tài sản)', 'Size (log₂ total assets)'],
+  NPL: ['Tỷ lệ nợ xấu', 'Non-performing loan ratio'], INF: ['Lạm phát', 'Inflation'], GDP: ['Tăng trưởng GDP', 'GDP growth'], COVID: ['Giai đoạn COVID-19 (2020–2022)', 'COVID-19 period (2020–2022)']
+};
+const EXP = { CAP: '+', SIZE: '+', NPL: '−', INF: '±', GDP: '−', COVID: '−' };
+const vn = v => T(VNAME[v][0], VNAME[v][1]);
+
+/* panel rows: [bank, year, NIM, CAP, SIZE, NPL] */
+const PANEL = X.panel;
+const byBank = {}; PANEL.forEach(r => { (byBank[r[0]] = byBank[r[0]] || []).push(r) });
+
+function el(tag, at, par, txt) { const e = document.createElementNS(NS, tag); for (const k in at || {}) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; if (par) par.appendChild(e); return e }
+function svgIn(host, w, h) { host.innerHTML = ''; const s = el('svg', { viewBox: `0 0 ${w} ${h}`, role: 'img', class: 'ch' }, host); return s }
+function txt(par, x, y, s, o = {}) { return el('text', Object.assign({ x, y, 'font-size': o.size || 12, fill: o.fill || 'var(--mut)', 'text-anchor': o.anchor || 'start', 'font-weight': o.wt || 400 }, o.extra || {}), par, s) }
+function nice(a, b, n) { const st = (b - a) / n, p = Math.pow(10, Math.floor(Math.log10(st))), f = st / p, s = (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * p, o = []; for (let v = Math.ceil(a / s) * s; v <= b + 1e-9; v += s) o.push(+v.toFixed(10)); return o }
+function axes(s, f, o = {}) {
+  const g = el('g', {}, s);
+  (o.yt || nice(f.y0, f.y1, o.ny || 5)).forEach(v => { const y = f.Y(v); el('line', { x1: f.l, x2: f.r, y1: y, y2: y, stroke: 'var(--grid)' }, g); txt(g, f.l - 8, y + 4, (o.yf || (z => fmt(z, o.yd ?? 0)))(v), { anchor: 'end', size: 11 }) });
+  if (o.xt) o.xt.forEach(v => txt(g, f.X(v), f.b + 18, (o.xf || (z => z))(v), { anchor: 'middle', size: 11 }));
+  if (o.yl) txt(g, f.l, f.t - 12, o.yl, { size: 11.5, wt: 600 });
+  return g
+}
+function frame(w, h, m, x0, x1, y0, y1) { const f = { l: m[3], r: w - m[1], t: m[0], b: h - m[2], x0, x1, y0, y1 }; f.X = v => f.l + (v - x0) / (x1 - x0) * (f.r - f.l); f.Y = v => f.b - (v - y0) / (y1 - y0) * (f.b - f.t); return f }
+function anim(node, delay = 0, kind = 'fade') { if (RM) return; node.style.opacity = 0; if (kind === 'rise') node.style.transform = 'translateY(10px)'; setTimeout(() => { node.style.transition = 'opacity .6s ease, transform .6s ease'; node.style.opacity = 1; node.style.transform = 'none' }, 30 + delay) }
+function draw(path, ms = 1100, delay = 0) { if (RM) return; const L = path.getTotalLength ? path.getTotalLength() : 1000; path.style.strokeDasharray = L; path.style.strokeDashoffset = L; setTimeout(() => { path.style.transition = `stroke-dashoffset ${ms}ms cubic-bezier(.4,0,.2,1)`; path.style.strokeDashoffset = 0 }, 30 + delay) }
+function tip(node, html) { node.addEventListener('pointermove', e => { const t = document.getElementById('tip'); if (!t) return; t.innerHTML = html; t.style.left = Math.min(innerWidth - 260, e.clientX + 14) + 'px'; t.style.top = (e.clientY + 14) + 'px'; t.classList.add('on') }); node.addEventListener('pointerleave', () => { const t = document.getElementById('tip'); t && t.classList.remove('on') }) }
+const W0 = 640;
+
+/* 1. NIM of 162 observations by year */
+function chYearDots(host, o = {}) {
+  const w = W0, h = o.h || 400, s = svgIn(host, w, h), f = frame(w, h, [34, 18, 52, 40], 2017.5, 2023.5, 0, 10);
+  const c0 = f.X(2019.5), c1 = f.X(2022.5);
+  if (o.covid !== false) { const r = el('rect', { x: c0, y: f.t, width: c1 - c0, height: f.b - f.t, fill: 'var(--c2)', 'fill-opacity': .1 }, s); txt(s, (c0 + c1) / 2, f.t + 14, T('2020–2022: giai đoạn COVID-19', '2020–2022: COVID-19 period'), { anchor: 'middle', size: 11, fill: 'var(--c2s)', wt: 600 }) }
+  axes(s, f, { yt: [0, 2, 4, 6, 8, 10], xt: YEARS, yl: T('NIM, %', 'NIM, %') });
+  const rnd = (i) => ((Math.sin(i * 12.9898) * 43758.5453) % 1 + 1) % 1;
+  PANEL.forEach((r, i) => { const x = f.X(r[1]) + (rnd(i) - .5) * 44, hl = o.hl && r[0] === o.hl; const c = el('circle', { cx: x, cy: f.Y(r[2]), r: hl ? 6 : 3.6, fill: hl ? 'var(--c3)' : 'var(--c1)', 'fill-opacity': hl ? 1 : .55, stroke: hl ? 'var(--bg)' : 'none', 'stroke-width': 1.5 }, s); tip(c, `<b>${r[0]}</b> · ${r[1]}<br>NIM ${fmt(r[2], 2)}%`); anim(c, (r[1] - 2018) * 120 + rnd(i) * 200) });
+  YEARS.forEach((y, k) => { const m = X.ymean.NIM[y], l = el('line', { x1: f.X(y) - 30, x2: f.X(y) + 30, y1: f.Y(m), y2: f.Y(m), stroke: 'var(--ink)', 'stroke-width': 3, 'stroke-linecap': 'round' }, s); anim(l, 800 + k * 80) });
+  const lg = el('g', {}, s); el('line', { x1: f.l, x2: f.l + 22, y1: h - 8, y2: h - 8, stroke: 'var(--ink)', 'stroke-width': 3 }, lg); txt(lg, f.l + 28, h - 4, T('trung bình mẫu theo năm', 'sample mean by year'), { size: 11 });
+  el('circle', { cx: f.l + 210, cy: h - 8, r: 4, fill: 'var(--c1)', 'fill-opacity': .6 }, lg); txt(lg, f.l + 220, h - 4, T('một ngân hàng – năm', 'one bank-year'), { size: 11 });
+  if (o.hl) { el('circle', { cx: f.l + 350, cy: h - 8, r: 5, fill: 'var(--c3)' }, lg); txt(lg, f.l + 360, h - 4, o.hl, { size: 11, fill: 'var(--c3s)', wt: 700 }) }
+}
+
+/* 2. NIM definition diagram */
+function chNIMdef(host) {
+  const w = W0, h = 330, s = svgIn(host, w, h);
+  const bx = (x, y, ww, hh, fill, lab, sub, d) => { const g = el('g', {}, s); el('rect', { x, y, width: ww, height: hh, rx: 12, fill, 'fill-opacity': .16, stroke: fill, 'stroke-width': 1.6 }, g); txt(g, x + ww / 2, y + hh / 2 - 2, lab, { anchor: 'middle', size: 14, fill: 'var(--ink)', wt: 700 }); if (sub) txt(g, x + ww / 2, y + hh / 2 + 17, sub, { anchor: 'middle', size: 11 }); anim(g, d, 'rise'); return g };
+  bx(30, 40, 250, 70, 'var(--c1)', T('Thu nhập lãi', 'Interest income'), T('từ cho vay, chứng khoán, tiền gửi', 'loans, securities, deposits'), 0);
+  bx(360, 40, 250, 70, 'var(--c3)', T('Chi phí lãi', 'Interest expense'), T('trả cho tiền gửi và vốn vay', 'paid on deposits and funding'), 150);
+  txt(s, 320, 82, '−', { anchor: 'middle', size: 30, fill: 'var(--ink)', wt: 700 });
+  const ln = el('line', { x1: 40, x2: 600, y1: 160, y2: 160, stroke: 'var(--ink)', 'stroke-width': 2 }, s); anim(ln, 300);
+  bx(170, 190, 300, 70, 'var(--c4)', T('Tài sản sinh lãi bình quân', 'Average earning assets'), T('cho vay, chứng khoán đầu tư, tiền gửi tại TCTD', 'loans, investment securities, interbank'), 450);
+  txt(s, 320, 300, T('NIM trung bình của mẫu: 3,26%; dao động 0,59% – 9,43%', 'Sample mean NIM: 3.26%; range 0.59% – 9.43%'), { anchor: 'middle', size: 13, fill: 'var(--c1s)', wt: 700 });
+}
+
+/* 3. Hypotheses: six arrows into NIM */
+function chHyp(host, res) {
+  const w = W0, h = 400, s = svgIn(host, w, h), cx = 470, cy = 200;
+  const hub = el('g', {}, s); el('circle', { cx, cy, r: 58, fill: 'var(--c1)', 'fill-opacity': .14, stroke: 'var(--c1)', 'stroke-width': 2 }, hub); txt(hub, cx, cy + 6, 'NIM', { anchor: 'middle', size: 22, fill: 'var(--ink)', wt: 800 }); anim(hub, 0);
+  ['NPL', 'SIZE', 'CAP', 'INF', 'GDP', 'COVID'].forEach((v, i) => {
+    const y = 40 + i * 64, x = 40, g = el('g', {}, s);
+    const col = res ? (res[v] === 'yes' ? 'var(--ok)' : res[v] === 'no' ? 'var(--bad)' : 'var(--c2)') : (EXP[v] === '+' ? 'var(--c1)' : EXP[v] === '−' ? 'var(--c3)' : 'var(--c2)');
+    el('rect', { x, y: y - 22, width: 230, height: 44, rx: 10, fill: 'var(--panel)', stroke: col, 'stroke-width': 1.6 }, g);
+    txt(g, x + 14, y - 3, 'H' + (i + 1) + ' · ' + v, { size: 13, fill: 'var(--ink)', wt: 700 });
+    txt(g, x + 14, y + 13, vn(v), { size: 10.5 });
+    const p = el('path', { d: `M${x + 232} ${y} C ${x + 320} ${y}, ${cx - 130} ${cy}, ${cx - 60} ${cy}`, fill: 'none', stroke: col, 'stroke-width': 2, 'stroke-opacity': .8 }, g);
+    const sx = x + 300, sy = y + (cy - y) * 0.22; el('circle', { cx: sx, cy: sy, r: 13, fill: col }, g); txt(g, sx, sy + 5, EXP[v], { anchor: 'middle', size: 15, fill: 'var(--onacc)', wt: 800 });
+    anim(g, 120 + i * 110, 'rise'); draw(p, 900, 200 + i * 110);
+  });
+  txt(s, w - 10, h - 6, res ? T('xanh: ủng hộ · đỏ: không ủng hộ · vàng: chưa kết luận', 'green: supported · red: not supported · amber: inconclusive') : T('dấu kỳ vọng theo lý thuyết', 'expected sign from theory'), { anchor: 'end', size: 11 });
+}
+
+/* 4. Exchange tiles of 27 banks, colored by mean NIM */
+function chTiles(host, hl) {
+  const w = W0, h = 400, s = svgIn(host, w, h), bm = X.bankmean;
+  const lo = 1.5, hi = 5.5, col = v => { const t = Math.max(0, Math.min(1, (v - lo) / (hi - lo))); return `color-mix(in srgb, var(--c1) ${Math.round(18 + t * 82)}%, var(--panel))` };
+  let y = 30; Object.entries(EXCH).forEach(([ex, list], gi) => {
+    txt(s, 20, y + 4, ex + ' · ' + list.length, { size: 12.5, fill: 'var(--ink)', wt: 700 }); y += 14;
+    list.forEach((b, i) => { const cx = 20 + (i % 9) * 68, cy = y + Math.floor(i / 9) * 62, g = el('g', {}, s); const r = el('rect', { x: cx, y: cy, width: 60, height: 52, rx: 9, fill: col(bm[b]), stroke: b === hl ? 'var(--c3)' : 'var(--line)', 'stroke-width': b === hl ? 3 : 1 }, g); txt(g, cx + 30, cy + 22, b, { anchor: 'middle', size: 13, fill: 'var(--ink)', wt: 700, extra: { style: 'stroke:none' } }); txt(g, cx + 30, cy + 40, fmt(bm[b], 2) + '%', { anchor: 'middle', size: 11, fill: 'var(--ink)', extra: { style: 'stroke:none' } }); tip(r, `<b>${b}</b> · ${ex}<br>${T('NIM trung bình', 'Mean NIM')} ${fmt(bm[b], 2)}%`); anim(g, gi * 200 + i * 35, 'rise') });
+    y += Math.ceil(list.length / 9) * 62 + 22
+  });
+  txt(s, w - 20, 18, T('Màu đậm hơn = NIM trung bình 2018–2023 cao hơn', 'Darker = higher mean NIM 2018–2023'), { anchor: 'end', size: 11 });
+}
+
+/* 5. Bank means bar, sorted */
+function chBankMeans(host, hl) {
+  const bm = Object.entries(X.bankmean), w = W0, h = 470, s = svgIn(host, w, h), f = frame(w, h, [40, 46, 30, 52], 0, 8.5, 0, bm.length);
+  axes(s, f, { yt: [], xt: [0, 2, 4, 6, 8], xf: v => v + '%' });
+  [0, 2, 4, 6, 8].forEach(v => el('line', { x1: f.X(v), x2: f.X(v), y1: f.t, y2: f.b, stroke: 'var(--grid)' }, s));
+  const rh = (f.b - f.t) / bm.length;
+  bm.forEach(([b, v], i) => { const y = f.t + i * rh, H = b === hl, g = el('g', {}, s); el('rect', { x: f.X(0), y: y + 2, width: f.X(v) - f.X(0), height: rh - 4, rx: 3, fill: H ? 'var(--c3)' : 'var(--c1)', 'fill-opacity': H ? 1 : .7 }, g); txt(g, f.l - 6, y + rh / 2 + 4, b, { anchor: 'end', size: 10.5, fill: H ? 'var(--c3s)' : 'var(--ink)', wt: H ? 800 : 500 }); txt(g, f.X(v) + 5, y + rh / 2 + 4, fmt(v, 2), { size: 10, fill: 'var(--mut)' }); anim(g, i * 25) });
+  const m = X.desc.NIM.mean, ml = el('line', { x1: f.X(m), x2: f.X(m), y1: f.t - 6, y2: f.b, stroke: 'var(--ink)', 'stroke-dasharray': '5 4', 'stroke-width': 1.6 }, s); txt(s, f.X(m) + 6, f.t - 12, T('trung bình mẫu ', 'sample mean ') + fmt(m, 2) + '%', { size: 11, fill: 'var(--ink)', wt: 600 });
+}
+
+/* 6. Within vs between SD */
+function chWB(host) {
+  const vs = ['NIM', 'CAP', 'SIZE', 'NPL'], w = W0, h = 340, s = svgIn(host, w, h), f = frame(w, h, [40, 20, 46, 60], 0, vs.length, 0, 1);
+  vs.forEach((v, i) => {
+    const d = X.desc[v], tot = d.within + d.between, x = f.X(i) + 18, bw = (f.r - f.l) / vs.length - 36, g = el('g', {}, s);
+    const sw = d.within / tot, y0 = f.b; el('rect', { x, y: f.Y(sw), width: bw, height: y0 - f.Y(sw), fill: 'var(--c2)', rx: 4 }, g); el('rect', { x, y: f.Y(1), width: bw, height: f.Y(sw) - f.Y(1), fill: 'var(--c1)', rx: 4 }, g);
+    txt(g, x + bw / 2, f.b + 18, v, { anchor: 'middle', size: 13, fill: 'var(--ink)', wt: 700 });
+    txt(g, x + bw / 2, (f.Y(1) + f.Y(sw)) / 2 + 4, T('giữa ', 'between ') + Math.round((1 - sw) * 100) + '%', { anchor: 'middle', size: 11, fill: 'var(--onacc)', wt: 700 });
+    if (sw > .12) txt(g, x + bw / 2, (f.Y(sw) + f.b) / 2 + 4, T('trong ', 'within ') + Math.round(sw * 100) + '%', { anchor: 'middle', size: 11, fill: 'var(--onacc)', wt: 700 }); else txt(g, x + bw / 2, f.Y(sw) - 6, T('trong ', 'within ') + Math.round(sw * 100) + '%', { anchor: 'middle', size: 11, fill: 'var(--c2s)', wt: 700 });
+    anim(g, i * 150, 'rise')
+  });
+  txt(s, f.l, 22, T('Tỷ trọng độ lệch chuẩn: giữa các ngân hàng và trong từng ngân hàng', 'Share of standard deviation: between banks vs within each bank'), { size: 12, fill: 'var(--ink)', wt: 600 });
+  const lg = el('g', {}, s); el('rect', { x: f.l, y: h - 18, width: 12, height: 12, fill: 'var(--c1)', rx: 2 }, lg); txt(lg, f.l + 18, h - 8, T('giữa các ngân hàng', 'between banks'), { size: 11 }); el('rect', { x: f.l + 170, y: h - 18, width: 12, height: 12, fill: 'var(--c2)', rx: 2 }, lg); txt(lg, f.l + 188, h - 8, T('trong từng ngân hàng qua thời gian', 'within each bank over time'), { size: 11 });
+}
+
+/* 7. Macro series (one value per year) */
+function chMacro(host) {
+  const w = W0, h = 340, s = svgIn(host, w, h), f = frame(w, h, [40, 30, 46, 46], 2017.6, 2023.4, 0, 9);
+  const c0 = f.X(2019.5), c1 = f.X(2022.5); el('rect', { x: c0, y: f.t, width: c1 - c0, height: f.b - f.t, fill: 'var(--c2)', 'fill-opacity': .1 }, s); txt(s, (c0 + c1) / 2, f.t + 14, 'COVID = 1', { anchor: 'middle', size: 11, fill: 'var(--c2s)', wt: 700 });
+  axes(s, f, { yt: [0, 3, 6, 9], xt: YEARS, yl: '%' });
+  [['GDP', 'var(--c1)'], ['INF', 'var(--c3)']].forEach(([v, c], k) => { const pts = YEARS.map(y => [f.X(y), f.Y(X.ymean[v][y])]), p = el('path', { d: 'M' + pts.map(q => q.join(' ')).join('L'), fill: 'none', stroke: c, 'stroke-width': 3 }, s); draw(p, 1000, k * 300); pts.forEach((q, i) => { const d = el('circle', { cx: q[0], cy: q[1], r: 5, fill: c, stroke: 'var(--bg)', 'stroke-width': 2 }, s); tip(d, `${v} ${YEARS[i]}: ${fmt(X.ymean[v][YEARS[i]], 2)}%`) }); txt(s, pts[5][0] + 8, pts[5][1] + 4, v, { size: 12, fill: c, wt: 800 }) });
+  txt(s, f.l, h - 8, T('Mỗi biến vĩ mô chỉ có 6 giá trị, giống nhau cho cả 27 ngân hàng trong một năm.', 'Each macro variable has 6 values only, identical for all 27 banks in a year.'), { size: 11 });
+}
+
+/* 8. Coefficient plot: FE with 95% CI (+ RE, pooled markers) */
+function chCoef(host, o = {}) {
+  const vs = VARS.slice().sort((a, b) => ['NPL', 'SIZE', 'CAP', 'INF', 'GDP', 'COVID'].indexOf(a) - ['NPL', 'SIZE', 'CAP', 'INF', 'GDP', 'COVID'].indexOf(b));
+  const w = W0, h = 380, s = svgIn(host, w, h), f = frame(w, h, [40, 70, 50, 70], -0.35, 0.65, 0, vs.length);
+  axes(s, f, { yt: [], xt: [-0.2, 0, 0.2, 0.4, 0.6], xf: v => fmt(v, 1) });
+  [-0.2, 0.2, 0.4, 0.6].forEach(v => el('line', { x1: f.X(v), x2: f.X(v), y1: f.t, y2: f.b, stroke: 'var(--grid)' }, s));
+  el('line', { x1: f.X(0), x2: f.X(0), y1: f.t - 8, y2: f.b, stroke: 'var(--ink)', 'stroke-width': 1.5 }, s);
+  const rh = (f.b - f.t) / vs.length;
+  vs.forEach((v, i) => {
+    const y = f.t + rh * (i + .5), [b, se, p] = R.tab.fe[v], g = el('g', {}, s), sig = p < .05;
+    txt(g, f.l - 10, y + 4, v, { anchor: 'end', size: 13, fill: 'var(--ink)', wt: 700 });
+    const ci = el('line', { x1: f.X(b - 1.96 * se), x2: f.X(b + 1.96 * se), y1: y, y2: y, stroke: sig ? 'var(--c1)' : 'var(--mut)', 'stroke-width': 6, 'stroke-linecap': 'round', 'stroke-opacity': .45 }, g);
+    if (o.all) { const re = R.tab.re[v][0], po = R.tab.pooled[v][0]; el('rect', { x: f.X(re) - 4.5, y: y - 13, width: 9, height: 9, fill: 'none', stroke: 'var(--c4)', 'stroke-width': 1.8, transform: `rotate(45 ${f.X(re)} ${y - 8.5})` }, g); el('circle', { cx: f.X(po), cy: y + 10, r: 4, fill: 'none', stroke: 'var(--c2)', 'stroke-width': 1.8 }, g) }
+    const dot = el('circle', { cx: f.X(b), cy: y, r: 7, fill: sig ? 'var(--c1)' : 'var(--panel)', stroke: sig ? 'var(--c1)' : 'var(--mut)', 'stroke-width': 2 }, g);
+    txt(g, f.r + 8, y + 4, fsgn(b, 3), { size: 12, fill: 'var(--ink)', wt: 700 });
+    tip(dot, `<b>${v}</b> FEM: ${fsgn(b, 3)} (SE ${fmt(se, 3)}, p ${fp(p)})`); anim(g, i * 120, 'rise');
+  });
+  txt(s, f.l, 22, T('Hệ số FEM và khoảng tin cậy 95% (sai số chuẩn cụm theo ngân hàng)', 'FEM coefficients with 95% CI (bank-clustered standard errors)'), { size: 12, fill: 'var(--ink)', wt: 600 });
+  const lg = el('g', {}, s), ly = h - 10; el('circle', { cx: f.l + 4, cy: ly - 4, r: 5, fill: 'var(--c1)' }, lg); txt(lg, f.l + 14, ly, T('có ý nghĩa 5%', 'significant at 5%'), { size: 11 }); el('circle', { cx: f.l + 140, cy: ly - 4, r: 5, fill: 'var(--panel)', stroke: 'var(--mut)', 'stroke-width': 2 }, lg); txt(lg, f.l + 150, ly, T('không có ý nghĩa', 'not significant'), { size: 11 });
+  if (o.all) { el('rect', { x: f.l + 286, y: ly - 9, width: 8, height: 8, fill: 'none', stroke: 'var(--c4)', 'stroke-width': 1.8, transform: `rotate(45 ${f.l + 290} ${ly - 5})` }, lg); txt(lg, f.l + 300, ly, 'REM', { size: 11 }); el('circle', { cx: f.l + 354, cy: ly - 4, r: 4, fill: 'none', stroke: 'var(--c2)', 'stroke-width': 1.8 }, lg); txt(lg, f.l + 364, ly, 'Pooled OLS', { size: 11 }) }
+}
+
+/* 9. Between scatter: bank-mean X vs bank-mean NIM, with between slope and within slope */
+function chBetween(host, v = 'CAP') {
+  const w = W0, h = 380, s = svgIn(host, w, h), banks = X.banks;
+  const pts = banks.map(b => { const r = byBank[b], ix = { CAP: 3, SIZE: 4, NPL: 5 }[v]; return [b, r.reduce((a, q) => a + q[ix], 0) / r.length, r.reduce((a, q) => a + q[2], 0) / r.length] });
+  const xs = pts.map(p => p[1]), x0 = Math.floor(Math.min(...xs)) - .5, x1 = Math.ceil(Math.max(...xs)) + .5;
+  const f = frame(w, h, [40, 24, 50, 46], x0, x1, 0, 8.5); axes(s, f, { yt: [0, 2, 4, 6, 8], xt: nice(x0, x1, 6), xf: z => fmt(z, 0), yl: T('NIM trung bình, %', 'mean NIM, %') });
+  txt(s, f.r, f.b + 38, T('trung bình ', 'mean ') + v + (v === 'SIZE' ? '' : ' (%)'), { anchor: 'end', size: 11.5, wt: 600 });
+  const mx = xs.reduce((a, b) => a + b, 0) / xs.length, my = pts.reduce((a, p) => a + p[2], 0) / pts.length;
+  const bb = R.between[v][0], bw = R.tab.fe[v][0];
+  const line = (b, c, dash, lab, dy) => { const p = el('path', { d: `M${f.X(x0)} ${f.Y(my + b * (x0 - mx))} L${f.X(x1)} ${f.Y(my + b * (x1 - mx))}`, stroke: c, 'stroke-width': 2.6, fill: 'none', 'stroke-dasharray': dash || '' }, s); draw(p, 900, 300); txt(s, f.X(x1) - 4, f.Y(my + b * (x1 - mx)) + dy, lab, { anchor: 'end', size: 11.5, fill: c, wt: 700 }) };
+  pts.forEach((p, i) => { const c = el('circle', { cx: f.X(p[1]), cy: f.Y(Math.min(p[2], 8.4)), r: 5.5, fill: p[0] === 'PGB' ? 'var(--c3)' : 'var(--c1)', 'fill-opacity': .75 }, s); tip(c, `<b>${p[0]}</b><br>${v} ${fmt(p[1], 2)} · NIM ${fmt(p[2], 2)}%`); anim(c, i * 20) });
+  { const pg = pts.find(p => p[0] === 'PGB'); txt(s, f.X(pg[1]) + 9, f.Y(pg[2]) + 4, 'PGB', { size: 11.5, fill: 'var(--c3s)', wt: 800 }) }
+  line(bb, 'var(--c1s)', '', T('giữa các NH: ', 'between banks: ') + fsgn(bb, 3), -8);
+  line(bw, 'var(--c2s)', '6 5', T('trong từng NH (FEM): ', 'within bank (FEM): ') + fsgn(bw, 3), 18);
+}
+
+/* 10. Clustered p vs wild-bootstrap p for macro variables */
+function chBoot(host) {
+  const vs = ['INF', 'GDP', 'COVID'], w = W0, h = 320, s = svgIn(host, w, h), f = frame(w, h, [40, 30, 50, 60], 0, vs.length, 0, 0.12);
+  axes(s, f, { yt: [0, 0.05, 0.1], yf: z => fmt(z, 2), yl: 'p-value' });
+  el('line', { x1: f.l, x2: f.r, y1: f.Y(.05), y2: f.Y(.05), stroke: 'var(--c3)', 'stroke-dasharray': '5 4', 'stroke-width': 1.6 }, s); txt(s, f.r, f.Y(.05) - 6, T('ngưỡng 5%', '5% threshold'), { anchor: 'end', size: 11, fill: 'var(--c3s)', wt: 700 });
+  const bw = (f.r - f.l) / vs.length;
+  vs.forEach((v, i) => { const p1 = R.tab.fe[v][2], p2 = R.wild[v].p_wild, x = f.l + i * bw + bw * .18, ww = bw * .28, g = el('g', {}, s);
+    el('rect', { x, y: f.Y(Math.max(p1, .002)), width: ww, height: f.b - f.Y(Math.max(p1, .002)), fill: 'var(--c1)', rx: 3 }, g); txt(g, x + ww / 2, f.Y(Math.max(p1, .002)) - 6, fp(p1), { anchor: 'middle', size: 11, fill: 'var(--ink)' });
+    el('rect', { x: x + ww + 8, y: f.Y(p2), width: ww, height: f.b - f.Y(p2), fill: 'var(--c2)', rx: 3 }, g); txt(g, x + ww * 1.5 + 8, f.Y(p2) - 6, fmt(p2, 3), { anchor: 'middle', size: 11, fill: 'var(--ink)' });
+    txt(g, x + ww + 4, f.b + 18, v, { anchor: 'middle', size: 13, fill: 'var(--ink)', wt: 700 }); anim(g, i * 160, 'rise') });
+  const lg = el('g', {}, s); el('rect', { x: f.l, y: h - 18, width: 12, height: 12, fill: 'var(--c1)', rx: 2 }, lg); txt(lg, f.l + 18, h - 8, T('sai số chuẩn cụm theo ngân hàng', 'bank-clustered SE'), { size: 11 }); el('rect', { x: f.l + 230, y: h - 18, width: 12, height: 12, fill: 'var(--c2)', rx: 2 }, lg); txt(lg, f.l + 248, h - 8, T('wild bootstrap theo năm (G = 6)', 'wild bootstrap by year (G = 6)'), { size: 11 });
+}
+
+/* 11. Forecast RMSE */
+function chRMSE(host) {
+  const w = W0, h = 300, s = svgIn(host, w, h), m = R.rolling_mean, rows = [['naive', T('NIM năm trước', 'Previous-year NIM')], ['fe', 'FEM'], ['pooled', 'Pooled OLS']], f = frame(w, h, [40, 60, 40, 150], 0, 3, 0, 3);
+  axes(s, f, { yt: [], xt: [0, 1, 2, 3], xf: z => fmt(z, 1) }); [1, 2, 3].forEach(v => el('line', { x1: f.X(v), x2: f.X(v), y1: f.t, y2: f.b, stroke: 'var(--grid)' }, s));
+  const rh = (f.b - f.t) / 3; rows.forEach(([k, lab], i) => { const y = f.t + i * rh + 10, g = el('g', {}, s), c = k === 'naive' ? 'var(--c1)' : k === 'fe' ? 'var(--c2)' : 'var(--c3)'; el('rect', { x: f.l, y, width: f.X(m[k]) - f.l, height: rh - 20, rx: 4, fill: c }, g); txt(g, f.l - 10, y + (rh - 20) / 2 + 4, lab, { anchor: 'end', size: 12.5, fill: 'var(--ink)', wt: 600 }); txt(g, f.X(m[k]) + 8, y + (rh - 20) / 2 + 4, fmt(m[k], 2), { size: 12, fill: 'var(--ink)', wt: 700 }); anim(g, i * 150, 'rise') });
+  txt(s, f.l, 22, T('RMSE dự báo ngoài mẫu (cửa sổ mở rộng, 2021–2023; thấp hơn là tốt hơn)', 'Out-of-sample forecast RMSE (expanding window, 2021–2023; lower is better)'), { size: 12, fill: 'var(--ink)', wt: 600 });
+}
+
+/* 12. PGBank vs sample */
+function chPGB(host, v = 'NIM') {
+  const w = W0, h = 360, s = svgIn(host, w, h), d = X.pgb[v], ys = YEARS, vals = ys.map(y => d[y][0]).concat(ys.map(y => d[y][2])), lo = Math.floor(Math.min(...vals) - .5), hi = Math.ceil(Math.max(...vals) + .5);
+  const f = frame(w, h, [44, 50, 46, 46], 2017.6, 2023.4, Math.max(0, lo), hi); axes(s, f, { xt: ys, yd: v === 'SIZE' ? 0 : 1, yl: v + (v === 'SIZE' ? '' : ', %') });
+  const ln = (k, c, dash) => { const p = el('path', { d: 'M' + ys.map(y => f.X(y) + ' ' + f.Y(d[y][k])).join('L'), fill: 'none', stroke: c, 'stroke-width': 3, 'stroke-dasharray': dash || '' }, s); draw(p, 1000, k === 0 ? 0 : 200) };
+  ln(2, 'var(--mut)', '6 5'); ln(0, 'var(--c3)');
+  ys.forEach((y, i) => { const c = el('circle', { cx: f.X(y), cy: f.Y(d[y][0]), r: 6, fill: 'var(--c3)', stroke: 'var(--bg)', 'stroke-width': 2 }, s); const t = txt(s, f.X(y), f.Y(d[y][0]) - 12, '#' + d[y][1], { anchor: 'middle', size: 11, fill: 'var(--c3s)', wt: 700 }); anim(t, 600 + i * 90); tip(c, `PGB ${y}: ${fmt(d[y][0], 2)} · ${T('hạng', 'rank')} ${d[y][1]}/27 · ${T('TB mẫu', 'sample mean')} ${fmt(d[y][2], 2)}`) });
+  txt(s, f.X(2023) + 8, f.Y(d[2023][0]) + 4, 'PGB', { size: 12, fill: 'var(--c3s)', wt: 800 }); txt(s, f.X(2023) + 8, f.Y(d[2023][2]) + 4, T('TB 27 NH', '27-bank mean'), { size: 11 });
+  txt(s, f.l, h - 8, T('Nhãn #: thứ hạng của PGB trong 27 ngân hàng (1 = cao nhất).', 'Label #: PGB’s rank among 27 banks (1 = highest).'), { size: 11 });
+}
+
+/* 13. Robustness: NPL coefficient across specifications */
+function chRobust(host) {
+  const rows = [
+    [T('FEM (chính)', 'FEM (main)'), R.tab.fe.NPL[0], R.tab.fe.NPL[2]],
+    ['REM', R.tab.re.NPL[0], R.tab.re.NPL[2]],
+    [T('FEM + hiệu ứng năm', 'FEM + year effects'), R.twfe.NPL[0], R.twfe.NPL[2]],
+    [T('Winsor hoá 1%', 'Winsorised 1%'), R.winsor.NPL[0], R.winsor.NPL[1]],
+    [T('Bỏ từng NH: nhỏ nhất', 'Leave-one-bank-out: min'), R.lobo_NPL.min[1], R.lobo_NPL.min[2]],
+    [T('Bỏ từng NH: lớn nhất', 'Leave-one-bank-out: max'), R.lobo_NPL.max[1], R.lobo_NPL.max[2]]];
+  const w = W0, h = 330, s = svgIn(host, w, h), f = frame(w, h, [40, 130, 34, 175], -0.26, 0.02, 0, rows.length);
+  axes(s, f, { yt: [], xt: [-0.25, -0.2, -0.15, -0.1, -0.05, 0], xf: z => fmt(z, 2) });
+  el('line', { x1: f.X(0), x2: f.X(0), y1: f.t, y2: f.b, stroke: 'var(--ink)' }, s);
+  const rh = (f.b - f.t) / rows.length; rows.forEach((r, i) => { const y = f.t + rh * (i + .5), g = el('g', {}, s); el('line', { x1: f.X(0), x2: f.X(r[1]), y1: y, y2: y, stroke: 'var(--c3)', 'stroke-width': 2, 'stroke-opacity': .5 }, g); el('circle', { cx: f.X(r[1]), cy: y, r: 6.5, fill: 'var(--c3)' }, g); txt(g, f.l - 10, y + 4, r[0], { anchor: 'end', size: 12, fill: 'var(--ink)' }); txt(g, f.r + 8, y + 4, fsgn(r[1], 3) + ' (p ' + fp(r[2]) + ')', { size: 11 }); anim(g, i * 110, 'rise') });
+  txt(s, f.l, 22, T('Hệ số NPL qua các đặc tả kiểm tra độ vững', 'NPL coefficient across robustness specifications'), { size: 12, fill: 'var(--ink)', wt: 600 });
+}
+
+/* 14. Correlation heatmap */
+function chCorr(host) {
+  const vs = ['NIM', 'CAP', 'SIZE', 'NPL', 'INF', 'GDP', 'COVID'], n = vs.length, w = W0, h = 420, s = svgIn(host, w, h), cs = 50, x0 = 140, y0 = 40;
+  vs.forEach((a, i) => { txt(s, x0 - 10, y0 + i * cs + cs / 2 + 4, a, { anchor: 'end', size: 12, fill: 'var(--ink)', wt: 700 }); txt(s, x0 + i * cs + cs / 2, y0 - 10, a, { anchor: 'middle', size: 11.5, fill: 'var(--ink)', wt: 700 });
+    vs.forEach((b, j) => { if (j > i) return; const v = X.corr[a][b], g = el('g', {}, s), c = v >= 0 ? 'var(--c1)' : 'var(--c3)'; el('rect', { x: x0 + j * cs + 2, y: y0 + i * cs + 2, width: cs - 4, height: cs - 4, rx: 5, fill: i === j ? 'var(--grid)' : c, 'fill-opacity': i === j ? 1 : Math.min(.9, .08 + Math.abs(v)) }, g); txt(g, x0 + j * cs + cs / 2, y0 + i * cs + cs / 2 + 4, fmt(v, 2), { anchor: 'middle', size: 11, fill: Math.abs(v) > .45 && i !== j ? 'var(--onacc)' : 'var(--ink)', wt: 600 , extra: { style: 'stroke:none' } }); anim(g, (i + j) * 30) }) });
+  txt(s, x0, h - 12, T('Tương quan Pearson; 162 quan sát.', 'Pearson correlations; 162 observations.'), { size: 11 });
+}
+
+const root=document.documentElement;
+function setLang(l){LANG=l;root.lang=l;try{localStorage.setItem('nim_lang',l)}catch(_){}document.querySelectorAll('#lg [data-l]').forEach(s=>s.className=s.dataset.l===l?'on':'off');document.title=l==='en'?'Net interest margin of Vietnamese banks, 2018–2023':'Biên lãi ròng ngân hàng Việt Nam 2018–2023';chCoef(document.getElementById('G'))}
+document.getElementById('lg').onclick=()=>setLang(LANG==='en'?'vi':'en');
+const th=document.getElementById('th'),isD=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;function ic(){th.textContent=isD()?'☀':'☾'}
+try{const t=localStorage.getItem('nim_theme');if(t)root.dataset.theme=t}catch(_){}ic();th.onclick=()=>{root.dataset.theme=isD()?'light':'dark';try{localStorage.setItem('nim_theme',root.dataset.theme)}catch(_){}ic()};
+setLang(LANG);</script></body></html>

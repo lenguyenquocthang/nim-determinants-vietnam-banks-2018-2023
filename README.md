@@ -1,47 +1,48 @@
-# Determinants of Net Interest Margin in Vietnamese Joint-Stock Banks, 2018–2023
+# Determinants of Net Interest Margin in Vietnamese Commercial Banks, 2018–2023
 
-Panel-econometric study of bank net interest margin (NIM) for **27 listed Vietnamese joint-stock commercial banks over 2018–2023 (N·T = 162)**, with a case focus on PGBank. Part of my [quant portfolio](https://github.com/lenguyenquocthang/quant-portfolio); a related study is [nim-determinants-vietnam-banks](https://github.com/lenguyenquocthang/nim-determinants-vietnam-banks).
+Panel study of the net interest margin (NIM) of **27 listed Vietnamese joint-stock commercial banks, 2018–2023 (162 bank-years)**, with a PGBank case. Part of my [quant portfolio](https://github.com/lenguyenquocthang/quant-portfolio); a related study is [nim-determinants-vietnam-banks](https://github.com/lenguyenquocthang/nim-determinants-vietnam-banks).
 
 **Pages:** [Landing](https://lenguyenquocthang.github.io/nim-determinants-vietnam-banks-2018-2023/) · [Scroll presentation](https://lenguyenquocthang.github.io/nim-determinants-vietnam-banks-2018-2023/presentation/) · [Research report](https://lenguyenquocthang.github.io/nim-determinants-vietnam-banks-2018-2023/report/)
 
 ## Specification
 
-$$\mathrm{NIM}_{it}=\alpha_i+\beta_1\,\mathrm{CAP}_{it}+\beta_2\,\mathrm{SIZE}_{it}+\beta_3\,\mathrm{NPL}_{it}+\beta_4\,\mathrm{INF}_t+\beta_5\,\mathrm{GDP}_t+\beta_6\,\mathrm{COVID}_t+\varepsilon_{it}$$
+$$\mathrm{NIM}_{it}=\alpha_i+\beta_1\mathrm{CAP}_{it}+\beta_2\mathrm{SIZE}_{it}+\beta_3\mathrm{NPL}_{it}+\beta_4\mathrm{INF}_t+\beta_5\mathrm{GDP}_t+\beta_6\mathrm{COVID}_t+\varepsilon_{it}$$
 
-CAP is equity capital size (%), SIZE is $\log_2$(total assets), NPL the non-performing loan ratio (%), INF and GDP are year-level macro series, and COVID is a dummy for 2019–2022. Estimated by Pooled OLS, FEM, REM and FGLS (Stata 17).
+CAP = equity / total assets (%), SIZE = $\log_2$ total assets (one unit = a doubling of assets), NPL = non-performing loan ratio (%), INF and GDP are annual macro series, COVID = 1 for 2020–2022.
 
-## Model selection and diagnostics
-The F test and Breusch–Pagan LM reject pooled OLS; Hausman ($p=0.0036$) selects FEM over REM. Residual diagnostics reject homoskedasticity, serial independence (autocorrelation $p=0.0009$) and cross-sectional independence ($p=0.0092$); mean VIF is 1.32. The reported estimator is therefore **FGLS** (Stata `xtgls`), which addresses the three violations.
+## Method
+Pooled OLS, fixed effects (FEM) and random effects (REM). The F test ($F=24.07$) and Breusch–Pagan LM ($LM=192.3$) reject pooled OLS; Hausman ($H=22.72$, $p<0.001$) favours FEM, which is the main model (a cluster-robust Mundlak test does not reject REM, $p=0.52$, so REM is reported alongside). Residuals are heteroskedastic (modified Wald $p<0.001$) and autocorrelated (Wooldridge $F=13.0$, $p=0.001$) with no cross-sectional dependence (Pesaran CD $p=0.66$): inference uses **bank-clustered standard errors**. Year-level variables are also tested with a **wild cluster bootstrap by year** (6 clusters, Webb weights).
 
-## Results (FGLS)
-| Variable | Coef. | Inference | Expected sign | Reading |
-|---|---|---|---|---|
-| CAP | +0.185 | $z=7.06$ | + | supported |
-| SIZE | +0.294 | $z=6.21$ | + | supported |
-| NPL | −0.052 | $z=-4.29$ | − | supported |
-| INF | −0.053 | $p=0.249$ | ± | insignificant, consistent with two-way expectation |
-| GDP | +0.031 | $p=0.010$ | − | **opposite sign**, not supported |
-| COVID | +0.128 | $p=0.044$ | − | **opposite sign**, not supported (sign corrected, see `ERRATA.md`) |
+## Results (FEM, bank-clustered SE)
+| Variable | Expected | Coef. | p | Bootstrap p | Reading |
+|---|---|---|---|---|---|
+| NPL | − | −0.055 | <0.001 | – | supported; robust in every specification |
+| SIZE | + | +0.207 | 0.072 | – | supported; between-bank effect +0.454 (p = 0.001) |
+| CAP | + | +0.038 | 0.720 | – | partly supported: between-bank +0.317 (p = 0.001), not within |
+| INF | ± | −0.105 | 0.019 | 0.103 | inconclusive |
+| GDP | − | +0.063 | <0.001 | 0.084 | opposite sign |
+| COVID | − | +0.209 | 0.007 | 0.014 | opposite sign: NIM 3.36% in 2020–2022 vs 3.16% |
 
-Standardised effects: CAP +0.41, SIZE +0.33, NPL −0.10, others below 0.06 in absolute value. NIM has mean 3.26% and range 0.59–9.43%; most of the variance is between banks.
+Within $R^2$ = 0.20. A typical within-bank NPL movement (SD 2.15 pp) corresponds to about 0.12 pp lower NIM. Out of sample (expanding window, 2021–2023) the FEM RMSE is 0.72 versus 0.55 for last year's NIM: the model is explanatory, not predictive.
 
-## Independent re-estimation (Python)
-FEM with bank-clustered errors on the data appendix: NPL −0.055 ($p<0.001$); within SIZE and CAP effects are weak while between effects are large (0.454 and 0.317), i.e. these variables explain cross-sectional rather than time-series variation. With G = 6 year clusters, a wild bootstrap by year gives COVID $p=0.014$ and GDP $p=0.084$. A rolling-origin forecast test finds FEM **not** better than a naive benchmark out of sample (RMSE 0.72 vs 0.55): the specification is explanatory, not predictive.
+**PGBank:** mean NIM 2.73% vs 3.26% (rank 18/27), second-smallest balance sheet, equity ratio rank 6, NPL rank 3; below the sector mean in all six years.
 
 ## Limitations
-27 of 33 banks and six years; INF, GDP and COVID take only six distinct values, so their effects are weakly identified and cluster-robust inference is fragile; COVID is a single dummy; NPL zeros in three bank-years are missing values; results describe associations, not causal effects. Statements on PGBank are limited to what the source study and the data appendix show.
+27 of 33 listed banks, six years; macro variables take six values each, so their effects are weakly identified; COVID is a single dummy; associations, not causal effects.
 
 ## Repository
 | Path | Content |
 |---|---|
-| `presentation/` | Interactive scroll presentation (VI/EN, light/dark, equations under "Technical") |
-| `report/` | Research report with Appendix A (data reconciliation) and B (independent check) |
-| `data/` | Balanced panel: NIM, CAP, SIZE, NPL, INF, GDP, COVID |
-| `reestimation/` | Python code: Pooled/FEM/REM, clustered and wild-bootstrap inference, rolling-origin test |
-| `ERRATA.md`, `SUMMARY.md` | Reconciliation notes; one-page summary |
+| `presentation/` | Scroll presentation (VI/EN, light/dark) |
+| `report/` | Research report (VI/EN) with a data appendix |
+| `data/` | Cleaned 27 × 6 panel and variable notes |
+| `reestimation/` | Python code reproducing every table and figure |
+| `SUMMARY.md` | One-page summary |
 
 ```bash
 cd reestimation && pip install -r requirements.txt
-python run.py --data <practicum_workbook.xlsx> --out results && python make_figures.py
+python run.py            # reads ../data/panel_27_banks_2018_2023_clean.xlsx, writes results/nim_results.json
+python make_figures.py
 ```
-The source workbook is not redistributed; `data/` holds the cleaned panel used on the pages.
+
+Academic analysis; not investment advice.
