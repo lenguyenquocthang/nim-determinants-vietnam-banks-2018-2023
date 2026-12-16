@@ -1,563 +1,392 @@
-<!doctype html>
-<html lang="vi" data-theme="light">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Yếu tố tác động đến NIM của ngân hàng thương mại Việt Nam, 2018–2023 · Báo cáo</title>
-<meta name="description" content="Báo cáo thực hành nghề nghiệp: dữ liệu bảng 27 ngân hàng TMCP niêm yết, 2018–2023 (162 quan sát), Pooled OLS, FEM, REM, FGLS. Practicum report on NIM determinants of Vietnamese banks.">
-<script>document.documentElement.className+=" js"</script>
-<style>
-:root{--bg:#F7F7F2;--ink:#171C1E;--mute:#5B6365;--acc:#327F76;--line:#C7CFCC;--warn:#BB6946;--soft:#EEEFE8;--accsoft:rgba(50,127,118,.10);--warnsoft:rgba(187,105,70,.11);
---serif:"Noto Serif","Cambria","Times New Roman",Times,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}
-:root[data-theme=dark]{--bg:#101415;--ink:#E6ECEA;--mute:#9DA7A5;--acc:#62B5AA;--line:#2D3739;--warn:#E49873;--soft:#171D1F;--accsoft:rgba(98,181,170,.13);--warnsoft:rgba(228,152,115,.13)}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);overflow-x:clip}
-html[lang=vi] .en,html[lang=en] .vi{display:none!important}
-a{color:var(--acc)}
-.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
-/* top bar */
-.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.bar .wrap{display:flex;align-items:center;gap:18px;height:48px}
-.brand{font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
-.nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
-.nav::-webkit-scrollbar{display:none}
-.nav a{font:500 12px/1 var(--mono);color:var(--mute);text-decoration:none;padding:8px 9px;white-space:nowrap;border-bottom:2px solid transparent}
-.nav a:hover,.nav a.on{color:var(--ink);border-color:var(--acc)}
-.tog{display:flex;gap:6px}
-.tog button{font:600 11px/1 var(--mono);background:none;color:var(--ink);border:1px solid var(--line);padding:7px 9px;cursor:pointer;border-radius:2px}
-.tog button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-/* type */
-h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.18;margin:0}
-h1{font-size:clamp(30px,4.6vw,56px);letter-spacing:-.015em}
-h2{font-size:clamp(24px,3vw,36px);letter-spacing:-.01em;margin-bottom:6px}
-h3{font-size:19px;margin:30px 0 8px}
-p{margin:0 0 14px;max-width:68ch}
-.kick{font:600 11px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--acc)}
-.mono{font-family:var(--mono)}
-.mute{color:var(--mute)}
-small,.cap{font-size:13px;color:var(--mute);line-height:1.5}
-.cap{font-family:var(--mono);font-size:11.5px;margin-top:8px;max-width:none}
-/* sections */
-section{padding:clamp(48px,8vw,92px) 0;border-top:1px solid var(--line)}
-.sh{display:flex;align-items:baseline;gap:14px;margin-bottom:26px}
-.sn{font:500 12px/1 var(--mono);color:var(--acc);letter-spacing:.06em}
-.cols{display:grid;grid-template-columns:minmax(0,7.4fr) minmax(0,3.6fr);gap:clamp(28px,5vw,64px);align-items:start}
-.full{grid-column:1/-1}
-aside.note{border-left:2px solid var(--line);padding:2px 0 2px 16px;font-size:13px;color:var(--mute);line-height:1.55}
-aside.note b{display:block;font:600 10.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-bottom:6px}
-aside.note.w{border-color:var(--warn)}
-aside.note.a{border-color:var(--acc)}
-/* hero */
-.hero{padding:clamp(36px,6vw,72px) 0 clamp(40px,6vw,72px);border-top:0}
-.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:end}
-.deck{font:400 clamp(17px,1.6vw,20px)/1.55 var(--serif);color:var(--ink);margin:18px 0 22px;max-width:58ch}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:26px}
-.facts div{padding:12px 12px 0 0}
-.facts b{display:block;font:600 clamp(24px,2.4vw,32px)/1 var(--serif);letter-spacing:-.01em;white-space:nowrap}
-.facts span{display:block;font-size:12px;color:var(--mute);margin-top:6px;line-height:1.35}
-.by{font:500 12px/1.5 var(--mono);color:var(--mute);margin-top:22px}
-.scope{border-left:2px solid var(--acc);padding:2px 0 2px 14px;margin-top:20px;font-size:14px;color:var(--mute);max-width:60ch}
-figure{margin:0}
-figure svg{display:block;width:100%;height:auto;overflow:visible}
-/* tables */
-.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:6px 0 4px}
-table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
-th,td{padding:8px 12px 8px 0;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-thead th{font:600 11px/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--ink);white-space:nowrap}
-td.n,th.n{text-align:right;padding-right:14px;white-space:nowrap}
-tbody tr:last-child td{border-bottom:1px solid var(--ink)}
-tr.hl td{background:var(--accsoft)}
-tr.fl td{background:var(--warnsoft)}
-td sup{font-size:10px;color:var(--acc);font-weight:700}
-.tag{font:600 10.5px/1 var(--mono);letter-spacing:.05em;padding:3px 6px;border:1px solid var(--line);border-radius:2px;white-space:nowrap;display:inline-block}
-.tag.ok{color:var(--acc);border-color:var(--acc)}
-.tag.no{color:var(--warn);border-color:var(--warn)}
-.sgn{font-family:var(--mono);font-weight:600}
-/* eq */
-.eq{font:italic 17px/1.9 var(--serif);padding:14px 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px 0 18px;overflow-x:auto;white-space:nowrap}
-.eq i{font-style:italic}.eq sub{font-size:.7em}
-/* flow */
-.flow{list-style:none;margin:10px 0 22px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:s}
-.flow li{position:relative;padding:34px 14px 0 0;border-top:2px solid var(--ink);font-size:13.5px;line-height:1.45;counter-increment:s}
-.flow li::before{content:"0" counter(s);position:absolute;top:8px;left:0;font:600 11px/1 var(--mono);color:var(--acc)}
-.flow li::after{content:"";position:absolute;top:-6px;left:0;width:10px;height:10px;background:var(--bg);border:2px solid var(--ink);border-radius:50%}
-.flow li.fin{border-color:var(--acc)}.flow li.fin::after{border-color:var(--acc);background:var(--acc)}
-.flow b{display:block;font:600 14px/1.3 var(--sans);margin-bottom:4px}
-.flow span{color:var(--mute);font-size:12.5px}
-/* lists */
-ol.rq{margin:0 0 14px;padding-left:22px;max-width:68ch}ol.rq li{margin-bottom:6px}
-dl.def{margin:0}dl.def dt{font:600 13px/1.4 var(--mono);margin-top:14px}dl.def dd{margin:2px 0 0;color:var(--mute);max-width:66ch}
-.banks{display:grid;grid-template-columns:90px minmax(0,1fr);gap:6px 14px;font-size:13px}
-.banks b{font:600 11px/1.9 var(--mono);color:var(--mute)}
-.banks span{font:500 12px/1.9 var(--mono);display:inline-block;margin-right:9px}
-/* boxes */
-.bx{border:1px solid var(--line);padding:18px 20px;margin:20px 0}
-.bx.w{border-color:var(--warn);background:var(--warnsoft)}
-.bx.a{border-color:var(--acc);background:var(--accsoft)}
-.bx h3{margin-top:0;font-size:16px;font-family:var(--sans)}
-.bx p:last-child{margin-bottom:0}
-.lab{display:inline-block;font:600 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;margin-right:8px;color:var(--bg);background:var(--ink);vertical-align:middle}
-.lab.a{background:var(--acc)}.lab.w{background:var(--warn)}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
-.three>div{border-top:2px solid var(--ink);padding-top:12px}
-.three>div.a{border-color:var(--acc)}.three>div.w{border-color:var(--warn)}
-.heat td{text-align:center;padding:6px 4px;font-size:12.5px;border:1px solid var(--bg)}
-.heat th{padding:6px 4px;text-align:center}
-footer{border-top:1px solid var(--ink);padding:36px 0 60px;font-size:13px;color:var(--mute)}
-footer p{max-width:80ch}
-@media(max-width:900px){
-.cols,.hgrid{grid-template-columns:minmax(0,1fr)}
-.three{grid-template-columns:minmax(0,1fr)}
-.flow{grid-template-columns:minmax(0,1fr);gap:0;border-left:2px solid var(--ink);margin-left:5px}
-.flow li{border-top:0;padding:0 0 18px 22px}.flow li::before{position:static;display:block;margin-bottom:4px}
-.flow li::after{top:2px;left:-8px}
-.facts{grid-template-columns:repeat(2,minmax(0,1fr))}
-.brand{display:none}
-}
-@media(max-width:520px){body{font-size:15.5px}.banks{grid-template-columns:minmax(0,1fr)}th,td{padding-right:9px}}
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yếu tố tác động đến NIM ngân hàng Việt Nam, 2018–2023 · Báo cáo</title><meta name="description" content="Research report: determinants of net interest margin in 27 Vietnamese listed banks, 2018–2023.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"><style>:root{--bg:#f6f4ef;--panel:#ffffff;--ink:#14212b;--mut:#5a6670;--line:#dcd8cf;--grid:rgba(20,33,43,.09);
+ --c1:#0f8f7e;--c1s:#0b7466;--c2:#d08a12;--c2s:#a86c06;--c3:#d4493f;--c3s:#b3352c;--c4:#4f5fd1;--ok:#16935f;--bad:#cf3b3b;--onacc:#ffffff;
+ --serif:"Noto Serif",Georgia,"Times New Roman",serif;--sans:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,Arial,sans-serif;--mono:"JetBrains Mono",Consolas,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1416;--panel:#172024;--ink:#e8eef0;--mut:#9aa9b0;--line:#2a363b;--grid:rgba(232,238,240,.08);
+ --c1:#3cc9b4;--c1s:#5fd8c5;--c2:#f0b54a;--c2s:#f5c46b;--c3:#ff7a6b;--c3s:#ff9487;--c4:#8f9bff;--ok:#43d08f;--bad:#ff6b6b;--onacc:#0f1416}}
+:root[data-theme=dark]{--bg:#0f1416;--panel:#172024;--ink:#e8eef0;--mut:#9aa9b0;--line:#2a363b;--grid:rgba(232,238,240,.08);
+ --c1:#3cc9b4;--c1s:#5fd8c5;--c2:#f0b54a;--c2s:#f5c46b;--c3:#ff7a6b;--c3s:#ff9487;--c4:#8f9bff;--ok:#43d08f;--bad:#ff6b6b;--onacc:#0f1416}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--sans);-webkit-font-smoothing:antialiased;transition:background .4s,color .4s}
+html[lang=vi] .en,html[lang=en] .vi{display:none!important}html[lang=vi] .vi,html[lang=en] .en{display:inline}html[lang=vi] .vi.b,html[lang=en] .en.b{display:block}
+a{color:var(--c1s)}
+svg.ch{width:100%;height:auto;display:block;overflow:visible}svg.ch text{font-family:var(--sans);paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round}svg.ch text[fill="var(--onacc)"]{stroke:none}
+#tip{position:fixed;z-index:90;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:6px 10px;border-radius:8px;font:12.5px/1.45 var(--sans);opacity:0;transition:opacity .15s;box-shadow:0 10px 28px -12px rgba(0,0,0,.45);max-width:260px}#tip.on{opacity:1}
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;padding:10px clamp(14px,3vw,32px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .brand{font:700 13px var(--sans);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.top nav{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none}.top nav::-webkit-scrollbar{display:none}
+.top nav a{color:var(--mut);text-decoration:none;font-size:13px;padding:6px 10px;border-radius:999px;white-space:nowrap}.top nav a:hover,.top nav a.on{color:var(--ink);background:color-mix(in srgb,var(--c1) 14%,transparent)}
+.btn{font:600 12.5px/1 var(--sans);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 12px;cursor:pointer;min-width:38px}.btn:hover{border-color:var(--c1)}
+.btn .on{font-weight:800}.btn .off{opacity:.45}
+.katex{font-size:1.04em}.katex-display{margin:.4em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.kpi b span,.grid b span{font:inherit!important;margin:0!important;color:inherit!important;display:inline}
 
-/* motion */
-body,.bar{transition:background-color .35s,color .35s}
-#pg{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--acc);transform:scaleX(0);transform-origin:0 50%}
-.js .rv{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
-.js .rv.in{opacity:1;transform:none}
-.sh{position:relative}
-.sh::after{content:"";flex:1;align-self:center;height:1px;background:var(--line);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1) .25s}
-.sh.in::after,html:not(.js) .sh::after{transform:none}
-.js .flow li{border-top-color:var(--line);transition:opacity .8s var(--d,0s),transform .8s var(--d,0s),border-color .6s calc(var(--d,0s) + .25s)}
-.js .flow li.in{border-top-color:var(--ink)}
-.js .flow li.fin.in{border-top-color:var(--acc)}
-.js .flow li::after{transform:scale(0);transition:transform .5s cubic-bezier(.3,1.7,.5,1) calc(var(--d,0s) + .3s)}
-.js .flow li.in::after{transform:scale(1)}
-tbody tr{transition:background-color .2s}
-tbody tr:hover td{background:var(--accsoft)}
-.nav a{transition:color .2s,border-color .25s}
-.js figure svg [class~=an]{animation-duration:.75s;animation-timing-function:cubic-bezier(.2,.7,.2,1);animation-fill-mode:backwards;animation-delay:calc(var(--i,0)*1s);animation-play-state:paused;transform-box:fill-box}
-.js figure.in svg [class~=an]{animation-play-state:running}
-.js figure.done svg [class~=an]{animation:none}
-.an-fade{animation-name:kf-fade}.an-pop{animation-name:kf-pop;transform-origin:center}.an-y{animation-name:kf-y;transform-origin:50% 100%}.an-x{animation-name:kf-x;transform-origin:0 50%}
-.js figure svg .an-draw{animation-name:kf-draw;animation-duration:1.5s;animation-timing-function:ease-in-out}
-figure svg rect.an-y{transition:fill .2s,opacity .2s}
-figure svg rect.an-y:hover{fill:var(--acc);opacity:1}
-figure svg circle{transition:r .15s}
-.js .heat td.hc{animation:kf-fade .6s backwards calc(var(--i,0)*.025s);animation-play-state:paused}
-.js .heat.in td.hc{animation-play-state:running}
-.js .heat.done td.hc{animation:none}
-@keyframes kf-fade{from{opacity:0}}
-@keyframes kf-pop{from{opacity:0;transform:scale(.2)}}
-@keyframes kf-y{from{transform:scaleY(0)}}
-@keyframes kf-x{from{transform:scaleX(0)}}
-@keyframes kf-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.js .tw.rv{transform:translateY(16px) scaleY(.93);transform-origin:50% 0}
-.js .tw.in tbody tr{animation:rowin .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--r,0)*55ms + .15s)}
-@keyframes rowin{from{opacity:0;transform:translateX(-14px)}}
-.js aside.rv{transform:translateX(28px)}
-.js .bx.rv{transform:scale(.965)}
-.js .three>div.rv{transform:translateY(38px)}
-.js h3.rv{transform:translateX(-20px)}
-.js .hgrid>figure.rv{transform:scale(.94) rotate(-.6deg)}
-.js .hgrid h1.rv{transform:translateY(34px) scale(1.02)}
-.js .facts.rv>div{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}
-.js .facts.rv.in>div{opacity:1;transform:none}
-.js .facts.rv.in>div:nth-child(2){transition-delay:.12s}.js .facts.rv.in>div:nth-child(3){transition-delay:.24s}.js .facts.rv.in>div:nth-child(4){transition-delay:.36s}
-.js tr.hl td,.js tr.fl td{background-size:0 100%;background-repeat:no-repeat}
-@media print{.js .rv{opacity:1!important;transform:none!important}.js figure svg [class~=an]{animation:none!important}}
-@media(max-width:900px){.js .flow li{transform:translateX(-10px)}.js .flow li.in{transform:none}}
-@media print{.bar{display:none}section{break-inside:avoid-page}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
-</head>
-<body>
-<header class="bar"><div class="wrap">
-<span class="brand">NIM · 2018–2023</span>
-<nav class="nav" aria-label="Sections">
-<a href="#s1">1 <span class="vi">Tổng quan</span><span class="en">Overview</span></a>
-<a href="#s2">2 <span class="vi">Bối cảnh</span><span class="en">Background</span></a>
-<a href="#s3">3 <span class="vi">Dữ liệu</span><span class="en">Dataset</span></a>
-<a href="#s4">4 <span class="vi">Phương pháp</span><span class="en">Method</span></a>
-<a href="#s5">5 <span class="vi">Kết quả</span><span class="en">Findings</span></a>
-<a href="#s6">6 PGBank</a>
-<a href="#s7">7 <span class="vi">Diễn giải</span><span class="en">Interpretation</span></a>
-<a href="#s8">8 <span class="vi">Kết luận</span><span class="en">Conclusion</span></a>
-<a href="#sa">A <span class="vi">Ghi chú</span><span class="en">Notes</span></a>
-</nav>
-<div class="tog"><button id="bl" aria-pressed="false" title="Ngôn ngữ / Language">VI / EN</button><button id="bt" aria-pressed="false" title="Sáng / tối · Light / dark">◐</button></div>
-</div><div id="pg"></div></header>
-
+main{max-width:920px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 90px}
+.hero{max-width:920px;margin:0 auto;padding:clamp(40px,8vh,90px) clamp(16px,4vw,40px) 10px}
+.eyebrow{font:700 11.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--c1s)}
+h1{font:700 clamp(30px,4vw,48px)/1.12 var(--serif);margin:12px 0 14px;letter-spacing:-.01em}
+.lede{font-size:clamp(16px,1.5vw,19px);color:var(--mut);margin:0 0 22px}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0 10px}
+.kpi div{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:14px}.kpi b{display:block;font:700 26px/1.1 var(--serif);color:var(--c1s)}.kpi span{font-size:12.5px;color:var(--mut);line-height:1.4;display:block;margin-top:6px}
+.byline{font:12.5px var(--mono);color:var(--mut);margin-top:16px}
+section{padding-top:52px}
+h2{font:700 clamp(24px,2.6vw,32px)/1.2 var(--serif);margin:0 0 14px;display:flex;gap:14px;align-items:baseline}h2 small{font:700 13px var(--mono);color:var(--c1s)}
+h3{font:700 19px/1.3 var(--serif);margin:28px 0 8px}
+p{margin:0 0 14px}
+.box{border:1px solid var(--line);border-left:4px solid var(--c1);background:var(--panel);border-radius:6px 14px 14px 6px;padding:14px 18px;margin:16px 0}
+.box ul{margin:6px 0 0;padding-left:20px}.box li{margin:4px 0}
+figure{margin:18px 0 24px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px 10px}
+figcaption{font-size:13px;color:var(--mut);margin-top:6px}figcaption b{color:var(--ink)}
+.tw{overflow-x:auto;margin:14px 0 6px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{padding:8px 12px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+th{font:700 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);background:color-mix(in srgb,var(--c1) 6%,transparent)}
+tr:last-child td{border-bottom:0}tr.sum td{background:color-mix(in srgb,var(--ink) 4%,transparent)}td small{color:var(--mut)}
+.tn{font-size:12.5px;color:var(--mut);margin:4px 2px 18px}
+.l td,.l th{text-align:left}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.two:has(figure){grid-template-columns:1fr}
+ol.refs li{margin:6px 0;font-size:14.5px}
+@media(max-width:760px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
+</style></head><body>
+<header class="top"><span class="brand">NIM · VN banks</span><nav id="nav"><a href="#s1"><span class="vi">Tổng quan</span><span class="en">Summary</span></a><a href="#s2"><span class="vi">Bối cảnh</span><span class="en">Background</span></a><a href="#s3"><span class="vi">Lý thuyết</span><span class="en">Theory</span></a><a href="#s4"><span class="vi">Dữ liệu</span><span class="en">Data</span></a><a href="#s5"><span class="vi">Phương pháp</span><span class="en">Method</span></a><a href="#s6"><span class="vi">Kết quả</span><span class="en">Results</span></a><a href="#s7"><span class="vi">PGBank</span><span class="en">PGBank</span></a><a href="#s8"><span class="vi">Thảo luận</span><span class="en">Discussion</span></a><a href="#s9"><span class="vi">Kết luận</span><span class="en">Conclusion</span></a><a href="#sa"><span class="vi">Phụ lục</span><span class="en">Appendix</span></a></nav><button class="btn" id="lg"><span data-l="vi">VI</span> / <span data-l="en">EN</span></button><button class="btn" id="th" aria-label="theme">☾</button></header>
+<div class="hero">
+<div class="eyebrow"><span class="vi">Báo cáo nghiên cứu · Kinh tế lượng dữ liệu bảng</span><span class="en">Research report · Panel econometrics</span></div>
+<h1><span class="vi">Các yếu tố tác động đến biên lãi ròng của ngân hàng thương mại Việt Nam, 2018–2023</span><span class="en">Determinants of the net interest margin of Vietnamese commercial banks, 2018–2023</span></h1>
+<p class="lede"><span class="vi">Dữ liệu bảng của 27 ngân hàng thương mại cổ phần niêm yết (162 quan sát), ước lượng bằng mô hình tác động cố định với sai số chuẩn cụm theo ngân hàng, kèm phân tích riêng về PGBank.</span><span class="en">A panel of 27 listed joint-stock commercial banks (162 observations), estimated with a fixed-effects model and bank-clustered standard errors, with a separate PGBank case.</span></p>
+<div class="kpi"><div><b><span class="vi">−0,055</span><span class="en">−0.055</span></b><span class="vi">hệ số NPL (FEM), p &lt; 0,001</span><span class="en">NPL coefficient (FEM), p &lt; 0.001</span></div><div><b><span class="vi">+0,21</span><span class="en">+0.21</span></b><span class="vi">NIM khi tổng tài sản gấp đôi (p = 0,072)</span><span class="en">NIM per doubling of total assets (p = 0.072)</span></div><div><b><span class="vi">+0,32</span><span class="en">+0.32</span></b><span class="vi">hệ số CAP giữa các ngân hàng (p = 0,001)</span><span class="en">between-bank CAP coefficient (p = 0.001)</span></div><div><b>#18</b><span class="vi">thứ hạng NIM của PGBank / 27</span><span class="en">PGBank NIM rank / 27</span></div></div>
+<div class="byline">Lê Nguyễn Quốc Thắng · <span class="vi">Trường Đại học Tài chính – Marketing</span><span class="en">University of Finance – Marketing</span></div></div>
 <main>
-<!-- 1 HERO -->
-<section class="hero" id="s1"><div class="wrap"><div class="hgrid">
-<div>
-<div class="kick"><span class="vi">Báo cáo thực hành nghề nghiệp · Kinh tế lượng ứng dụng trong ngân hàng</span><span class="en">Professional practicum report · Applied econometrics in banking</span></div>
-<h1 style="margin-top:14px"><span class="vi">Các yếu tố tác động đến tỷ lệ lãi cận biên (NIM) của ngân hàng thương mại Việt Nam, 2018–2023</span><span class="en">Determinants of the net interest margin (NIM) of Vietnamese commercial banks, 2018–2023</span></h1>
-<p class="deck vi">Mục tiêu: xác định các yếu tố tác động đến NIM và đánh giá mức độ ảnh hưởng của chúng, trên dữ liệu bảng của 27 ngân hàng thương mại cổ phần niêm yết.</p>
-<p class="deck en">Objective: identify which factors affect NIM and assess how strongly, using panel data on 27 listed joint-stock commercial banks.</p>
-<div class="facts">
-<div><b data-n="27">27</b><span class="vi">ngân hàng TMCP niêm yết</span><span class="en">listed commercial banks</span></div>
-<div><b>2018–23</b><span class="vi">6 năm, dữ liệu năm</span><span class="en">6 annual periods</span></div>
-<div><b data-n="162">162</b><span class="vi">quan sát (27 × 6)</span><span class="en">observations (27 × 6)</span></div>
-<div><b data-n="4">4</b><span class="vi">bộ ước lượng: Pooled OLS, FEM, REM, FGLS</span><span class="en">estimators: Pooled OLS, FEM, REM, FGLS</span></div>
-</div>
-<div class="scope"><span class="vi"><b>Phạm vi kết quả.</b> Các hệ số hồi quy là trung bình trên toàn mẫu 27 ngân hàng. PGBank được tách riêng ở mục 6 và không có hồi quy riêng.</span><span class="en"><b>Scope of results.</b> Regression coefficients are averages over the whole 27-bank sample. PGBank is set apart in section 6 and has no regression of its own.</span></div>
-<div class="by">Lê Nguyễn Quốc Thắng · <span class="vi">Trường Đại học Tài chính – Marketing · 2024</span><span class="en">University of Finance – Marketing · 2024</span></div>
-</div>
-<figure>
-<svg id="fHero" viewBox="0 0 560 330" role="img" aria-label="NIM by year"></svg>
-<figcaption class="cap"><span class="vi">Hình 1. NIM của 162 quan sát theo năm: mỗi chấm một ngân hàng, vạch teal là trung bình mẫu. Nguồn: Phụ lục 13 của báo cáo gốc.</span><span class="en">Figure 1. NIM of the 162 observations by year: one dot per bank, teal bar = sample mean. Source: Appendix 13 of the original report.</span></figcaption>
-</figure>
-</div></div></section>
+<section id="s1"><h2><small>01</small><span class="vi">Tổng quan</span><span class="en">Summary</span></h2>
+<span class="vi b"><p>Nghiên cứu xác định các yếu tố gắn với biên lãi ròng (NIM) của 27 ngân hàng thương mại cổ phần niêm yết tại Việt Nam giai đoạn 2018–2023. Mô hình gồm ba biến riêng của ngân hàng (vốn chủ sở hữu, quy mô, nợ xấu) và ba biến vĩ mô (lạm phát, tăng trưởng GDP, giai đoạn COVID-19).</p></span><span class="en b"><p>The study identifies the factors associated with the net interest margin (NIM) of 27 listed Vietnamese joint-stock commercial banks over 2018–2023. The model includes three bank-specific variables (equity, size, non-performing loans) and three macro variables (inflation, GDP growth, the COVID-19 period).</p></span>
+<div class="box"><b><span class="vi">Kết quả chính</span><span class="en">Main findings</span></b><ul>
+<li><span class="vi">Nợ xấu là yếu tố vững nhất: NPL tăng 1 điểm % đi kèm NIM giảm 0,055 điểm (FEM, p &lt; 0,001), giữ nguyên dấu và ý nghĩa qua mọi kiểm tra độ vững.</span><span class="en">Bad loans are the most robust factor: a 1-pp higher NPL ratio goes with a 0.055-pp lower NIM (FEM, p &lt; 0.001), with sign and significance stable across every robustness check.</span></li>
+<li><span class="vi">Quy mô có tác động dương: tổng tài sản gấp đôi đi kèm NIM cao hơn 0,21 điểm trong từng ngân hàng (p = 0,072) và 0,45 điểm giữa các ngân hàng (p = 0,001).</span><span class="en">Size has a positive effect: doubling total assets goes with a 0.21-pp higher NIM within a bank (p = 0.072) and 0.45 pp across banks (p = 0.001).</span></li>
+<li><span class="vi">Vốn chủ sở hữu chỉ giải thích khác biệt giữa các ngân hàng (+0,32; p = 0,001), không có ý nghĩa trong từng ngân hàng (p = 0,72).</span><span class="en">Equity explains differences between banks only (+0.32; p = 0.001) and is insignificant within banks (p = 0.72).</span></li>
+<li><span class="vi">NIM cao hơn trong giai đoạn 2020–2022 và khi GDP tăng nhanh, trái kỳ vọng; hiệu ứng vĩ mô được nhận diện từ sáu năm nên độ tin cậy hạn chế.</span><span class="en">NIM is higher in 2020–2022 and when GDP grows faster, contrary to expectations; macro effects are identified from six years and are imprecise.</span></li>
+<li><span class="vi">PGBank có NIM thấp hơn trung bình ngành cả sáu năm, quy mô thuộc nhóm nhỏ nhất và tỷ lệ nợ xấu cao.</span><span class="en">PGBank’s NIM is below the sector mean in all six years, with one of the smallest balance sheets and a high NPL ratio.</span></li></ul></div></section>
 
-<!-- 2 BACKGROUND -->
-<section id="s2"><div class="wrap">
-<div class="sh"><span class="sn">02</span><h2><span class="vi">Bối cảnh nghiên cứu</span><span class="en">Research background</span></h2></div>
-<div class="cols">
-<div>
-<div class="vi"><p>NIM đo chênh lệch giữa thu nhập lãi từ các khoản cho vay và chi phí lãi phải trả cho tiền gửi. Báo cáo gốc chọn NIM làm biến phụ thuộc vì đây là chỉ số quan trọng đánh giá hiệu quả hoạt động của ngân hàng: NIM càng cao, khả năng sinh lời từ hoạt động tín dụng càng lớn.</p>
-<p>Đề tài được đặt trong bối cảnh năm 2023: kinh tế Việt Nam tăng trưởng 5,05% và lạm phát 3,25% (số liệu Tạp chí Ngân hàng mà báo cáo gốc trích dẫn), sau đại dịch COVID-19 và các biến động toàn cầu. Trong giai đoạn 2018–2023, NIM trung bình của 162 quan sát là 3,26% nhưng trải từ 0,59% đến 9,43%: chênh lệch đó là câu hỏi cần giải thích.</p></div>
-<div class="en"><p>NIM measures the gap between interest income on loans and interest paid on deposits. The original report uses it as the dependent variable because it is a key gauge of bank performance: the higher the NIM, the greater the profitability of lending.</p>
-<p>The topic is set against 2023: Vietnam’s economy grew 5.05% with inflation at 3.25% (figures from a banking-journal article quoted in the report), after COVID-19 and global shocks. Over 2018–2023 the mean NIM across the 162 observations is 3.26%, but it ranges from 0.59% to 9.43%: that spread is what needs explaining.</p></div>
-<h3><span class="vi">Câu hỏi nghiên cứu</span><span class="en">Research questions</span></h3>
-<ol class="rq vi"><li>Những yếu tố nào ảnh hưởng đến NIM của các NHTM Việt Nam?</li><li>Mức độ tác động của từng yếu tố ra sao?</li><li>Các hàm ý chính sách liên quan đến NIM là gì?</li></ol>
-<ol class="rq en"><li>Which factors affect the NIM of Vietnamese commercial banks?</li><li>How large is the effect of each factor?</li><li>What policy implications follow for NIM?</li></ol>
-<h3><span class="vi">Sáu giả thuyết và dấu kỳ vọng</span><span class="en">Six hypotheses and expected signs</span></h3>
-<div class="tw"><table><thead><tr><th>#</th><th><span class="vi">Biến</span><span class="en">Variable</span></th><th class="n"><span class="vi">Kỳ vọng</span><span class="en">Expected</span></th><th><span class="vi">Phát biểu (báo cáo gốc)</span><span class="en">Statement (original report)</span></th></tr></thead><tbody>
-<tr><td>H1</td><td class="mono">NPL</td><td class="n sgn">−</td><td><span class="vi">Nợ xấu tác động tiêu cực đến NIM</span><span class="en">Non-performing loans reduce NIM</span></td></tr>
-<tr><td>H2</td><td class="mono">SIZE</td><td class="n sgn">+</td><td><span class="vi">Quy mô ngân hàng tác động tích cực</span><span class="en">Bank size raises NIM</span></td></tr>
-<tr><td>H3</td><td class="mono">CAP</td><td class="n sgn">+</td><td><span class="vi">Quy mô vốn chủ sở hữu tác động tích cực</span><span class="en">Equity capitalisation raises NIM</span></td></tr>
-<tr><td>H4</td><td class="mono">INF</td><td class="n sgn">±</td><td><span class="vi">Lạm phát có thể tác động theo cả hai hướng</span><span class="en">Inflation may act in either direction</span></td></tr>
-<tr><td>H5</td><td class="mono">GDP</td><td class="n sgn">−</td><td><span class="vi">Tăng trưởng kinh tế tác động tiêu cực</span><span class="en">Economic growth lowers NIM</span></td></tr>
-<tr><td>H6</td><td class="mono">COVID</td><td class="n sgn">−</td><td><span class="vi">Đại dịch COVID-19 tác động tiêu cực</span><span class="en">The COVID-19 pandemic lowers NIM</span></td></tr>
-</tbody></table></div>
-</div>
-<aside class="note a"><b><span class="vi">Cách đọc báo cáo này</span><span class="en">How to read this report</span></b>
-<span class="vi">Dữ liệu và phương pháp giữ nguyên như báo cáo gốc. Ba loại nội dung được đánh dấu riêng: <i>báo cáo gốc nêu</i>, <i>tính lại từ dữ liệu phụ lục</i>, và <i>ghi chú đối chiếu</i> (Phụ lục A).</span>
-<span class="en">Data and methods are kept as in the original report. Three kinds of content are labelled separately: <i>stated in the original</i>, <i>recomputed from the appendix data</i>, and <i>reconciliation notes</i> (Appendix A).</span></aside>
-</div></div></section>
+<section id="s2"><h2><small>02</small><span class="vi">Bối cảnh và câu hỏi nghiên cứu</span><span class="en">Background and research questions</span></h2>
+<span class="vi b"><p>NIM là thước đo hiệu quả của hoạt động trung gian tín dụng và là nguồn thu nhập chính của ngân hàng thương mại Việt Nam. Giai đoạn 2018–2023 bao gồm đại dịch COVID-19, chính sách hỗ trợ lãi suất và sự gia tăng nợ xấu từ năm 2022. Trong mẫu, NIM trung bình là 3,26% nhưng dao động từ 0,59% đến 9,43%.</p><p>Câu hỏi nghiên cứu: (1) Những yếu tố nào tác động đến NIM của ngân hàng thương mại Việt Nam? (2) Mức độ tác động của từng yếu tố? (3) PGBank có vị thế như thế nào so với ngành?</p></span><span class="en b"><p>NIM measures the efficiency of credit intermediation and is the main source of income for Vietnamese commercial banks. The 2018–2023 period covers the COVID-19 pandemic, interest-rate support policies and rising bad debt from 2022. In the sample, NIM averages 3.26% but ranges from 0.59% to 9.43%.</p><p>Research questions: (1) Which factors affect the NIM of Vietnamese commercial banks? (2) How large is each effect? (3) Where does PGBank stand relative to the sector?</p></span>
+<figure><div id="f1"></div><figcaption><b><span class="vi">Hình 1.</span><span class="en">Figure 1.</span></b> <span class="vi">NIM của 162 quan sát theo năm; mỗi điểm là một ngân hàng, vạch ngang là trung bình mẫu.</span><span class="en">NIM of the 162 observations by year; each dot is a bank, the bar is the sample mean.</span></figcaption></figure></section>
 
-<!-- 3 DATASET -->
-<section id="s3"><div class="wrap">
-<div class="sh"><span class="sn">03</span><h2><span class="vi">Dữ liệu</span><span class="en">Dataset</span></h2></div>
-<div class="cols">
-<div>
-<div class="vi"><p>Dữ liệu bảng cân bằng gồm 27 ngân hàng TMCP niêm yết (17 trên HOSE, 2 trên HNX, 8 trên UPCoM) qua 6 năm 2018–2023, tổng cộng 162 quan sát. Báo cáo gốc nêu nguồn là báo cáo tài chính của các ngân hàng, World Bank Open Data và bảng giá của CTCP Chứng khoán SSI; báo cáo không chỉ rõ biến nào lấy từ nguồn nào.</p></div>
-<div class="en"><p>A balanced panel of 27 listed commercial banks (17 on HOSE, 2 on HNX, 8 on UPCoM) over 2018–2023, 162 observations in total. The original report cites bank financial statements, World Bank Open Data and the SSI securities price board as sources; it does not say which variable comes from which source.</p></div>
-<h3><span class="vi">Biến và thống kê mô tả (Bảng 4.1 gốc)</span><span class="en">Variables and descriptive statistics (original Table 4.1)</span></h3>
-<div class="tw"><table><thead><tr><th><span class="vi">Biến</span><span class="en">Variable</span></th><th><span class="vi">Vai trò</span><span class="en">Role</span></th><th class="n">Mean</th><th class="n">SD</th><th class="n">Min</th><th class="n">Max</th></tr></thead><tbody>
-<tr><td class="mono">NIM</td><td><span class="vi">Phụ thuộc, %</span><span class="en">Dependent, %</span></td><td class="n">3.259</td><td class="n">1.384</td><td class="n">0.595</td><td class="n">9.426</td></tr>
-<tr><td class="mono">NPL</td><td><span class="vi">Tỷ lệ nợ xấu, %</span><span class="en">NPL ratio, %</span></td><td class="n">2.080</td><td class="n">2.694</td><td class="n">0.000</td><td class="n">29.757</td></tr>
-<tr><td class="mono">SIZE</td><td><span class="vi">Quy mô ngân hàng (thang log; xem N-3)</span><span class="en">Bank size (log scale; see N-3)</span></td><td class="n">47.639</td><td class="n">1.573</td><td class="n">44.212</td><td class="n">51.031</td></tr>
-<tr><td class="mono">CAP</td><td><span class="vi">Quy mô vốn chủ sở hữu, %</span><span class="en">Equity capitalisation, %</span></td><td class="n">8.568</td><td class="n">3.053</td><td class="n">4.155</td><td class="n">17.115</td></tr>
-<tr><td class="mono">INF</td><td><span class="vi">Lạm phát, % (theo năm)</span><span class="en">Inflation, % (by year)</span></td><td class="n">2.983</td><td class="n">0.563</td><td class="n">1.835</td><td class="n">3.540</td></tr>
-<tr><td class="mono">GDP</td><td><span class="vi">Tăng trưởng GDP, % (theo năm)</span><span class="en">GDP growth, % (by year)</span></td><td class="n">5.554</td><td class="n">2.221</td><td class="n">2.562</td><td class="n">8.020</td></tr>
-<tr><td class="mono">COVID</td><td><span class="vi">Biến giả (mã gốc 1 = Có, 2 = Không)</span><span class="en">Dummy (source coding 1 = Yes, 2 = No)</span></td><td class="n">1.333</td><td class="n">0.473</td><td class="n">1</td><td class="n">2</td></tr>
-</tbody></table></div>
-<p class="cap"><span class="vi">Đã đối chiếu: tính lại từ Phụ lục 13 cho đúng các số trên (162 quan sát).</span><span class="en">Checked: recomputing from Appendix 13 reproduces these numbers (162 observations).</span></p>
+<section id="s3"><h2><small>03</small><span class="vi">Cơ sở lý thuyết và giả thuyết</span><span class="en">Theory and hypotheses</span></h2>
+<span class="vi b"><p>Mô hình đại lý của Ho và Saunders (1981) xem ngân hàng là trung gian chịu rủi ro, và biên lãi bù đắp cho rủi ro, chi phí hoạt động và sức mạnh thị trường. Các nghiên cứu thực nghiệm (Angbazo, 1997; Demirgüç-Kunt và Huizinga, 1999) bổ sung đặc điểm riêng của ngân hàng và điều kiện vĩ mô.</p></span><span class="en b"><p>The dealer model of Ho and Saunders (1981) treats a bank as a risk-bearing intermediary whose margin compensates for risk, operating costs and market power. Empirical studies (Angbazo, 1997; Demirgüç-Kunt and Huizinga, 1999) add bank-specific characteristics and macro conditions.</p></span>
+<div class="tw"><table class="l"><tr><th>#</th><th><span class="vi">Biến</span><span class="en">Variable</span></th><th><span class="vi">Kỳ vọng</span><span class="en">Expected</span></th><th><span class="vi">Lập luận</span><span class="en">Rationale</span></th></tr>
+<tr><td>H1</td><td>NPL</td><td>−</td><td><span class="vi">Nợ xấu làm giảm tài sản sinh lãi và tăng chi phí dự phòng.</span><span class="en">Bad loans reduce earning assets and raise provisioning costs.</span></td></tr>
+<tr><td>H2</td><td>SIZE</td><td>+</td><td><span class="vi">Lợi thế quy mô và chi phí huy động thấp hơn (Ho và Saunders, 1981).</span><span class="en">Scale economies and cheaper funding (Ho and Saunders, 1981).</span></td></tr>
+<tr><td>H3</td><td>CAP</td><td>+</td><td><span class="vi">Vốn chủ cao hơn có chi phí vốn cao hơn cần bù đắp qua biên lãi (Demirgüç-Kunt và Huizinga, 1999).</span><span class="en">Higher equity carries a higher cost of capital recovered through margins (Demirgüç-Kunt and Huizinga, 1999).</span></td></tr>
+<tr><td>H4</td><td>INF</td><td>±</td><td><span class="vi">Lạm phát có thể làm tăng lãi suất cho vay hoặc tăng chi phí huy động và rủi ro tín dụng.</span><span class="en">Inflation may raise lending rates or raise funding costs and credit risk.</span></td></tr>
+<tr><td>H5</td><td>GDP</td><td>−</td><td><span class="vi">Tăng trưởng mạnh làm tăng cạnh tranh tín dụng và thu hẹp biên lãi.</span><span class="en">Strong growth intensifies credit competition and narrows margins.</span></td></tr>
+<tr><td>H6</td><td>COVID</td><td>−</td><td><span class="vi">Đại dịch làm tăng rủi ro tín dụng và các chương trình giảm lãi suất.</span><span class="en">The pandemic raised credit risk and brought rate-relief programmes.</span></td></tr></table></div></section>
 
-<h3><span class="vi">Các biến vĩ mô chỉ đổi theo năm</span><span class="en">Macro variables vary by year only</span></h3>
-<div class="tw"><table id="tYear"><thead><tr><th><span class="vi">Năm</span><span class="en">Year</span></th><th class="n">INF %</th><th class="n">GDP %</th><th class="n"><span class="vi">Cờ COVID trong dữ liệu</span><span class="en">COVID flag in data</span></th><th class="n"><span class="vi">NIM TB mẫu</span><span class="en">Mean NIM</span></th></tr></thead><tbody></tbody></table></div>
-<p class="cap"><span class="vi">INF và GDP giống nhau ở mọi ngân hàng trong cùng một năm, nên chỉ có 6 giá trị khác nhau (xem N-10).</span><span class="en">INF and GDP are identical across banks within a year, so they take only 6 distinct values (see N-10).</span></p>
-</div>
-<aside class="note"><b><span class="vi">27 ngân hàng trong mẫu</span><span class="en">The 27 banks</span></b>
-<div class="banks" style="grid-template-columns:1fr">
-<div><b>HOSE · 17</b><br><span>ACB</span><span>BID</span><span>CTG</span><span>EIB</span><span>HDB</span><span>LPB</span><span>MBB</span><span>MSB</span><span>OCB</span><span>SHB</span><span>SSB</span><span>STB</span><span>TCB</span><span>TPB</span><span>VCB</span><span>VIB</span><span>VPB</span></div>
-<div><b>HNX · 2</b><br><span>BAB</span><span>NVB</span></div>
-<div><b>UPCoM · 8</b><br><span>ABB</span><span>BVB</span><span>KLB</span><span>NAB</span><span>PGB</span><span>SGB</span><span>VAB</span><span>VBB</span></div></div></aside>
+<section id="s4"><h2><small>04</small><span class="vi">Dữ liệu</span><span class="en">Data</span></h2>
+<span class="vi b"><p>Dữ liệu bảng cân bằng gồm 27 trên 33 ngân hàng TMCP niêm yết (17 trên HOSE, 2 trên HNX, 8 trên UPCoM), 2018–2023. Nguồn: báo cáo tài chính của ngân hàng, World Bank Open Data và bảng giá SSI. SIZE là log cơ số 2 của tổng tài sản, nên hệ số của SIZE đo thay đổi NIM khi tổng tài sản tăng gấp đôi.</p></span><span class="en b"><p>A balanced panel of 27 of the 33 listed joint-stock commercial banks (17 on HOSE, 2 on HNX, 8 on UPCoM), 2018–2023. Sources: bank financial statements, World Bank Open Data and the SSI price board. SIZE is the base-2 logarithm of total assets, so its coefficient measures the change in NIM when total assets double.</p></span>
+<div class="tw"><table><tr><th><span class="vi">Biến</span><span class="en">Variable</span></th><th><span class="vi">Định nghĩa</span><span class="en">Definition</span></th><th><span class="vi">Trung bình</span><span class="en">Mean</span></th><th><span class="vi">Độ lệch chuẩn</span><span class="en">SD</span></th><th><span class="vi">ĐLC trong NH</span><span class="en">Within SD</span></th><th>Min</th><th>Max</th></tr><tr><td><b>NIM</b></td><td><span class="vi">Thu nhập lãi thuần / tài sản sinh lãi bình quân (%)</span><span class="en">Net interest income / average earning assets (%)</span></td><td><span class="vi">3,26</span><span class="en">3.26</span></td><td><span class="vi">1,38</span><span class="en">1.38</span></td><td><span class="vi">0,46</span><span class="en">0.46</span></td><td><span class="vi">0,59</span><span class="en">0.59</span></td><td><span class="vi">9,43</span><span class="en">9.43</span></td></tr><tr><td><b>CAP</b></td><td><span class="vi">Vốn chủ sở hữu / tổng tài sản (%)</span><span class="en">Equity / total assets (%)</span></td><td><span class="vi">8,57</span><span class="en">8.57</span></td><td><span class="vi">3,05</span><span class="en">3.05</span></td><td><span class="vi">1,08</span><span class="en">1.08</span></td><td><span class="vi">4,15</span><span class="en">4.15</span></td><td><span class="vi">17,11</span><span class="en">17.11</span></td></tr><tr><td><b>SIZE</b></td><td><span class="vi">log₂ tổng tài sản</span><span class="en">log₂ total assets</span></td><td><span class="vi">47,64</span><span class="en">47.64</span></td><td><span class="vi">1,57</span><span class="en">1.57</span></td><td><span class="vi">0,37</span><span class="en">0.37</span></td><td><span class="vi">44,21</span><span class="en">44.21</span></td><td><span class="vi">51,03</span><span class="en">51.03</span></td></tr><tr><td><b>NPL</b></td><td><span class="vi">Nợ xấu / tổng dư nợ (%)</span><span class="en">Non-performing loans / total loans (%)</span></td><td><span class="vi">2,12</span><span class="en">2.12</span></td><td><span class="vi">2,68</span><span class="en">2.68</span></td><td><span class="vi">2,15</span><span class="en">2.15</span></td><td><span class="vi">0,47</span><span class="en">0.47</span></td><td><span class="vi">29,76</span><span class="en">29.76</span></td></tr><tr><td><b>INF</b></td><td><span class="vi">Lạm phát CPI (%), theo năm</span><span class="en">CPI inflation (%), annual</span></td><td><span class="vi">2,98</span><span class="en">2.98</span></td><td><span class="vi">0,56</span><span class="en">0.56</span></td><td><span class="vi">0,56</span><span class="en">0.56</span></td><td><span class="vi">1,83</span><span class="en">1.83</span></td><td><span class="vi">3,54</span><span class="en">3.54</span></td></tr><tr><td><b>GDP</b></td><td><span class="vi">Tăng trưởng GDP thực (%), theo năm</span><span class="en">Real GDP growth (%), annual</span></td><td><span class="vi">5,55</span><span class="en">5.55</span></td><td><span class="vi">2,22</span><span class="en">2.22</span></td><td><span class="vi">2,22</span><span class="en">2.22</span></td><td><span class="vi">2,56</span><span class="en">2.56</span></td><td><span class="vi">8,02</span><span class="en">8.02</span></td></tr><tr><td><b>COVID</b></td><td><span class="vi">= 1 cho 2020–2022</span><span class="en">= 1 for 2020–2022</span></td><td><span class="vi">0,50</span><span class="en">0.50</span></td><td><span class="vi">0,50</span><span class="en">0.50</span></td><td><span class="vi">0,50</span><span class="en">0.50</span></td><td><span class="vi">0,00</span><span class="en">0.00</span></td><td><span class="vi">1,00</span><span class="en">1.00</span></td></tr></table></div>
+<p class="tn"><span class="vi">162 quan sát. “ĐLC trong NH”: độ lệch chuẩn sau khi trừ trung bình của từng ngân hàng.</span><span class="en">162 observations. “Within SD”: standard deviation after removing each bank’s mean.</span></p>
+<div class="two"><figure><div id="f2"></div><figcaption><b><span class="vi">Hình 2.</span><span class="en">Figure 2.</span></b> <span class="vi">NIM trung bình 2018–2023 theo ngân hàng; PGB tô đỏ.</span><span class="en">Mean NIM 2018–2023 by bank; PGB in red.</span></figcaption></figure>
+<figure><div id="f3"></div><figcaption><b><span class="vi">Hình 3.</span><span class="en">Figure 3.</span></b> <span class="vi">Tỷ trọng biến thiên giữa và trong từng ngân hàng.</span><span class="en">Share of variation between and within banks.</span></figcaption></figure></div>
+<span class="vi b"><p>Phần lớn biến thiên của NIM (74%), CAP (73%) và SIZE (81%) là khác biệt giữa các ngân hàng. Các biến vĩ mô chỉ có sáu giá trị, giống nhau cho mọi ngân hàng trong một năm. Ma trận tương quan và VIF (tối đa 1,52) không cho thấy đa cộng tuyến.</p></span><span class="en b"><p>Most of the variation in NIM (74%), CAP (73%) and SIZE (81%) is between banks. The macro variables take only six values, identical for all banks in a year. The correlation matrix and VIFs (maximum 1.52) show no multicollinearity.</p></span>
+<div class="two"><figure><div id="f4"></div><figcaption><b><span class="vi">Hình 4.</span><span class="en">Figure 4.</span></b> <span class="vi">INF và GDP theo năm; vùng tô: COVID = 1.</span><span class="en">INF and GDP by year; shaded: COVID = 1.</span></figcaption></figure>
+<figure><div id="f5"></div><figcaption><b><span class="vi">Hình 5.</span><span class="en">Figure 5.</span></b> <span class="vi">Ma trận tương quan Pearson.</span><span class="en">Pearson correlation matrix.</span></figcaption></figure></div></section>
 
-<div class="full" style="margin-top:18px">
-<h3><span class="vi">NIM trung bình 2018–2023 của từng ngân hàng</span><span class="en">Mean NIM 2018–2023 by bank</span></h3>
-<figure><svg id="fBanks" viewBox="0 0 900 300" role="img" aria-label="Mean NIM by bank"></svg>
-<figcaption class="cap"><span class="vi">Hình 2. Trung bình 6 năm theo ngân hàng, sắp giảm dần; đường nét đứt là trung bình mẫu 3.26%. Tính lại từ Phụ lục 13.</span><span class="en">Figure 2. Six-year mean by bank, sorted descending; dashed line = sample mean 3.26%. Recomputed from Appendix 13.</span></figcaption></figure>
-</div>
-<div class="full" style="margin-top:8px">
-<h3><span class="vi">Ma trận tương quan (Bảng 4.3 gốc)</span><span class="en">Correlation matrix (original Table 4.3)</span></h3>
-<div class="tw"><table class="heat" id="tCorr" style="max-width:640px"></table></div>
-<p class="cap"><span class="vi">Mức cao nhất: NIM–CAP 0.552; INF–COVID 0.584 và INF–GDP 0.505 là các cặp biến độc lập tương quan nhất (trong mã gốc của COVID).</span><span class="en">Highest: NIM–CAP 0.552; INF–COVID 0.584 and INF–GDP 0.505 are the most correlated pairs among regressors (COVID in its source coding).</span></p>
-</div>
-</div></div></section>
+<section id="s5"><h2><small>05</small><span class="vi">Phương pháp</span><span class="en">Method</span></h2>
+<div class="box" style="border-left-color:var(--c4)">$$\begin{aligned}\mathrm{NIM}_{it}=\;&\alpha_i+\beta_1\mathrm{CAP}_{it}+\beta_2\mathrm{SIZE}_{it}+\beta_3\mathrm{NPL}_{it}\\&+\beta_4\mathrm{INF}_t+\beta_5\mathrm{GDP}_t+\beta_6\mathrm{COVID}_t+\varepsilon_{it},\quad i=1,\dots,27,\ t=2018,\dots,2023\end{aligned}$$</div>
+<span class="vi b"><p>Mô hình được ước lượng bằng Pooled OLS, tác động cố định (FEM) và tác động ngẫu nhiên (REM). Lựa chọn mô hình dựa trên kiểm định F, Breusch–Pagan LM và Hausman; kiểm định Mundlak bền vững với sai số cụm được dùng để kiểm tra lại. Phần dư được chẩn đoán về phương sai thay đổi, tự tương quan và phụ thuộc chéo.</p></span><span class="en b"><p>The model is estimated by pooled OLS, fixed effects (FEM) and random effects (REM). Model choice relies on the F, Breusch–Pagan LM and Hausman tests, cross-checked with a cluster-robust Mundlak test. Residuals are diagnosed for heteroskedasticity, autocorrelation and cross-sectional dependence.</p></span>
+<div class="two"><div class="tw"><table><tr><th><span class="vi">Kiểm định</span><span class="en">Test</span></th><th><span class="vi">Thống kê</span><span class="en">Statistic</span></th><th>p</th></tr>
+<tr><td><span class="vi">F (Pooled vs FEM)</span><span class="en">F (pooled vs FEM)</span></td><td><span class="vi">24,07</span><span class="en">24.07</span></td><td><span class="vi">&lt; 0,001</span><span class="en">&lt; 0.001</span></td></tr>
+<tr><td>Breusch–Pagan LM</td><td><span class="vi">192,3</span><span class="en">192.3</span></td><td><span class="vi">&lt; 0,001</span><span class="en">&lt; 0.001</span></td></tr>
+<tr><td>Hausman (FEM vs REM)</td><td><span class="vi">22,72</span><span class="en">22.72</span></td><td><span class="vi">&lt; 0,001</span><span class="en">&lt; 0.001</span></td></tr>
+<tr><td><span class="vi">Mundlak (bền vững)</span><span class="en">Mundlak (robust)</span></td><td><span class="vi">2,24</span><span class="en">2.24</span></td><td><span class="vi">0,525</span><span class="en">0.525</span></td></tr></table></div>
+<div class="tw"><table><tr><th><span class="vi">Chẩn đoán</span><span class="en">Diagnostic</span></th><th><span class="vi">Thống kê</span><span class="en">Statistic</span></th><th>p</th></tr>
+<tr><td><span class="vi">Wald sửa đổi (phương sai)</span><span class="en">Modified Wald (variance)</span></td><td><span class="vi">66 020</span><span class="en">66,020</span></td><td><span class="vi">&lt; 0,001</span><span class="en">&lt; 0.001</span></td></tr>
+<tr><td><span class="vi">Wooldridge (tự tương quan)</span><span class="en">Wooldridge (autocorrelation)</span></td><td><span class="vi">13,00</span><span class="en">13.00</span></td><td><span class="vi">0,001</span><span class="en">0.001</span></td></tr>
+<tr><td>Pesaran CD</td><td><span class="vi">−0,44</span><span class="en">−0.44</span></td><td><span class="vi">0,657</span><span class="en">0.657</span></td></tr>
+<tr><td><span class="vi">VIF tối đa</span><span class="en">Max VIF</span></td><td><span class="vi">1,52</span><span class="en">1.52</span></td><td>—</td></tr></table></div></div>
+<span class="vi b"><p>FEM là mô hình chính. Do phần dư có phương sai thay đổi và tự tương quan nhưng không phụ thuộc chéo, suy luận dựa trên sai số chuẩn cụm theo ngân hàng. Vì INF, GDP và COVID chỉ thay đổi theo năm, ý nghĩa của chúng được kiểm tra thêm bằng wild cluster bootstrap theo năm (6 cụm, trọng số Webb, 999 lần lặp).</p></span><span class="en b"><p>The FEM is the main model. Because residuals are heteroskedastic and autocorrelated but not cross-sectionally dependent, inference uses bank-clustered standard errors. Since INF, GDP and COVID vary only by year, their significance is also checked with a wild cluster bootstrap by year (6 clusters, Webb weights, 999 replications).</p></span></section>
 
-<!-- 4 METHOD -->
-<section id="s4"><div class="wrap">
-<div class="sh"><span class="sn">04</span><h2><span class="vi">Phương pháp</span><span class="en">Methodology</span></h2></div>
-<div class="cols">
-<div>
-<div class="eq"><i>NIM</i><sub>it</sub> = β<sub>0</sub> + β<sub>1</sub><i>NPL</i><sub>it</sub> + β<sub>2</sub><i>SIZE</i><sub>it</sub> + β<sub>3</sub><i>CAP</i><sub>it</sub> + β<sub>4</sub><i>INF</i><sub>t</sub> + β<sub>5</sub><i>GDP</i><sub>t</sub> + β<sub>6</sub><i>COVID</i><sub>t</sub> + ε<sub>it</sub></div>
-<p class="vi">i = 1…27 ngân hàng, t = 2018…2023. Phần mềm: Stata 17. Trình tự nghiên cứu theo báo cáo gốc:</p>
-<p class="en">i = 1…27 banks, t = 2018…2023. Software: Stata 17. Research sequence as in the original report:</p>
-<ol class="flow">
-<li><b><span class="vi">Mô tả &amp; tương quan</span><span class="en">Describe &amp; correlate</span></b><span class="vi">Thống kê mô tả, ma trận tương quan</span><span class="en">Descriptives, correlation matrix</span></li>
-<li><b><span class="vi">Ước lượng 3 mô hình</span><span class="en">Estimate 3 models</span></b><span class="vi">Pooled OLS, FEM, REM</span><span class="en">Pooled OLS, FEM, REM</span></li>
-<li><b><span class="vi">Chọn mô hình</span><span class="en">Select a model</span></b><span class="vi">Kiểm định F, Breusch–Pagan LM, Hausman</span><span class="en">F test, Breusch–Pagan LM, Hausman</span></li>
-<li><b><span class="vi">Chẩn đoán</span><span class="en">Diagnose</span></b><span class="vi">VIF, phương sai sai số, Wooldridge, Pesaran</span><span class="en">VIF, heteroskedasticity, Wooldridge, Pesaran</span></li>
-<li class="fin"><b><span class="vi">Khắc phục: FGLS</span><span class="en">Remedy: FGLS</span></b><span class="vi">Mô hình cuối cùng để thảo luận</span><span class="en">Final model for discussion</span></li>
-</ol>
-<dl class="def">
-<dt>Pooled OLS</dt><dd class="vi">Coi mọi ngân hàng như nhau, ước lượng một đường hồi quy chung.</dd><dd class="en">Treats all banks alike and fits one common regression.</dd>
-<dt>FEM</dt><dd class="vi">Mỗi ngân hàng có hệ số chặn riêng, hấp thụ đặc điểm không quan sát được và không đổi theo thời gian.</dd><dd class="en">Each bank gets its own intercept, absorbing unobserved time-invariant traits.</dd>
-<dt>REM</dt><dd class="vi">Coi đặc điểm riêng của ngân hàng là thành phần sai số ngẫu nhiên, giả định không tương quan với biến giải thích.</dd><dd class="en">Treats bank-specific traits as a random error component, assumed uncorrelated with the regressors.</dd>
-<dt>FGLS</dt><dd class="vi">Bình phương tối thiểu tổng quát khả thi, dùng khi kiểm định cho thấy phương sai sai số thay đổi và tự tương quan. Báo cáo gốc không nêu tuỳ chọn ước lượng (N-9).</dd><dd class="en">Feasible generalised least squares, used when tests show heteroskedasticity and autocorrelation. The original report does not state the estimation options (N-9).</dd>
-</dl>
-</div>
-<aside class="note"><b><span class="vi">Bộ kiểm định</span><span class="en">Test battery</span></b>
-<span class="vi"><b style="display:inline;font-size:inherit;letter-spacing:0;text-transform:none;font-family:var(--sans)">Chọn mô hình.</b> F: Pooled so với FEM. Breusch–Pagan LM: Pooled so với REM. Hausman: FEM so với REM.<br><br><b style="display:inline;font-size:inherit;letter-spacing:0;text-transform:none;font-family:var(--sans)">Chẩn đoán.</b> VIF cho đa cộng tuyến; phương sai sai số thay đổi; Wooldridge cho tự tương quan; Pesaran cho tương quan phần dư giữa các đơn vị chéo. Quy tắc: p &lt; 0.05 thì bác bỏ H₀.</span>
-<span class="en"><b style="display:inline;font-size:inherit;letter-spacing:0;text-transform:none;font-family:var(--sans)">Selection.</b> F: Pooled vs FEM. Breusch–Pagan LM: Pooled vs REM. Hausman: FEM vs REM.<br><br><b style="display:inline;font-size:inherit;letter-spacing:0;text-transform:none;font-family:var(--sans)">Diagnostics.</b> VIF for multicollinearity; heteroskedasticity; Wooldridge for autocorrelation; Pesaran for cross-sectional residual dependence. Rule: p &lt; 0.05 rejects H₀.</span></aside>
-</div></div></section>
+<section id="s6"><h2><small>06</small><span class="vi">Kết quả</span><span class="en">Results</span></h2>
+<div class="tw"><table><tr><th><span class="vi">Biến</span><span class="en">Variable</span></th><th><span class="vi">Kỳ vọng</span><span class="en">Exp.</span></th><th>Pooled OLS</th><th>FEM</th><th>REM</th><th><span class="vi">p bootstrap</span><span class="en">Bootstrap p</span></th></tr><tr><td><b>NPL</b></td><td>−</td><td><span class="vi">−0,014</span><span class="en">−0.014</span><br><small>(<span class="vi">0,046</span><span class="en">0.046</span>)</small></td><td><span class="vi">−0,055</span><span class="en">−0.055</span>***<br><small>(<span class="vi">0,010</span><span class="en">0.010</span>)</small></td><td><span class="vi">−0,056</span><span class="en">−0.056</span>***<br><small>(<span class="vi">0,008</span><span class="en">0.008</span>)</small></td><td>—</td></tr><tr><td><b>SIZE</b></td><td>+</td><td><span class="vi">+0,373</span><span class="en">+0.373</span>***<br><small>(<span class="vi">0,097</span><span class="en">0.097</span>)</small></td><td><span class="vi">+0,207</span><span class="en">+0.207</span>*<br><small>(<span class="vi">0,114</span><span class="en">0.114</span>)</small></td><td><span class="vi">+0,231</span><span class="en">+0.231</span>***<br><small>(<span class="vi">0,072</span><span class="en">0.072</span>)</small></td><td>—</td></tr><tr><td><b>CAP</b></td><td>+</td><td><span class="vi">+0,268</span><span class="en">+0.268</span>***<br><small>(<span class="vi">0,063</span><span class="en">0.063</span>)</small></td><td><span class="vi">+0,038</span><span class="en">+0.038</span><br><small>(<span class="vi">0,107</span><span class="en">0.107</span>)</small></td><td><span class="vi">+0,097</span><span class="en">+0.097</span><br><small>(<span class="vi">0,069</span><span class="en">0.069</span>)</small></td><td>—</td></tr><tr><td><b>INF</b></td><td>±</td><td><span class="vi">−0,130</span><span class="en">−0.130</span>**<br><small>(<span class="vi">0,054</span><span class="en">0.054</span>)</small></td><td><span class="vi">−0,105</span><span class="en">−0.105</span>**<br><small>(<span class="vi">0,044</span><span class="en">0.044</span>)</small></td><td><span class="vi">−0,106</span><span class="en">−0.106</span>**<br><small>(<span class="vi">0,046</span><span class="en">0.046</span>)</small></td><td><span class="vi">0,103</span><span class="en">0.103</span></td></tr><tr><td><b>GDP</b></td><td>−</td><td><span class="vi">+0,056</span><span class="en">+0.056</span>***<br><small>(<span class="vi">0,016</span><span class="en">0.016</span>)</small></td><td><span class="vi">+0,063</span><span class="en">+0.063</span>***<br><small>(<span class="vi">0,015</span><span class="en">0.015</span>)</small></td><td><span class="vi">+0,060</span><span class="en">+0.060</span>***<br><small>(<span class="vi">0,015</span><span class="en">0.015</span>)</small></td><td><span class="vi">0,084</span><span class="en">0.084</span></td></tr><tr><td><b>COVID</b></td><td>−</td><td><span class="vi">+0,095</span><span class="en">+0.095</span><br><small>(<span class="vi">0,075</span><span class="en">0.075</span>)</small></td><td><span class="vi">+0,209</span><span class="en">+0.209</span>***<br><small>(<span class="vi">0,076</span><span class="en">0.076</span>)</small></td><td><span class="vi">+0,181</span><span class="en">+0.181</span>***<br><small>(<span class="vi">0,062</span><span class="en">0.062</span>)</small></td><td><span class="vi">0,014</span><span class="en">0.014</span></td></tr><tr class='sum'><td>R²</td><td></td><td><span class="vi">0,492</span><span class="en">0.492</span></td><td><span class="vi">0,201</span><span class="en">0.201</span> <small><span class="vi">(trong)</span><span class="en">(within)</span></small></td><td><span class="vi">0,337</span><span class="en">0.337</span> <small><span class="vi">(tổng)</span><span class="en">(overall)</span></small></td><td></td></tr><tr class='sum'><td><span class="vi">Quan sát</span><span class="en">Observations</span></td><td></td><td>162</td><td>162</td><td>162</td><td></td></tr></table></div>
+<p class="tn"><span class="vi">Sai số chuẩn cụm theo ngân hàng trong ngoặc. *** p &lt; 0,01; ** p &lt; 0,05; * p &lt; 0,1. Cột cuối: wild cluster bootstrap theo năm cho FEM.</span><span class="en">Bank-clustered standard errors in parentheses. *** p &lt; 0.01; ** p &lt; 0.05; * p &lt; 0.1. Last column: wild cluster bootstrap by year for the FEM.</span></p>
+<figure><div id="f6"></div><figcaption><b><span class="vi">Hình 6.</span><span class="en">Figure 6.</span></b> <span class="vi">Hệ số FEM với khoảng tin cậy 95%; REM và Pooled OLS để so sánh.</span><span class="en">FEM coefficients with 95% confidence intervals; REM and pooled OLS for comparison.</span></figcaption></figure>
+<h3><span class="vi">Đọc kết quả</span><span class="en">Interpretation</span></h3>
+<span class="vi b"><p><b>Nợ xấu (H1, ủng hộ).</b> NPL tăng 1 điểm % đi kèm NIM giảm 0,055 điểm. Một biến động điển hình trong ngân hàng (độ lệch chuẩn 2,15 điểm) tương ứng NIM giảm khoảng 0,12 điểm. <b>Quy mô (H2, ủng hộ).</b> Tổng tài sản gấp đôi đi kèm NIM tăng 0,21 điểm trong ngân hàng (p = 0,072) và 0,23 điểm trong REM (p = 0,002). <b>Vốn chủ (H3, ủng hộ một phần).</b> Hệ số CAP giảm từ 0,268 (Pooled) xuống 0,038 (FEM) khi kiểm soát đặc điểm riêng của ngân hàng.</p><p><b>Vĩ mô.</b> Lạm phát có hệ số âm (H4, chưa kết luận vì p bootstrap = 0,103). GDP có hệ số dương, trái H5 (p bootstrap = 0,084). Giai đoạn COVID-19 có NIM cao hơn 0,21 điểm (p bootstrap = 0,014), trái H6; NIM trung bình 2020–2022 là 3,36% so với 3,16% các năm còn lại, phù hợp với chi phí huy động giảm trong giai đoạn nới lỏng tiền tệ.</p></span><span class="en b"><p><b>Bad loans (H1, supported).</b> A 1-pp higher NPL ratio goes with a 0.055-pp lower NIM. A typical within-bank movement (SD 2.15 pp) corresponds to about 0.12 pp lower NIM. <b>Size (H2, supported).</b> Doubling total assets goes with a 0.21-pp higher NIM within a bank (p = 0.072) and 0.23 pp in the REM (p = 0.002). <b>Equity (H3, partly supported).</b> The CAP coefficient falls from 0.268 (pooled) to 0.038 (FEM) once bank-specific characteristics are controlled for.</p><p><b>Macro.</b> Inflation has a negative coefficient (H4, inconclusive with bootstrap p = 0.103). GDP has a positive coefficient, contrary to H5 (bootstrap p = 0.084). NIM is 0.21 pp higher in the COVID-19 years (bootstrap p = 0.014), contrary to H6; mean NIM in 2020–2022 is 3.36% versus 3.16% in other years, consistent with lower funding costs during monetary easing.</p></span>
+<div class="two"><figure><div id="f7"></div><figcaption><b><span class="vi">Hình 7.</span><span class="en">Figure 7.</span></b> <span class="vi">CAP: quan hệ giữa các ngân hàng và trong từng ngân hàng.</span><span class="en">CAP: between-bank and within-bank relations.</span></figcaption></figure>
+<figure><div id="f8"></div><figcaption><b><span class="vi">Hình 8.</span><span class="en">Figure 8.</span></b> <span class="vi">SIZE: quan hệ giữa các ngân hàng và trong từng ngân hàng.</span><span class="en">SIZE: between-bank and within-bank relations.</span></figcaption></figure></div>
+<h3><span class="vi">Kiểm tra độ vững</span><span class="en">Robustness</span></h3>
+<div class="tw"><table><tr><th><span class="vi">Đặc tả</span><span class="en">Specification</span></th><th>NPL</th><th>SIZE</th><th>CAP</th></tr><tr><td><span class="vi">FEM (mô hình chính)</span><span class="en">FEM (main model)</span></td><td><span class="vi">−0,055</span><span class="en">−0.055</span>***</td><td><span class="vi">+0,207</span><span class="en">+0.207</span>*</td><td><span class="vi">+0,038</span><span class="en">+0.038</span></td></tr><tr><td><span class="vi">FEM + hiệu ứng cố định năm</span><span class="en">FEM + year fixed effects</span></td><td><span class="vi">−0,068</span><span class="en">−0.068</span>***</td><td><span class="vi">−0,404</span><span class="en">−0.404</span></td><td><span class="vi">+0,023</span><span class="en">+0.023</span></td></tr><tr><td><span class="vi">FEM, winsor hoá 1% hai đầu</span><span class="en">FEM, 1% two-sided winsorising</span></td><td><span class="vi">−0,127</span><span class="en">−0.127</span>***</td><td><span class="vi">+0,221</span><span class="en">+0.221</span>**</td><td><span class="vi">+0,056</span><span class="en">+0.056</span></td></tr><tr><td><span class="vi">Hồi quy giữa các ngân hàng (trung bình 6 năm)</span><span class="en">Between-bank regression (6-year means)</span></td><td><span class="vi">+0,116</span><span class="en">+0.116</span></td><td><span class="vi">+0,454</span><span class="en">+0.454</span>***</td><td><span class="vi">+0,317</span><span class="en">+0.317</span>***</td></tr><tr><td><span class="vi">Loại lần lượt từng ngân hàng (khoảng)</span><span class="en">Leave-one-bank-out (range)</span></td><td><span class="vi">−0,233</span><span class="en">−0.233</span> … <span class="vi">−0,051</span><span class="en">−0.051</span></td><td><span class="vi">+0,174</span><span class="en">+0.174</span> … <span class="vi">+0,283</span><span class="en">+0.283</span></td><td><span class="vi">+0,010</span><span class="en">+0.010</span> … <span class="vi">+0,161</span><span class="en">+0.161</span></td></tr></table></div>
+<p class="tn"><span class="vi">Sai số chuẩn cụm theo ngân hàng. Hiệu ứng năm hấp thụ INF, GDP và COVID.</span><span class="en">Bank-clustered standard errors. Year effects absorb INF, GDP and COVID.</span></p>
+<div class="two"><figure><div id="f9"></div><figcaption><b><span class="vi">Hình 9.</span><span class="en">Figure 9.</span></b> <span class="vi">Giá trị p của biến vĩ mô: sai số cụm theo ngân hàng và wild bootstrap theo năm.</span><span class="en">Macro p-values: bank-clustered SE versus wild bootstrap by year.</span></figcaption></figure>
+<div><div class="tw"><table><tr><th><span class="vi">Cửa sổ COVID</span><span class="en">COVID window</span></th><th><span class="vi">Hệ số</span><span class="en">Coef.</span></th><th>p</th></tr><tr><td><span class="vi">2020–2022 (chính)</span><span class="en">2020–2022 (main)</span></td><td><span class="vi">+0,209</span><span class="en">+0.209</span></td><td><span class="vi">0,007</span><span class="en">0.007</span></td></tr>
+<tr><td>2020–2021</td><td><span class="vi">+0,348</span><span class="en">+0.348</span></td><td><span class="vi">0,032</span><span class="en">0.032</span></td></tr>
+<tr><td>2019–2022</td><td><span class="vi">+0,145</span><span class="en">+0.145</span></td><td><span class="vi">0,059</span><span class="en">0.059</span></td></tr></table></div>
+<p class="tn"><span class="vi">Hệ số COVID trong FEM với các cửa sổ khác nhau.</span><span class="en">FEM COVID coefficient under alternative windows.</span></p>
+<figure><div id="f10"></div><figcaption><b><span class="vi">Hình 10.</span><span class="en">Figure 10.</span></b> <span class="vi">RMSE dự báo ngoài mẫu.</span><span class="en">Out-of-sample forecast RMSE.</span></figcaption></figure></div></div>
+<span class="vi b"><p>Hệ số NPL âm và có ý nghĩa trong mọi đặc tả. Hệ số SIZE và CAP nhạy cảm với việc thêm hiệu ứng năm, cho thấy biến thiên trong từng ngân hàng của hai biến này chủ yếu là xu hướng chung theo thời gian. Trong kiểm tra dự báo với cửa sổ mở rộng (2021–2023), FEM có RMSE 0,72, cao hơn 0,55 của dự báo bằng NIM năm trước: mô hình phù hợp để giải thích hơn là dự báo.</p></span><span class="en b"><p>The NPL coefficient is negative and significant in every specification. The SIZE and CAP coefficients are sensitive to year effects, indicating that their within-bank variation is largely a common time trend. In an expanding-window forecast test (2021–2023), the FEM has an RMSE of 0.72 versus 0.55 for last year’s NIM: the model is suited to explanation rather than forecasting.</p></span></section>
 
-<!-- 5 FINDINGS -->
-<section id="s5"><div class="wrap">
-<div class="sh"><span class="sn">05</span><h2><span class="vi">Kết quả thực nghiệm</span><span class="en">Empirical findings</span></h2></div>
-<div class="cols">
-<div>
-<h3 style="margin-top:0"><span class="vi">5.1 Ba mô hình và kiểm định lựa chọn (Bảng 4.4 gốc)</span><span class="en">5.1 Three models and selection tests (original Table 4.4)</span></h3>
-<div class="tw"><table><thead><tr><th rowspan="2"><span class="vi">Biến</span><span class="en">Variable</span></th><th colspan="2" class="n" style="text-align:center">Pooled OLS</th><th colspan="2" class="n" style="text-align:center">FEM</th><th colspan="2" class="n" style="text-align:center">REM</th></tr><tr><th class="n">Coef.</th><th class="n">p</th><th class="n">Coef.</th><th class="n">p</th><th class="n">Coef.</th><th class="n">p</th></tr></thead><tbody>
-<tr><td class="mono">CAP</td><td class="n">0.26955<sup>***</sup></td><td class="n">0.000</td><td class="n">0.04572</td><td class="n">0.212</td><td class="n">0.10609<sup>***</sup></td><td class="n">0.001</td></tr>
-<tr class="fl"><td class="mono">SIZE ‡</td><td class="n">0.00376<sup>***</sup></td><td class="n">0.000</td><td class="n">0.00263<sup>**</sup></td><td class="n">0.018</td><td class="n">0.00261<sup>***</sup></td><td class="n">0.001</td></tr>
-<tr><td class="mono">NPL</td><td class="n">−0.01063</td><td class="n">0.722</td><td class="n">−0.05447<sup>***</sup></td><td class="n">0.002</td><td class="n">−0.05450<sup>***</sup></td><td class="n">0.002</td></tr>
-<tr><td class="mono">INF</td><td class="n">−0.05381</td><td class="n">0.785</td><td class="n">−0.07495</td><td class="n">0.409</td><td class="n">−0.06857</td><td class="n">0.468</td></tr>
-<tr><td class="mono">GDP</td><td class="n">0.04443</td><td class="n">0.286</td><td class="n">0.04457<sup>**</sup></td><td class="n">0.025</td><td class="n">0.04303<sup>**</sup></td><td class="n">0.033</td></tr>
-<tr class="fl"><td class="mono">COVID ‡ †</td><td class="n">−0.00188</td><td class="n">0.367</td><td class="n">−0.00149</td><td class="n">0.123</td><td class="n">−0.00152</td><td class="n">0.127</td></tr>
-</tbody></table></div>
-<p class="cap"><span class="vi">Như bản in; * / ** / *** = 10% / 5% / 1%. ‡ SIZE và COVID in ở thang nhỏ hơn khoảng 100 lần so với khi tính lại (N-3). † dấu COVID đảo do mã hoá Có = 1, Không = 2 (N-1).</span><span class="en">As printed; * / ** / *** = 10% / 5% / 1%. ‡ SIZE and COVID are printed about 100× smaller than when recomputed (N-3). † COVID sign inverted by the Yes = 1, No = 2 coding (N-1).</span></p>
+<section id="s7"><h2><small>07</small>PGBank</h2>
+<span class="vi b"><p>Ngân hàng TMCP Thịnh Vượng và Phát triển (PGBank) thành lập năm 1993, niêm yết trên UPCoM với mã PGB và đổi tên từ Ngân hàng TMCP Xăng dầu Petrolimex năm 2023. Bảng dưới so sánh PGB với mẫu; các hệ số ở mục 6 là trung bình toàn mẫu, nên phần này mô tả vị thế của PGB chứ không ước lượng riêng cho ngân hàng.</p></span><span class="en b"><p>Prosperity and Development Commercial Bank (PGBank) was founded in 1993, is listed on UPCoM as PGB and was renamed from Petrolimex Group Commercial Bank in 2023. The table compares PGB with the sample; the coefficients in section 6 are sample averages, so this section describes PGB’s position rather than a bank-specific estimate.</p></span>
+<div class="two"><div><div class="tw"><table><tr><th><span class="vi">Biến</span><span class="en">Variable</span></th><th>PGB</th><th><span class="vi">Mẫu</span><span class="en">Sample</span></th><th><span class="vi">Hạng</span><span class="en">Rank</span></th></tr><tr><td><b>NIM</b></td><td><span class="vi">2,73</span><span class="en">2.73</span></td><td><span class="vi">3,26</span><span class="en">3.26</span></td><td>18 / 27</td></tr><tr><td><b>CAP</b></td><td><span class="vi">10,59</span><span class="en">10.59</span></td><td><span class="vi">8,57</span><span class="en">8.57</span></td><td>6 / 27</td></tr><tr><td><b>SIZE</b></td><td><span class="vi">45,16</span><span class="en">45.16</span></td><td><span class="vi">47,64</span><span class="en">47.64</span></td><td>26 / 27</td></tr><tr><td><b>NPL</b></td><td><span class="vi">2,72</span><span class="en">2.72</span></td><td><span class="vi">2,12</span><span class="en">2.12</span></td><td>3 / 27</td></tr></table></div><p class="tn"><span class="vi">Trung bình 2018–2023; hạng 1 = giá trị cao nhất.</span><span class="en">2018–2023 means; rank 1 = highest value.</span></p>
+<div class="tw"><table><tr><th><span class="vi">Năm</span><span class="en">Year</span></th><th>NIM PGB</th><th><span class="vi">NIM mẫu</span><span class="en">Sample NIM</span></th><th><span class="vi">Hạng</span><span class="en">Rank</span></th><th>NPL PGB</th><th><span class="vi">NPL mẫu</span><span class="en">Sample NPL</span></th></tr><tr><td>2018</td><td><span class="vi">3,04</span><span class="en">3.04</span></td><td><span class="vi">3,07</span><span class="en">3.07</span></td><td>11</td><td><span class="vi">3,06</span><span class="en">3.06</span></td><td><span class="vi">1,83</span><span class="en">1.83</span></td></tr><tr><td>2019</td><td><span class="vi">2,95</span><span class="en">2.95</span></td><td><span class="vi">3,21</span><span class="en">3.21</span></td><td>12</td><td><span class="vi">3,16</span><span class="en">3.16</span></td><td><span class="vi">1,74</span><span class="en">1.74</span></td></tr><tr><td>2020</td><td><span class="vi">2,81</span><span class="en">2.81</span></td><td><span class="vi">3,13</span><span class="en">3.13</span></td><td>13</td><td><span class="vi">2,44</span><span class="en">2.44</span></td><td><span class="vi">1,76</span><span class="en">1.76</span></td></tr><tr><td>2021</td><td><span class="vi">2,00</span><span class="en">2.00</span></td><td><span class="vi">3,34</span><span class="en">3.34</span></td><td>24</td><td><span class="vi">2,52</span><span class="en">2.52</span></td><td><span class="vi">1,78</span><span class="en">1.78</span></td></tr><tr><td>2022</td><td><span class="vi">2,90</span><span class="en">2.90</span></td><td><span class="vi">3,59</span><span class="en">3.59</span></td><td>21</td><td><span class="vi">2,56</span><span class="en">2.56</span></td><td><span class="vi">2,45</span><span class="en">2.45</span></td></tr><tr><td>2023</td><td><span class="vi">2,66</span><span class="en">2.66</span></td><td><span class="vi">3,20</span><span class="en">3.20</span></td><td>18</td><td><span class="vi">2,56</span><span class="en">2.56</span></td><td><span class="vi">3,17</span><span class="en">3.17</span></td></tr></table></div></div>
+<figure><div id="f11"></div><figcaption><b><span class="vi">Hình 11.</span><span class="en">Figure 11.</span></b> <span class="vi">NIM của PGB so với trung bình 27 ngân hàng.</span><span class="en">PGB’s NIM versus the 27-bank mean.</span></figcaption></figure></div>
+<span class="vi b"><p>NIM của PGB thấp hơn trung bình ngành trong cả sáu năm; thứ hạng giảm từ 11 (2018) xuống 24 (2021) rồi cải thiện lên 18 (2023). PGB có quy mô nhỏ thứ hai trong mẫu và tỷ lệ nợ xấu cao trong giai đoạn 2018–2021, hai yếu tố mà mô hình gắn với NIM thấp hơn; tỷ lệ vốn chủ cao (hạng 6) không bù đắp được trong chiều thời gian.</p></span><span class="en b"><p>PGB’s NIM is below the sector mean in all six years; its rank fell from 11th (2018) to 24th (2021) before recovering to 18th (2023). PGB is the second-smallest bank in the sample and had a high NPL ratio in 2018–2021, both factors the model associates with lower NIM; its high equity ratio (rank 6) does not offset this over time.</p></span></section>
 
-<div class="tw" style="margin-top:20px"><table><thead><tr><th><span class="vi">Kiểm định</span><span class="en">Test</span></th><th class="n">p</th><th><span class="vi">Kết luận theo quy tắc p &lt; 0.05</span><span class="en">Reading under p &lt; 0.05</span></th></tr></thead><tbody>
-<tr><td>F (Pooled vs FEM)</td><td class="n">0.0002</td><td><span class="vi">Có hiệu ứng ngân hàng: ưu tiên FEM hơn Pooled</span><span class="en">Bank effects present: FEM preferred to Pooled</span></td></tr>
-<tr><td>Breusch–Pagan LM</td><td class="n">0.000</td><td><span class="vi">Ưu tiên REM hơn Pooled</span><span class="en">REM preferred to Pooled</span></td></tr>
-<tr><td>Hausman (FEM vs REM)</td><td class="n">0.0036</td><td><span class="vi">Bác bỏ H₀: chọn FEM</span><span class="en">H₀ rejected: FEM chosen</span></td></tr>
-<tr><td>VIF</td><td class="n">1.32 (TB)</td><td><span class="vi">Không có đa cộng tuyến (&lt; 2)</span><span class="en">No multicollinearity (&lt; 2)</span></td></tr>
-<tr><td><span class="vi">Phương sai sai số thay đổi</span><span class="en">Heteroskedasticity</span></td><td class="n">0.000</td><td><span class="vi">Có vi phạm</span><span class="en">Violation present</span></td></tr>
-<tr><td><span class="vi">Tự tương quan (Wooldridge)</span><span class="en">Autocorrelation (Wooldridge)</span></td><td class="n">0.0009</td><td><span class="vi">Có vi phạm</span><span class="en">Violation present</span></td></tr>
-<tr><td><span class="vi">Tương quan phần dư đơn vị chéo (Pesaran)</span><span class="en">Cross-sectional dependence (Pesaran)</span></td><td class="n">0.0092</td><td><span class="vi">Có vi phạm</span><span class="en">Violation present</span></td></tr>
-</tbody></table></div>
-<p class="cap"><span class="vi">Cả ba vi phạm đều có p &lt; 0.05; lời văn gốc ở mục 4.1.3–4.1.4 phát biểu ngược lại cho tự tương quan và tương quan phần dư (N-6).</span><span class="en">All three violations have p &lt; 0.05; the original prose in 4.1.3–4.1.4 states the opposite for autocorrelation and cross-sectional dependence (N-6).</span></p>
+<section id="s8"><h2><small>08</small><span class="vi">Thảo luận và hàm ý</span><span class="en">Discussion and implications</span></h2>
+<span class="vi b"><p><b>Chất lượng tài sản.</b> Đây là yếu tố duy nhất vừa vững qua mọi kiểm tra vừa nằm trong tầm kiểm soát của ngân hàng. Quản trị rủi ro tín dụng và xử lý nợ xấu có tác động trực tiếp đến biên lãi.</p><p><b>Quy mô và vốn chủ.</b> Ngân hàng lớn hơn và có vốn chủ cao hơn có NIM cao hơn khi so sánh với nhau, nhưng tăng vốn hoặc tăng quy mô trong ngắn hạn không đi kèm NIM cao hơn tương ứng. Khác biệt này có thể phản ánh mô hình kinh doanh, cơ cấu khách hàng và lợi thế thương hiệu.</p><p><b>Vĩ mô.</b> NIM tăng trong giai đoạn 2020–2022, phù hợp với chi phí huy động giảm khi lãi suất điều hành được hạ. Với chỉ sáu năm dữ liệu, các hệ số vĩ mô nên được đọc như mô tả giai đoạn hơn là tham số ổn định.</p></span><span class="en b"><p><b>Asset quality.</b> This is the only factor that is both robust to every check and within a bank’s control. Credit-risk management and bad-debt resolution bear directly on margins.</p><p><b>Size and equity.</b> Larger and better-capitalised banks have higher NIM when compared with each other, but short-run growth in capital or assets is not matched by a higher NIM. The gap may reflect business models, client mix and franchise value.</p><p><b>Macro.</b> NIM rose in 2020–2022, consistent with lower funding costs as policy rates were cut. With only six years of data, macro coefficients should be read as period descriptions rather than stable parameters.</p></span></section>
 
-<h3><span class="vi">5.2 Mô hình cuối: FGLS (Bảng 4.5 gốc)</span><span class="en">5.2 Final model: FGLS (original Table 4.5)</span></h3>
-<div class="tw"><table><thead><tr><th><span class="vi">Biến</span><span class="en">Variable</span></th><th class="n">Coef.</th><th class="n">SE</th><th class="n">z</th><th class="n">p</th><th class="n">β* <span class="mono">(derived)</span></th></tr></thead><tbody>
-<tr class="hl"><td class="mono">CAP</td><td class="n">0.18461<sup>***</sup></td><td class="n">0.02616</td><td class="n">7.06</td><td class="n">0.000</td><td class="n">+0.407</td></tr>
-<tr class="hl"><td class="mono">SIZE ‡</td><td class="n">0.29384<sup>***</sup></td><td class="n">0.04734</td><td class="n">6.21</td><td class="n">0.000</td><td class="n">+0.334</td></tr>
-<tr class="hl"><td class="mono">NPL</td><td class="n">−0.05226<sup>***</sup></td><td class="n">0.01219</td><td class="n">−4.29</td><td class="n">0.000</td><td class="n">−0.102</td></tr>
-<tr><td class="mono">INF</td><td class="n">−0.05298</td><td class="n">0.04594</td><td class="n">−1.15</td><td class="n">0.249</td><td class="n">−0.022</td></tr>
-<tr class="hl"><td class="mono">GDP</td><td class="n">0.03122<sup>**</sup></td><td class="n">0.01216</td><td class="n">2.57</td><td class="n">0.010</td><td class="n">+0.050</td></tr>
-<tr class="fl"><td class="mono">COVID †</td><td class="n">−0.12838<sup>**</sup> <span class="mute">(+0.12838 sau sửa / corrected)</span></td><td class="n">0.06377</td><td class="n">−2.01</td><td class="n">0.044</td><td class="n">+0.044</td></tr>
-</tbody></table></div>
-<p class="cap"><span class="vi">β* = hệ số × SD(x) / SD(NIM), tôi tính từ Bảng 4.1 và 4.5 (không có trong báo cáo gốc) để so sánh độ lớn giữa các biến; β* của SIZE phụ thuộc thang đo (N-3). Sau khi đảo dấu COVID, p và mọi hệ số khác không đổi.</span><span class="en">β* = coefficient × SD(x) / SD(NIM), derived by me from Tables 4.1 and 4.5 (not in the original report) to compare magnitudes; the SIZE β* depends on its scale (N-3). Flipping the COVID sign leaves its p-value and every other coefficient unchanged.</span></p>
-<figure style="margin-top:18px"><svg id="fForest" viewBox="0 0 760 280" role="img" aria-label="FGLS coefficients with 95% intervals"></svg>
-<figcaption class="cap"><span class="vi">Hình 3. Hệ số FGLS ± 1.96 SE (khoảng tin cậy xấp xỉ 95%). Đơn vị mỗi biến khác nhau nên so độ lớn qua β*, không qua hệ số thô. COVID vẽ sau khi đảo dấu; ○ = vị trí theo bản in.</span><span class="en">Figure 3. FGLS coefficients ± 1.96 SE (approximate 95% interval). Units differ by variable, so compare magnitudes through β*, not raw coefficients. COVID is drawn after the sign correction; ○ = printed position.</span></figcaption></figure>
-</div>
-<aside class="note"><b><span class="vi">Đọc kết quả</span><span class="en">Reading the result</span></b>
-<span class="vi">Khác biệt giữa các mô hình có ý nghĩa: CAP không có ý nghĩa trong FEM (p = 0.212) nhưng có ý nghĩa trong Pooled, REM và FGLS; NPL chỉ có ý nghĩa khi có hiệu ứng ngân hàng hoặc FGLS. Điều này cho thấy kết luận phụ thuộc vào việc mô hình kiểm soát khác biệt giữa các ngân hàng đến đâu.</span>
-<span class="en">The differences across models matter: CAP is not significant in FEM (p = 0.212) but is in Pooled, REM and FGLS; NPL is significant only with bank effects or FGLS. Conclusions therefore depend on how far the model controls for differences between banks.</span></aside>
+<section id="s9"><h2><small>09</small><span class="vi">Kết luận và hạn chế</span><span class="en">Conclusion and limitations</span></h2>
+<span class="vi b"><p>Trên 162 quan sát của 27 ngân hàng niêm yết giai đoạn 2018–2023, nợ xấu là yếu tố giải thích NIM vững nhất (H1 được ủng hộ). Quy mô có tác động dương (H2), vốn chủ sở hữu chỉ giải thích khác biệt giữa các ngân hàng (H3 ủng hộ một phần), lạm phát chưa có kết luận (H4), còn tăng trưởng GDP và giai đoạn COVID-19 đi kèm NIM cao hơn, trái với H5 và H6.</p></span><span class="en b"><p>Across 162 observations of 27 listed banks over 2018–2023, bad loans are the most robust determinant of NIM (H1 supported). Size has a positive effect (H2), equity explains only cross-bank differences (H3 partly supported), inflation is inconclusive (H4), and GDP growth and the COVID-19 period go with a higher NIM, contrary to H5 and H6.</p></span>
+<div class="box" style="border-left-color:var(--c2)"><b><span class="vi">Hạn chế</span><span class="en">Limitations</span></b><ul>
+<li><span class="vi">Mẫu gồm 27 trên 33 ngân hàng niêm yết và chỉ sáu năm; ngân hàng nước ngoài và liên doanh không nằm trong phạm vi.</span><span class="en">27 of 33 listed banks over six years; foreign and joint-venture banks are excluded.</span></li>
+<li><span class="vi">Các biến vĩ mô chỉ có sáu giá trị nên hiệu ứng được nhận diện yếu.</span><span class="en">Macro variables take six values, so their effects are weakly identified.</span></li>
+<li><span class="vi">COVID là một biến giả, không tách được các kênh tác động.</span><span class="en">COVID is a single dummy and cannot separate channels.</span></li>
+<li><span class="vi">Kết quả là quan hệ thống kê, không phải tác động nhân quả; NIM có tính ổn định cao nên mô hình động là hướng mở rộng.</span><span class="en">Results are associations, not causal effects; NIM is highly persistent, so a dynamic model is a natural extension.</span></li></ul></div></section>
 
-<div class="full">
-<h3><span class="vi">5.3 Ý nghĩa thống kê và ý nghĩa kinh tế (FGLS, mức 5%)</span><span class="en">5.3 Statistical and economic meaning (FGLS, 5% level)</span></h3>
-<div class="tw"><table><thead><tr><th><span class="vi">Biến</span><span class="en">Variable</span></th><th><span class="vi">Có ý nghĩa 5%</span><span class="en">Significant 5%</span></th><th class="n"><span class="vi">Kỳ vọng</span><span class="en">Expected</span></th><th class="n"><span class="vi">Kết quả</span><span class="en">Result</span></th><th><span class="vi">Ý nghĩa kinh tế (các yếu tố khác giữ nguyên; liên hệ, không phải nhân quả)</span><span class="en">Economic meaning (others held fixed; association, not causation)</span></th></tr></thead><tbody>
-<tr><td class="mono">CAP</td><td><span class="tag ok">YES</span></td><td class="n sgn">+</td><td class="n sgn">+</td><td><span class="vi">Vốn chủ/tổng tài sản cao hơn 1 điểm % đi cùng NIM cao hơn khoảng 0.18 điểm %. Phù hợp H3.</span><span class="en">1 pp higher equity capitalisation goes with NIM about 0.18 pp higher. Consistent with H3.</span></td></tr>
-<tr><td class="mono">SIZE</td><td><span class="tag ok">YES</span></td><td class="n sgn">+</td><td class="n sgn">+</td><td><span class="vi">Thêm 1 đơn vị trên thang SIZE đi cùng NIM cao hơn khoảng 0.29 điểm %. Phù hợp H2, nhưng cỡ hệ số phụ thuộc thang đo SIZE (N-3).</span><span class="en">1 unit more on the SIZE scale goes with NIM about 0.29 pp higher. Consistent with H2, but the magnitude depends on the SIZE scale (N-3).</span></td></tr>
-<tr><td class="mono">NPL</td><td><span class="tag ok">YES</span></td><td class="n sgn">−</td><td class="n sgn">−</td><td><span class="vi">Nợ xấu cao hơn 1 điểm % đi cùng NIM thấp hơn khoảng 0.05 điểm %. Phù hợp H1; tác động nhỏ so với biên độ NIM.</span><span class="en">1 pp higher NPL goes with NIM about 0.05 pp lower. Consistent with H1; small relative to the spread of NIM.</span></td></tr>
-<tr><td class="mono">INF</td><td><span class="tag">NO</span></td><td class="n sgn">±</td><td class="n sgn">n.s.</td><td><span class="vi">Không có bằng chứng về quan hệ với NIM (p = 0.249).</span><span class="en">No evidence of a relationship with NIM (p = 0.249).</span></td></tr>
-<tr><td class="mono">GDP</td><td><span class="tag ok">YES</span></td><td class="n sgn">−</td><td class="n sgn">+</td><td><span class="vi">Tăng trưởng cao hơn 1 điểm % đi cùng NIM cao hơn khoảng 0.03 điểm %. <b>Trái H5.</b> GDP chỉ có 6 giá trị (N-10).</span><span class="en">1 pp higher growth goes with NIM about 0.03 pp higher. <b>Contrary to H5.</b> GDP has only 6 values (N-10).</span></td></tr>
-<tr><td class="mono">COVID</td><td><span class="tag ok">YES</span></td><td class="n sgn">−</td><td class="n sgn">+</td><td><span class="vi">Sau khi sửa dấu, các năm được gắn cờ COVID đi cùng NIM cao hơn khoảng 0.13 điểm %. <b>Trái H6</b>; báo cáo gốc in dấu âm và kết luận ngược lại (N-1).</span><span class="en">After the sign correction, years flagged COVID go with NIM about 0.13 pp higher. <b>Contrary to H6</b>; the original prints a negative sign and concludes the opposite (N-1).</span></td></tr>
-</tbody></table></div>
-</div>
-</div></div></section>
+<section id="sa"><h2><small>A</small><span class="vi">Phụ lục: chuẩn bị dữ liệu và so sánh ước lượng</span><span class="en">Appendix: data preparation and estimate comparison</span></h2>
+<span class="vi b"><p>Bộ dữ liệu được chuẩn hoá trước khi ước lượng: (1) biến COVID được mã hoá 0/1 cho giai đoạn 2020–2022; (2) ba giá trị NPL ghi nhận bằng 0 (BVB 2018, VAB 2018 và 2019) được thay bằng số liệu từ báo cáo tài chính (2,06%; 2,46%; 2,37%); (3) SIZE được giữ ở thang log₂ tổng tài sản. Bộ dữ liệu sau chuẩn hoá có trong thư mục <code>data/</code>.</p><p>Bảng dưới so sánh ước lượng FGLS ban đầu của đề tài (Stata, biến COVID theo mã hoá gốc, gồm cả năm 2019) với FEM của báo cáo này. Hai đặc tả cho cùng dấu với NPL và SIZE; khác biệt lớn nhất là CAP, do FGLS không kiểm soát hiệu ứng riêng của ngân hàng.</p></span><span class="en b"><p>The dataset was standardised before estimation: (1) COVID is coded 0/1 for 2020–2022; (2) three NPL values recorded as zero (BVB 2018, VAB 2018 and 2019) are replaced with figures from financial statements (2.06%, 2.46%, 2.37%); (3) SIZE is kept as log₂ total assets. The standardised dataset is in <code>data/</code>.</p><p>The table compares the study’s initial FGLS estimates (Stata, COVID in its original coding, including 2019) with this report’s FEM. Both agree in sign on NPL and SIZE; the largest difference is CAP, as FGLS does not control for bank-specific effects.</p></span>
+<div class="tw"><table><tr><th><span class="vi">Biến</span><span class="en">Variable</span></th><th><span class="vi">FGLS ban đầu</span><span class="en">Initial FGLS</span></th><th><span class="vi">Thống kê</span><span class="en">Statistic</span></th><th><span class="vi">FEM (báo cáo này)</span><span class="en">FEM (this report)</span></th></tr><tr><td><b>CAP</b></td><td><span class="vi">+0,185</span><span class="en">+0.185</span></td><td><span class="vi">z = 7,06</span><span class="en">z = 7.06</span></td><td><span class="vi">+0,038</span><span class="en">+0.038</span></td></tr><tr><td><b>SIZE</b></td><td><span class="vi">+0,294</span><span class="en">+0.294</span></td><td><span class="vi">z = 6,21</span><span class="en">z = 6.21</span></td><td><span class="vi">+0,207</span><span class="en">+0.207</span>*</td></tr><tr><td><b>NPL</b></td><td><span class="vi">−0,052</span><span class="en">−0.052</span></td><td><span class="vi">z = −4,29</span><span class="en">z = −4.29</span></td><td><span class="vi">−0,055</span><span class="en">−0.055</span>***</td></tr><tr><td><b>INF</b></td><td><span class="vi">−0,053</span><span class="en">−0.053</span></td><td><span class="vi">p = 0,249</span><span class="en">p = 0.249</span></td><td><span class="vi">−0,105</span><span class="en">−0.105</span>**</td></tr><tr><td><b>GDP</b></td><td><span class="vi">+0,031</span><span class="en">+0.031</span></td><td><span class="vi">p = 0,010</span><span class="en">p = 0.010</span></td><td><span class="vi">+0,063</span><span class="en">+0.063</span>***</td></tr><tr><td><b>COVID</b></td><td><span class="vi">+0,128</span><span class="en">+0.128</span></td><td><span class="vi">p = 0,044</span><span class="en">p = 0.044</span></td><td><span class="vi">+0,209</span><span class="en">+0.209</span>***</td></tr></table></div>
+<p class="tn"><span class="vi">FGLS ban đầu: hệ số COVID trình bày theo mã hoá 1 = có COVID.</span><span class="en">Initial FGLS: the COVID coefficient is shown with 1 = COVID year.</span></p>
+<h3><span class="vi">Tái lập kết quả</span><span class="en">Reproducibility</span></h3>
+<span class="vi b"><p>Mã Python trong thư mục <code>reestimation/</code> (linearmodels, statsmodels) tái lập mọi bảng và hình của báo cáo từ tệp dữ liệu trong <code>data/</code>.</p></span><span class="en b"><p>Python code in <code>reestimation/</code> (linearmodels, statsmodels) reproduces every table and figure in this report from the data file in <code>data/</code>.</p></span>
+<h3><span class="vi">Tài liệu tham khảo</span><span class="en">References</span></h3><ol class="refs">
+<li>Angbazo, L. (1997). Commercial bank net interest margins, default risk, interest-rate risk, and off-balance sheet banking. <i>Journal of Banking &amp; Finance</i>, 21(1), 55–87.</li>
+<li>Demirgüç-Kunt, A., &amp; Huizinga, H. (1999). Determinants of commercial bank interest margins and profitability. <i>The World Bank Economic Review</i>, 13(2), 379–408.</li>
+<li>Ho, T. S. Y., &amp; Saunders, A. (1981). The determinants of bank interest margins. <i>Journal of Financial and Quantitative Analysis</i>, 16(4), 581–600.</li>
+<li>Mundlak, Y. (1978). On the pooling of time series and cross section data. <i>Econometrica</i>, 46(1), 69–85.</li>
+<li>Pesaran, M. H. (2004). General diagnostic tests for cross section dependence in panels. CESifo Working Paper 1229.</li>
+<li>Webb, M. D. (2023). Reworking wild bootstrap-based inference for clustered errors. <i>Canadian Journal of Economics</i>, 56(3), 839–858.</li>
+<li>Wooldridge, J. M. (2010). <i>Econometric Analysis of Cross Section and Panel Data</i> (2nd ed.). MIT Press.</li></ol></section>
+</main><div id="tip"></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true}],throwOnError:false})"></script>
+<script>const DATA={"R":{"tab":{"pooled":{"NPL":[-0.014201118898623116,0.045989056584007704,0.7578933142897899],"SIZE":[0.37303263596468017,0.09709630172531225,0.00017764656605473035],"CAP":[0.26825906050408094,0.0629837506655711,3.545318273586868e-05],"INF":[-0.13001152878651726,0.05437929595675462,0.018010186874711866],"GDP":[0.055730311492520536,0.015540490389800836,0.00044930349353818413],"COVID":[0.09490732156962567,0.07483091030788015,0.20659591207735858]},"fe":{"NPL":[-0.05514824897655634,0.010220717589844124,3.155526119060364e-07],"SIZE":[0.20715418061248128,0.11400514435755324,0.07152916094044905],"CAP":[0.038445189798551715,0.10719481975053201,0.7204448424684685],"INF":[-0.10476209860510377,0.0440122619642603,0.018762387152557645],"GDP":[0.06287450221798893,0.015105609301585617,5.717353346222903e-05],"COVID":[0.20876593038062055,0.07634401156361914,0.0071256020053994795]},"re":{"NPL":[-0.05635096387034436,0.007915329850133605,3.801362933533487e-11],"SIZE":[0.23132167913089186,0.07208686154873602,0.001619290611854846],"CAP":[0.09739265450266299,0.06886077347711364,0.15926721452257606],"INF":[-0.10640482166822025,0.04565660690371196,0.021066239454558055],"GDP":[0.06028894549263062,0.015151474063780122,0.00010595978325590547],"COVID":[0.18115175232933847,0.061512623227134335,0.0037280485745852126]}},"twfe":{"NPL":[-0.06796688251226962,0.015264971341240444,1.8382107461444502e-05],"SIZE":[-0.40436834216024575,0.4838911832881698,0.40491581574632973],"CAP":[0.023423073714315575,0.11798839573402628,0.8429555663156328]},"r2":{"pooled":0.4921135812544988,"fe_within":0.2008725588522252,"re_overall":0.3369001367386849,"twfe_within":0.1125213283366231},"F":{"stat":24.069790061667888,"p":1.2046167535142397e-37},"BP":{"LM":192.30343572709535,"p_chi2(1)":9.989788600139701e-44,"p_chibar2":4.994894300069851e-44},"hausman":{"H":22.72141588822642,"df":3,"p":4.615854112785132e-05,"psd":false},"mundlak":{"W":2.2357962854192954,"df":3,"p_chi2":0.5249320775898598,"p_F(k,N-1)":0.534877413860171,"vars":["NPL_bar","SIZE_bar","CAP_bar"]},"wool":{"rho_hat":-0.08676183777602219,"se":0.11462667488448136,"F":12.996591058557383,"p":0.0012975951858603064},"mwald":{"W":66019.89005626766,"df":27,"p":0.0},"cd_fe":{"CD":-0.4441983206468515,"p":0.6568992063040733,"pairs_used":351},"vif":{"NPL":1.04,"SIZE":1.05,"CAP":1.02,"INF":1.44,"GDP":1.52,"COVID":1.41},"wild":{"INF":{"b":-0.1047620986051036,"se_year":0.018989388061581534,"t":-5.516875965953506,"p_wild":0.103,"G":6},"GDP":{"b":0.06287450221798878,"se_year":0.006287041094737093,"t":10.00065074660022,"p_wild":0.084,"G":6},"COVID":{"b":0.20876593038062066,"se_year":0.02994904656015903,"t":6.970703723781987,"p_wild":0.014,"G":6}},"hs_GDP_INF":{"coef":{"const":-17.97288,"GDP":0.04834,"INF":-0.14878},"se":{"const":0.50174,"GDP":0.048,"INF":0.19064},"p":{"const":5e-05,"GDP":0.38806,"INF":0.49204}},"std":{"NPL":[-0.14775055841030485,-0.11876786340926637,2.915798224613327e-07],"SIZE":[0.3258202993085745,0.07694231464692443,0.07063232069319175],"CAP":[0.11738293987817358,0.04143666740242556,0.7195828931769574]},"sd":{"tot":{"NPL":2.6792,"SIZE":1.5728,"CAP":3.0533},"within":{"NPL":2.1536,"SIZE":0.3714,"CAP":1.0778}},"between":{"NPL":[0.11582570213446114,0.4673399714708436],"SIZE":[0.4542117452131775,0.0013469932454248234],"CAP":[0.3167103053392183,0.001074765109669061]},"winsor":{"NPL":[-0.12730768633092132,0.000978070122369278],"SIZE":[0.22144985596351413,0.042026118605211576],"CAP":[0.05578363679470847,0.5439517381739338],"INF":[-0.08081535187878518,0.05888524034011765],"GDP":[0.05797165004249811,7.784238145715588e-05],"COVID":[0.21004131594067357,0.006644150647149359]},"lobo_NPL":{"min":["NVB",-0.23331953368178424,0.0339032114763655],"max":["VPB",-0.05146023893863725,8.173517524202233e-33],"maxp":0.0339032114763655},"lobo_SIZE":{"min":["VIB",0.17357447556722233,0.16108519414542338],"max":["VPB",0.2829405702124286,0.0015355668199253038],"maxp":0.16108519414542338},"lobo_CAP":{"min":["SSB",0.009611715619242324,0.9341952322398304],"max":["VPB",0.16102668419181604,0.00010581345659999535],"maxp":0.9341952322398304},"rolling":{"fe":{"2021":0.6003,"2022":0.653,"2023":0.9171},"naive":{"2021":0.528,"2022":0.4977,"2023":0.6335},"pooled":{"2021":0.8521,"2022":6.0886,"2023":1.1789}},"rolling_mean":{"fe":0.7235,"naive":0.5531,"pooled":2.7066},"sens_COVID":{"covid":[0.20876593038062055,0.0071256020053994795],"gdp":[0.06287450221798893,5.717353346222903e-05]},"sens_COVID_data":{"covid":[0.1447668405147225,0.05896496715664503],"gdp":[0.04523559603290491,0.0011635882042291361]},"sens_COVID_2021":{"covid":[0.348391690859087,0.032267661502606765],"gdp":[0.11284996134846312,0.0006857993641061041]}},"X":{"desc":{"NIM":{"mean":3.2588457775308646,"sd":1.3836924777393995,"min":0.59462587,"max":9.42613804,"within":0.45602597831650477,"between":1.3271568656644985},"CAP":{"mean":8.568068313209876,"sd":3.0532542690840225,"min":4.15459991,"max":17.11466945,"within":1.07781149266134,"between":2.90211033614475},"SIZE":{"mean":47.63899495730954,"sd":1.57283960355152,"min":44.21176297296477,"max":51.03106597963169,"within":0.3714253529396968,"between":1.5526542363962714},"NPL":{"mean":2.1221285264197527,"sd":2.679152305871292,"min":0.46669446000000003,"max":29.75733942,"within":2.1536107784628853,"between":1.6190188714710303},"INF":{"mean":2.983458333333333,"sd":0.5625751257285638,"min":1.8346999999999998,"max":3.5395999999999996,"within":0.5625751257285638,"between":0.0},"GDP":{"mean":5.553947807839753,"sd":2.2214239406274667,"min":2.56156410670985,"max":8.01979237442838,"within":2.2214239406274667,"between":1.8101952483287254e-15},"COVID":{"mean":0.5,"sd":0.5015503913178175,"min":0.0,"max":1.0,"within":0.5015503913178175,"between":0.0}},"corr":{"NIM":{"NIM":1.0,"CAP":0.552,"SIZE":0.366,"NPL":-0.12,"INF":-0.04,"GDP":0.027,"COVID":0.07},"CAP":{"NIM":0.552,"CAP":1.0,"SIZE":-0.103,"NPL":-0.03,"INF":-0.005,"GDP":0.01,"COVID":0.045},"SIZE":{"NIM":0.366,"CAP":-0.103,"SIZE":1.0,"NPL":-0.169,"INF":-0.027,"GDP":-0.056,"COVID":0.066},"NPL":{"NIM":-0.12,"CAP":-0.03,"SIZE":-0.169,"NPL":1.0,"INF":0.074,"GDP":0.03,"COVID":-0.047},"INF":{"NIM":-0.04,"CAP":-0.005,"SIZE":-0.027,"NPL":0.074,"INF":1.0,"GDP":0.505,"COVID":-0.439},"GDP":{"NIM":0.027,"CAP":0.01,"SIZE":-0.056,"NPL":0.03,"INF":0.505,"GDP":1.0,"COVID":-0.484},"COVID":{"NIM":0.07,"CAP":0.045,"SIZE":0.066,"NPL":-0.047,"INF":-0.439,"GDP":-0.484,"COVID":1.0}},"ymean":{"NIM":{"2018":3.072168605185185,"2019":3.211014728888889,"2020":3.13078516,"2021":3.3425892785185187,"2022":3.592259152962963,"2023":3.2042577396296292},"CAP":{"2018":8.083016822592592,"2019":8.146027406666667,"2020":8.231909814444444,"2021":8.642521961851852,"2022":9.236143257407408,"2023":9.068790616296296},"SIZE":{"2018":47.131255844176,"2019":47.331008987200306,"2020":47.5435899533633,"2021":47.75624853677473,"2022":47.92680583308705,"2023":48.14506058925587},"NPL":{"2018":1.828281579259259,"2019":1.74486254,"2020":1.758895911851852,"2021":1.776038207037037,"2022":2.4510212448148145,"2023":3.1736716755555556},"INF":{"2018":3.5395999999999996,"2019":2.7958,"2020":3.2209000000000003,"2021":1.8346999999999998,"2022":3.1565000000000003,"2023":3.35325},"GDP":{"2018":7.46500685572751,"2019":7.35926270105006,"2020":2.8654132091227202,"2021":2.56156410670985,"2022":8.01979237442838,"2023":5.0526476}},"bankmean":{"VPB":7.990109858333333,"MBB":4.996422498333334,"TCB":4.804305448333333,"HDB":4.658468643333333,"VIB":4.263821846666667,"TPB":4.087356095,"ACB":3.852682091666667,"OCB":3.8339360166666663,"MSB":3.4556293433333334,"LPB":3.398118815,"SGB":3.210263,"VCB":3.0634469316666664,"SHB":3.040606556666667,"NAB":2.9515301333333333,"STB":2.879699515,"CTG":2.7740155650000005,"BID":2.731841475,"PGB":2.72572968,"ABB":2.5887574250000003,"SSB":2.5639746083333335,"KLB":2.5204931150000003,"EIB":2.422887755,"BVB":2.092614323333333,"BAB":2.0085395066666667,"VBB":1.735458555,"VAB":1.73049913,"NVB":1.6076280616666667},"pgb":{"NIM":{"2018":[3.03525223,11,3.072168605185185],"2019":[2.94595297,12,3.211014728888889],"2020":[2.8089956199999997,13,3.13078516],"2021":[2.00288807,24,3.342589278518518],"2022":[2.90358343,21,3.592259152962963],"2023":[2.65770576,18,3.20425773962963]},"CAP":{"2018":[12.33048804,3,8.083016822592594],"2019":[11.909804139999999,3,8.146027406666665],"2020":[10.87023914,5,8.231909814444444],"2021":[10.31771337,7,8.642521961851852],"2022":[9.35787222,14,9.236143257407408],"2023":[8.7710554,14,9.068790616296296]},"SIZE":{"2018":[44.765191785803864,26,47.131255844176],"2019":[44.84380612997684,26,47.331008987200306],"2020":[45.03918120025014,26,47.5435899533633],"2021":[45.20373686314075,26,47.75624853677472],"2022":[45.47758600801474,26,47.92680583308705],"2023":[45.65743423121496,26,48.14506058925587]},"NPL":{"2018":[3.06124389,2,1.8282815792592595],"2019":[3.15924109,2,1.74486254],"2020":[2.4400570900000003,5,1.758895911851852],"2021":[2.52350504,5,1.7760382070370373],"2022":[2.5628960999999997,7,2.4510212448148145],"2023":[2.56260561,11,3.173671675555556]}},"pgbmean":{"NIM":[2.72572968,3.2588457775308646,18],"CAP":[10.592862051666668,8.568068313209876,6],"SIZE":[45.16448936973355,47.63899495730954,26],"NPL":[2.7182581366666665,2.1221285264197527,3]},"covm":{"0":3.1624803579012344,"1":3.3552111971604934},"banks":["ABB","ACB","BAB","BID","BVB","CTG","EIB","HDB","KLB","LPB","MBB","MSB","NAB","NVB","OCB","PGB","SGB","SHB","SSB","STB","TCB","TPB","VAB","VBB","VCB","VIB","VPB"],"panel":[["ABB",2018,2.4766,7.6321,46.355,1.8861],["ABB",2019,2.7147,7.6472,46.5434,2.3104],["ABB",2020,2.2969,7.658,46.7257,2.0915],["ABB",2021,2.7704,9.6985,46.7812,2.3437],["ABB",2022,3.2121,10.0298,46.8871,2.8845],["ABB",2023,2.0617,8.3159,47.2038,2.9123],["ACB",2018,3.5621,6.382,48.2265,0.7266],["ACB",2019,3.5688,7.2397,48.4463,0.5394],["ACB",2020,3.6983,7.9743,48.6593,0.5909],["ACB",2021,4.0886,8.5077,48.9069,0.7735],["ACB",2022,4.3085,9.6136,49.1108,0.736],["ACB",2023,3.8899,9.8715,49.3526,1.2074],["BAB",2018,1.9062,7.2993,46.4635,0.7629],["BAB",2019,2.0518,7.2435,46.6166,0.6856],["BAB",2020,1.9676,7.1368,46.7358,0.7905],["BAB",2021,1.9801,7.5557,46.7675,0.7746],["BAB",2022,2.2062,7.6094,46.8721,0.546],["BAB",2023,1.9393,7.1246,47.1136,0.917],["BID",2018,2.8684,4.1546,50.2216,1.9017],["BID",2019,2.6444,5.2118,50.4042,1.7454],["BID",2020,2.4527,5.2514,50.4298,1.7598],["BID",2021,2.9167,4.9003,50.6459,1.0],["BID",2022,2.9302,4.9132,50.9134,1.1577],["BID",2023,2.5786,5.3423,51.0311,1.2505],["BVB",2018,2.0013,7.3853,45.4039,2.0578],["BVB",2019,2.0537,7.2092,45.5583,2.5085],["BVB",2020,2.099,6.367,45.7963,2.7906],["BVB",2021,2.2054,6.0633,46.1207,2.5349],["BVB",2022,2.3225,6.327,46.1681,2.7892],["BVB",2023,1.8738,6.6496,46.3207,3.3143],["CTG",2018,2.049,5.7818,50.0484,1.585],["CTG",2019,2.8683,6.2347,50.1401,1.1562],["CTG",2020,2.8641,6.3671,50.2528,0.9375],["CTG",2021,3.0158,6.1145,50.4439,1.2648],["CTG",2022,2.9794,5.9813,50.6837,1.2395],["CTG",2023,2.8675,6.2759,50.8523,1.1273],["EIB",2018,2.2562,9.75,47.1172,1.8464],["EIB",2019,2.1201,9.4004,47.2515,1.7069],["EIB",2020,2.1214,10.4837,47.189,2.5152],["EIB",2021,2.2579,10.7247,47.2367,1.9597],["EIB",2022,3.3151,11.0669,47.395,1.7981],["EIB",2023,2.4667,11.1436,47.5172,2.6535],["HDB",2018,4.0483,7.7887,47.6184,1.5308],["HDB",2019,4.6952,8.8815,47.7053,1.3645],["HDB",2020,4.7525,7.7411,48.1811,1.322],["HDB",2021,4.4403,8.2192,48.4124,1.6535],["HDB",2022,5.0768,9.3676,48.5645,1.6692],["HDB",2023,4.9378,7.7037,49.0975,1.7938],["KLB",2018,2.7292,8.8635,45.2661,0.9423],["KLB",2019,2.3612,7.4201,45.5384,1.0214],["KLB",2020,1.8917,6.8401,45.7031,5.4234],["KLB",2021,2.8904,5.5825,46.2524,1.8917],["KLB",2022,2.6556,6.0443,46.2854,1.8903],["KLB",2023,2.5949,6.62,46.3056,1.9342],["LPB",2018,3.1154,5.8259,47.3151,1.4099],["LPB",2019,3.3688,6.2258,47.5218,1.4448],["LPB",2020,3.1676,5.8726,47.784,1.4309],["LPB",2021,3.5316,5.8099,48.039,1.3704],["LPB",2022,3.9683,7.3396,48.2196,1.4551],["LPB",2023,3.237,8.9111,48.4438,1.3392],["MBB",2018,4.564,9.4315,48.3643,1.332],["MBB",2019,4.9045,9.6931,48.5478,1.1575],["MBB",2020,4.7534,10.1215,48.8144,1.0888],["MBB",2021,5.0893,10.2919,49.109,0.8989],["MBB",2022,5.7219,10.9279,49.372,1.0924],["MBB",2023,4.9456,10.2345,49.7472,1.6046],["MSB",2018,2.7944,10.0314,46.9692,3.0062],["MSB",2019,2.4651,9.4685,47.1576,2.0449],["MSB",2020,3.3521,9.5501,47.3283,1.9632],["MSB",2021,3.6552,10.8206,47.5332,1.7416],["MSB",2022,4.3638,12.5268,47.5963,1.7148],["MSB",2023,4.1031,11.7219,47.9239,2.8702],["NAB",2018,2.7314,5.6357,46.0931,1.5443],["NAB",2019,2.6925,5.2387,46.4282,1.9746],["NAB",2020,2.4155,4.9129,46.9326,0.8341],["NAB",2021,3.1242,5.2369,47.1228,1.5714],["NAB",2022,3.2045,7.1235,47.3355,1.3479],["NAB",2023,3.541,7.2616,47.5767,2.1134],["NVB",2018,1.6429,4.4638,46.0415,1.67],["NVB",2019,1.8249,5.357,46.1922,1.9258],["NVB",2020,2.1375,4.7575,46.3486,1.5103],["NVB",2021,2.0283,5.7794,46.0683,3.0023],["NVB",2022,1.4174,6.4156,46.3525,17.9298],["NVB",2023,0.5946,5.2932,46.4518,29.7573],["OCB",2018,3.9598,8.8004,46.5065,2.2877],["OCB",2019,3.9253,9.7386,46.7477,1.8416],["OCB",2020,3.8794,11.4309,47.1161,1.6904],["OCB",2021,3.6869,11.819,47.3905,1.3224],["OCB",2022,3.9648,13.0273,47.463,2.2295],["OCB",2023,3.5874,12.2825,47.7667,2.7549],["PGB",2018,3.0353,12.3305,44.7652,3.0612],["PGB",2019,2.946,11.9098,44.8438,3.1592],["PGB",2020,2.809,10.8702,45.0392,2.4401],["PGB",2021,2.0029,10.3177,45.2037,2.5235],["PGB",2022,2.9036,9.3579,45.4776,2.5629],["PGB",2023,2.6577,8.7711,45.6574,2.5626],["SGB",2018,3.4481,16.8595,44.2118,2.2014],["SGB",2019,3.6767,15.6105,44.3749,1.9393],["SGB",2020,2.722,15.1248,44.4447,1.444],["SGB",2021,2.6043,15.0719,44.4842,1.9712],["SGB",2022,3.5785,14.0769,44.6548,2.1246],["SGB",2023,3.232,12.9176,44.8404,2.0259],["SHB",2018,2.0007,5.0522,48.1998,2.3959],["SHB",2019,2.4887,5.067,48.3759,1.9067],["SHB",2020,2.7943,5.8244,48.552,1.8318],["SHB",2021,3.6795,7.0137,48.8479,1.6866],["SHB",2022,3.6458,7.788,48.9688,2.8143],["SHB",2023,3.6347,7.9121,49.1633,2.8469],["SSB",2018,1.9597,5.9091,46.9974,1.5085],["SSB",2019,2.1191,6.9415,47.1614,2.3121],["SSB",2020,1.9252,7.5859,47.3567,1.8563],["SSB",2021,2.8655,8.8174,47.5888,1.6495],["SSB",2022,3.4234,11.3352,47.7175,1.5979],["SSB",2023,3.0908,11.3851,47.919,1.9377],["STB",2018,2.3378,6.0665,48.5286,2.1286],["STB",2019,2.4667,5.8957,48.6884,1.9367],["STB",2020,2.739,5.8792,48.8072,1.6987],["STB",2021,2.5953,6.5746,48.8886,1.5033],["STB",2022,3.3519,6.5258,49.0724,0.9801],["STB",2023,3.7874,6.7815,49.2606,2.2754],["TCB",2018,4.2232,16.1322,48.1895,1.7528],["TCB",2019,4.4514,16.1774,48.447,1.3336],["TCB",2020,5.0053,16.9732,48.6432,0.4667],["TCB",2021,5.7942,16.3595,49.0147,0.6604],["TCB",2022,5.3192,16.226,49.3124,0.7212],["TCB",2023,4.0326,15.4951,49.5936,1.1567],["TPB",2018,3.695,7.7998,46.9525,1.1159],["TPB",2019,4.1176,7.9511,47.2245,1.2913],["TPB",2020,4.4766,8.116,47.5518,1.1838],["TPB",2021,4.3214,8.8745,48.057,0.8191],["TPB",2022,3.9873,9.81,48.2235,0.8432],["TPB",2023,3.9264,9.181,48.3414,2.0463],["VAB",2018,1.7749,5.9402,46.0188,2.4572],["VAB",2019,1.4949,5.8109,46.1195,2.3725],["VAB",2020,1.7614,6.615,46.2983,2.2982],["VAB",2021,1.862,6.3126,46.5218,1.8577],["VAB",2022,1.6316,6.9064,46.5794,1.5316],["VAB",2023,1.8582,7.1398,46.6732,1.593],["VBB",2018,2.4025,8.7219,45.5544,1.2498],["VBB",2019,2.2154,7.2806,45.9702,1.3174],["VBB",2020,0.7639,5.7677,46.3789,1.7516],["VBB",2021,1.5974,5.5565,46.5549,3.6514],["VBB",2022,1.7638,5.6302,46.6615,3.6526],["VBB",2023,1.6698,4.9877,46.9744,2.5647],["VCB",2018,2.7821,5.7894,49.932,0.9849],["VCB",2019,3.0995,6.6203,50.1191,0.7309],["VCB",2020,2.9213,7.0949,50.2363,0.6227],["VCB",2021,3.1576,7.7164,50.3297,0.6371],["VCB",2022,3.4055,7.4785,50.6879,0.683],["VCB",2023,3.0147,9.1638,50.708,0.9804],["VIB",2018,3.7856,7.6654,46.9838,2.5189],["VIB",2019,3.9362,7.2777,47.3909,1.9633],["VIB",2020,4.0463,7.346,47.7979,1.7446],["VIB",2021,4.3846,7.8479,48.137,2.3175],["VIB",2022,4.7252,9.5248,48.2844,2.4518],["VIB",2023,4.7052,9.2561,48.5422,3.1443],["VPB",2018,8.7985,10.7488,48.1998,3.4989],["VPB",2019,9.4261,11.1902,48.4223,3.4207],["VPB",2020,8.7174,12.5991,48.574,3.4125],["VPB",2021,7.7043,15.7612,48.9596,4.5722],["VPB",2022,7.608,16.4025,49.1647,5.7346],["VPB",2023,5.6863,17.1147,49.5386,5.0054]],"imputed":[["BVB",2018,2.057809],["VAB",2018,2.4571516],["VAB",2019,2.37250692]],"nvb":[[2018.0,1.6700037699999999],[2019.0,1.92581743],[2020.0,1.51025201],[2021.0,3.00234874],[2022.0,17.92976206],[2023.0,29.75733942]]}};
+/* ===== Shared data helpers and charts (theme-aware via CSS variables, bilingual) ===== */
+let LANG = (function () { try { const l = localStorage.getItem('nim_lang'); if (l === 'vi' || l === 'en') return l } catch (_) {} return (navigator.language || 'vi').toLowerCase().startsWith('vi') ? 'vi' : 'en' })();
+const T = (vi, en) => (LANG === 'en' ? en : vi);
+const NS = 'http://www.w3.org/2000/svg';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt = (v, d = 2) => { if (v == null || isNaN(v)) return '–'; const s = Math.abs(v) < 1e-12 ? (0).toFixed(d) : (+v).toFixed(d); return LANG === 'vi' ? s.replace('.', ',') : s };
+const fsgn = (v, d = 3) => (v > 0 ? '+' : v < 0 ? '−' : '') + fmt(Math.abs(v), d);
+const fp = p => p < 0.001 ? '< ' + fmt(0.001, 3) : fmt(p, 3);
+const R = DATA.R, X = DATA.X;
+const YEARS = [2018, 2019, 2020, 2021, 2022, 2023];
+const EXCH = { HOSE: ['ACB', 'BID', 'CTG', 'EIB', 'HDB', 'LPB', 'MBB', 'MSB', 'OCB', 'SHB', 'SSB', 'STB', 'TCB', 'TPB', 'VCB', 'VIB', 'VPB'], HNX: ['BAB', 'NVB'], UPCoM: ['ABB', 'BVB', 'KLB', 'NAB', 'PGB', 'SGB', 'VAB', 'VBB'] };
+const VARS = ['CAP', 'SIZE', 'NPL', 'INF', 'GDP', 'COVID'];
+const VNAME = {
+  NIM: ['Biên lãi ròng', 'Net interest margin'], CAP: ['Vốn chủ sở hữu / tổng tài sản', 'Equity / total assets'], SIZE: ['Quy mô (log₂ tổng tài sản)', 'Size (log₂ total assets)'],
+  NPL: ['Tỷ lệ nợ xấu', 'Non-performing loan ratio'], INF: ['Lạm phát', 'Inflation'], GDP: ['Tăng trưởng GDP', 'GDP growth'], COVID: ['Giai đoạn COVID-19 (2020–2022)', 'COVID-19 period (2020–2022)']
+};
+const EXP = { CAP: '+', SIZE: '+', NPL: '−', INF: '±', GDP: '−', COVID: '−' };
+const vn = v => T(VNAME[v][0], VNAME[v][1]);
 
-<!-- 6 PGBANK -->
-<section id="s6"><div class="wrap">
-<div class="sh"><span class="sn">06</span><h2>PGBank</h2></div>
-<div class="bx w"><p><span class="vi"><b>Ranh giới phân tích.</b> Báo cáo không có hồi quy riêng cho PGBank. Mọi hệ số ở mục 5 là trung bình của 27 ngân hàng và không được đọc thành kết quả của PGBank. Phần dưới đây tách thành ba nguồn rõ ràng.</span><span class="en"><b>Analytical boundary.</b> The report contains no PGBank-specific regression. Every coefficient in section 5 is an average over 27 banks and must not be read as PGBank’s own result. Below, three sources are kept apart.</span></p></div>
-<div class="three" style="margin-top:26px">
-<div class="a"><span class="lab a"><span class="vi">Báo cáo gốc nêu</span><span class="en">Stated in the report</span></span>
-<div class="vi"><p style="margin-top:12px">Chương 1 giới thiệu PGBank: thành lập 13/11/1993 với tên Ngân hàng Nông thôn Đồng Tháp Mười, vốn điều lệ ban đầu 700 triệu đồng; năm 2007 đổi tên thành Ngân hàng Xăng dầu Petrolimex; tháng 12/2023 đổi nhận diện và tên thành Ngân hàng TMCP Thịnh Vượng và Phát triển. Ngân hàng niêm yết trên UPCoM với mã PGB.</p><p>Trang xác nhận của báo cáo ghi PGBank – CN Sài Gòn là đơn vị thực tập; phần nhận xét của đơn vị để trống. Báo cáo không mô tả nhiệm vụ hay đóng góp cá nhân tại đơn vị.</p></div>
-<div class="en"><p style="margin-top:12px">Chapter 1 profiles PGBank: founded 13/11/1993 as Đồng Tháp Mười Rural Bank with initial charter capital of VND 700 million; renamed Petrolimex Petroleum Commercial Bank in 2007; rebranded in December 2023 as Prosperity and Development Commercial Bank. It is listed on UPCoM as PGB.</p><p>The report’s endorsement page names PGBank – Saigon Branch as the internship unit; the unit’s comment section is blank. The report describes no personal tasks or contributions there.</p></div></div>
-<div class="a" style="grid-column:span 2"><span class="lab"><span class="vi">Tính lại từ phụ lục dữ liệu · mô tả</span><span class="en">Recomputed from appendix data · descriptive</span></span>
-<figure style="margin-top:14px"><svg id="fPgb" viewBox="0 0 640 300" role="img" aria-label="PGBank NIM versus sample mean"></svg>
-<figcaption class="cap"><span class="vi">Hình 4. NIM của PGB so với trung bình 27 ngân hàng, theo năm. Cột nhãn là thứ hạng NIM của PGB trong năm (1 = cao nhất, trên 27).</span><span class="en">Figure 4. PGB’s NIM versus the 27-bank mean, by year. Labels show PGB’s NIM rank that year (1 = highest, out of 27).</span></figcaption></figure>
-<div class="tw"><table id="tPgb"><thead><tr><th><span class="vi">TB 2018–2023</span><span class="en">Mean 2018–2023</span></th><th class="n">PGB</th><th class="n"><span class="vi">Mẫu 27</span><span class="en">Sample</span></th><th class="n"><span class="vi">Hạng PGB / 27</span><span class="en">PGB rank / 27</span></th></tr></thead><tbody></tbody></table></div>
-<p class="cap"><span class="vi">Hạng 1 = giá trị cao nhất; riêng NPL, hạng 3 nghĩa là NPL cao thứ ba. Chỉ mô tả vị trí; không thể quy cho nguyên nhân nào bằng mô hình ở mục 5.</span><span class="en">Rank 1 = highest value; for NPL, rank 3 means the third-highest NPL. Position only; the section 5 models cannot attribute it to any cause.</span></p>
-</div></div>
-<div class="bx" style="margin-top:28px"><p><span class="vi"><b>Đọc đúng phạm vi.</b> PGB có NIM trung bình thấp hơn mẫu, quy mô (SIZE) thuộc nhóm nhỏ nhất và vốn chủ sở hữu (CAP) thuộc nhóm cao. Hệ số của CAP và SIZE ở mục 5 đều dương nhưng là quan hệ trung bình của toàn mẫu: chúng không cho biết PGBank “nên” có NIM bao nhiêu, và báo cáo không kiểm tra điều đó. NIM năm 2021 của PGB (2.00%) là thấp nhất trong chuỗi 6 năm của ngân hàng này; báo cáo không giải thích điểm này.</span><span class="en"><b>Reading within scope.</b> PGB has a lower mean NIM than the sample, sits among the smallest banks by SIZE and among the higher ones by CAP. The CAP and SIZE coefficients in section 5 are both positive, but they are sample-wide averages: they do not say what NIM PGBank “should” have, and the report does not test that. PGB’s 2021 NIM (2.00%) is the lowest in its own six-year series; the report does not explain this point.</span></p></div>
-</div></section>
+/* panel rows: [bank, year, NIM, CAP, SIZE, NPL] */
+const PANEL = X.panel;
+const byBank = {}; PANEL.forEach(r => { (byBank[r[0]] = byBank[r[0]] || []).push(r) });
 
-<!-- 7 INTERPRETATION -->
-<section id="s7"><div class="wrap">
-<div class="sh"><span class="sn">07</span><h2><span class="vi">Diễn giải trong bối cảnh ngân hàng</span><span class="en">Practical interpretation</span></h2></div>
-<div class="cols">
-<div>
-<div class="vi">
-<p><b>Vốn chủ sở hữu và NIM.</b> CAP đi cùng NIM cao hơn trong Pooled, REM và FGLS nhưng không có ý nghĩa trong FEM. Nói cách khác, khác biệt NIM <i>giữa</i> các ngân hàng gắn với khác biệt về vốn chủ nhiều hơn là thay đổi vốn chủ <i>trong từng</i> ngân hàng qua 6 năm (gợi ý, chưa kiểm tra riêng).</p>
-<p><b>Chất lượng tín dụng.</b> NPL có dấu âm, ổn định giữa FEM, REM và FGLS (p ≈ 0.002 trở xuống), nhưng hệ số nhỏ: mỗi điểm % nợ xấu đi cùng NIM thấp hơn chỉ khoảng 0.05 điểm %. Mẫu có giá trị ngoại lệ (NVB đạt 17.9% năm 2022 và 29.8% năm 2023), nên cần thận trọng khi đọc độ lớn.</p>
-<p><b>Vĩ mô.</b> GDP dương, trái kỳ vọng, và INF không có ý nghĩa. Vì hai biến này chỉ có 6 giá trị (mỗi năm một giá trị), mẫu hiệu dụng về vĩ mô nhỏ hơn nhiều so với 162 quan sát: nên xem đây là mô tả hơn là ước lượng chính xác.</p>
-<p><b>COVID-19.</b> Sau khi sửa dấu, các năm được gắn cờ COVID có NIM cao hơn: trung bình mẫu 3.32% so với 3.14% ở các năm còn lại (tính từ Phụ lục 13), khớp với hệ số FGLS dương. Báo cáo gốc không kiểm tra nguyên nhân.</p></div>
-<div class="en">
-<p><b>Equity and NIM.</b> CAP goes with higher NIM in Pooled, REM and FGLS but is not significant in FEM. Put differently, NIM differences <i>between</i> banks track equity differences more than equity changes <i>within</i> a bank over six years (a hint, not separately tested).</p>
-<p><b>Credit quality.</b> NPL is negative and stable across FEM, REM and FGLS (p ≈ 0.002 or below), but the coefficient is small: each percentage point of bad loans goes with NIM only about 0.05 pp lower. The sample has outliers (NVB reaches 17.9% in 2022 and 29.8% in 2023), so magnitudes should be read with care.</p>
-<p><b>Macro.</b> GDP is positive, contrary to expectation, and INF is not significant. Because both take only 6 values (one per year), the effective macro sample is far smaller than 162 observations: treat this as descriptive rather than a precise estimate.</p>
-<p><b>COVID-19.</b> After the sign correction, years flagged COVID show higher NIM: sample mean 3.32% versus 3.14% in the other years (computed from Appendix 13), in line with the positive FGLS coefficient. The original report does not test why.</p></div>
-<div class="bx"><h3><span class="vi">Hàm ý chính sách do báo cáo gốc nêu (của tác giả, không phải kết quả kiểm định)</span><span class="en">Policy implications stated by the original report (the author’s, not tested results)</span></h3>
-<p class="vi">Báo cáo đề xuất: tối ưu quy mô và vốn chủ sở hữu (giữ lại lợi nhuận, phát hành cổ phiếu có cân nhắc), theo dõi tăng trưởng kinh tế khi mở rộng tín dụng, và quản trị chặt nợ xấu cùng rủi ro từ các cú sốc bên ngoài. Các đề xuất này dựa trên dấu của hệ số; báo cáo này không bổ sung khuyến nghị kinh doanh nào khác.</p>
-<p class="en">The report proposes: optimising size and equity (retained earnings, careful share issuance), monitoring economic growth when expanding credit, and tight management of bad debt and external shocks. These rest on the signs of the coefficients; this report adds no further business recommendations.</p></div>
-</div>
-<aside class="note w"><b><span class="vi">Giới hạn khi diễn giải</span><span class="en">Interpretation limits</span></b>
-<span class="vi">Đây là liên hệ thống kê trên dữ liệu bảng ngắn, không có biến công cụ hay thiết kế nhân quả. Hai điểm cần lưu ý nhất: dấu COVID (N-1) và thang đo của SIZE (N-3).</span>
-<span class="en">These are statistical associations on a short panel, with no instrument or causal design. The two most important caveats: the COVID sign (N-1) and the scale of SIZE (N-3).</span></aside>
-</div></div></section>
+function el(tag, at, par, txt) { const e = document.createElementNS(NS, tag); for (const k in at || {}) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; if (par) par.appendChild(e); return e }
+function svgIn(host, w, h) { host.innerHTML = ''; const s = el('svg', { viewBox: `0 0 ${w} ${h}`, role: 'img', class: 'ch' }, host); return s }
+function txt(par, x, y, s, o = {}) { return el('text', Object.assign({ x, y, 'font-size': o.size || 12, fill: o.fill || 'var(--mut)', 'text-anchor': o.anchor || 'start', 'font-weight': o.wt || 400 }, o.extra || {}), par, s) }
+function nice(a, b, n) { const st = (b - a) / n, p = Math.pow(10, Math.floor(Math.log10(st))), f = st / p, s = (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * p, o = []; for (let v = Math.ceil(a / s) * s; v <= b + 1e-9; v += s) o.push(+v.toFixed(10)); return o }
+function axes(s, f, o = {}) {
+  const g = el('g', {}, s);
+  (o.yt || nice(f.y0, f.y1, o.ny || 5)).forEach(v => { const y = f.Y(v); el('line', { x1: f.l, x2: f.r, y1: y, y2: y, stroke: 'var(--grid)' }, g); txt(g, f.l - 8, y + 4, (o.yf || (z => fmt(z, o.yd ?? 0)))(v), { anchor: 'end', size: 11 }) });
+  if (o.xt) o.xt.forEach(v => txt(g, f.X(v), f.b + 18, (o.xf || (z => z))(v), { anchor: 'middle', size: 11 }));
+  if (o.yl) txt(g, f.l, f.t - 12, o.yl, { size: 11.5, wt: 600 });
+  return g
+}
+function frame(w, h, m, x0, x1, y0, y1) { const f = { l: m[3], r: w - m[1], t: m[0], b: h - m[2], x0, x1, y0, y1 }; f.X = v => f.l + (v - x0) / (x1 - x0) * (f.r - f.l); f.Y = v => f.b - (v - y0) / (y1 - y0) * (f.b - f.t); return f }
+function anim(node, delay = 0, kind = 'fade') { if (RM) return; node.style.opacity = 0; if (kind === 'rise') node.style.transform = 'translateY(10px)'; setTimeout(() => { node.style.transition = 'opacity .6s ease, transform .6s ease'; node.style.opacity = 1; node.style.transform = 'none' }, 30 + delay) }
+function draw(path, ms = 1100, delay = 0) { if (RM) return; const L = path.getTotalLength ? path.getTotalLength() : 1000; path.style.strokeDasharray = L; path.style.strokeDashoffset = L; setTimeout(() => { path.style.transition = `stroke-dashoffset ${ms}ms cubic-bezier(.4,0,.2,1)`; path.style.strokeDashoffset = 0 }, 30 + delay) }
+function tip(node, html) { node.addEventListener('pointermove', e => { const t = document.getElementById('tip'); if (!t) return; t.innerHTML = html; t.style.left = Math.min(innerWidth - 260, e.clientX + 14) + 'px'; t.style.top = (e.clientY + 14) + 'px'; t.classList.add('on') }); node.addEventListener('pointerleave', () => { const t = document.getElementById('tip'); t && t.classList.remove('on') }) }
+const W0 = 640;
 
-<!-- 8 CONCLUSION -->
-<section id="s8"><div class="wrap">
-<div class="sh"><span class="sn">08</span><h2><span class="vi">Kết luận và giới hạn</span><span class="en">Conclusion and limitations</span></h2></div>
-<div class="cols">
-<div>
-<div class="vi"><p>Trên 162 quan sát của 27 ngân hàng giai đoạn 2018–2023, mô hình cuối (FGLS) cho thấy ở mức 5%: quy mô vốn chủ sở hữu (CAP), quy mô ngân hàng (SIZE) và tăng trưởng GDP đi cùng NIM cao hơn; nợ xấu (NPL) đi cùng NIM thấp hơn; lạm phát không có ý nghĩa. Biến COVID có ý nghĩa nhưng dấu đúng là dương, nên giả thuyết H6 (tác động tiêu cực) không được ủng hộ; kết quả GDP cũng trái kỳ vọng H5.</p></div>
-<div class="en"><p>On 162 observations of 27 banks over 2018–2023, the final model (FGLS) shows at the 5% level that equity capitalisation (CAP), bank size (SIZE) and GDP growth go with higher NIM; non-performing loans (NPL) go with lower NIM; inflation is not significant. The COVID variable is significant but its correct sign is positive, so H6 (negative effect) is not supported; the GDP result is also contrary to H5.</p></div>
-<h3><span class="vi">Giới hạn báo cáo gốc nêu</span><span class="en">Limitations stated in the original report</span></h3>
-<ol class="rq vi"><li>Dữ liệu công bố thiếu và đến từ nhiều nguồn nên có thể không đồng nhất.</li><li>Mẫu chỉ có 27 trong 33 ngân hàng TMCP, thời gian ngắn (2018–2023), loại ngân hàng nước ngoài và liên doanh.</li><li>Các yếu tố vĩ mô như chính sách và sự kiện lớn chưa được đưa vào đầy đủ.</li><li>Tác động của COVID-19 chưa được đo đầy đủ do thiếu dữ liệu lịch sử dài hạn.</li></ol>
-<ol class="rq en"><li>Public disclosure is patchy and comes from several sources, so data may be inconsistent.</li><li>Only 27 of 33 commercial banks and a short window (2018–2023); foreign and joint-venture banks are excluded.</li><li>Macro factors such as policy and major events are not fully included.</li><li>The effect of COVID-19 is not fully measured given the lack of long historical data.</li></ol>
-<h3><span class="vi">Giới hạn bổ sung khi rà soát lại</span><span class="en">Additional limits found on review</span></h3>
-<ol class="rq vi"><li>Mô hình cuối FGLS không chứa hiệu ứng riêng của từng ngân hàng, trong khi kiểm định F và Hausman ưu tiên FEM (N-9).</li><li>INF, GDP và COVID chỉ có 6 giá trị khác nhau, nên suy luận về chúng mong manh (N-10).</li><li>Các bước đối chiếu số liệu bản in với dữ liệu phụ lục được ghi ở Phụ lục A.</li></ol>
-<ol class="rq en"><li>The final FGLS model carries no bank-specific effects, while the F and Hausman tests favour FEM (N-9).</li><li>INF, GDP and COVID take only 6 distinct values, so inference on them is fragile (N-10).</li><li>The steps reconciling printed figures with the appendix data are recorded in Appendix A.</li></ol>
-</div>
-<aside class="note a"><b><span class="vi">Năng lực thể hiện</span><span class="en">Skills shown</span></b>
-<span class="vi">Dựng và kiểm tra bộ dữ liệu bảng; chọn mô hình bằng chuỗi kiểm định; xử lý vi phạm bằng FGLS; đối chiếu số liệu bản in với tính toán lại; phân tách kết quả toàn mẫu với quan sát riêng về một ngân hàng.</span>
-<span class="en">Building and checking a panel dataset; selecting a model through a test sequence; remedying violations with FGLS; reconciling printed numbers with recomputation; separating sample-wide results from observations on a single bank.</span></aside>
-</div></div></section>
+/* 1. NIM of 162 observations by year */
+function chYearDots(host, o = {}) {
+  const w = W0, h = o.h || 400, s = svgIn(host, w, h), f = frame(w, h, [34, 18, 52, 40], 2017.5, 2023.5, 0, 10);
+  const c0 = f.X(2019.5), c1 = f.X(2022.5);
+  if (o.covid !== false) { const r = el('rect', { x: c0, y: f.t, width: c1 - c0, height: f.b - f.t, fill: 'var(--c2)', 'fill-opacity': .1 }, s); txt(s, (c0 + c1) / 2, f.t + 14, T('2020–2022: giai đoạn COVID-19', '2020–2022: COVID-19 period'), { anchor: 'middle', size: 11, fill: 'var(--c2s)', wt: 600 }) }
+  axes(s, f, { yt: [0, 2, 4, 6, 8, 10], xt: YEARS, yl: T('NIM, %', 'NIM, %') });
+  const rnd = (i) => ((Math.sin(i * 12.9898) * 43758.5453) % 1 + 1) % 1;
+  PANEL.forEach((r, i) => { const x = f.X(r[1]) + (rnd(i) - .5) * 44, hl = o.hl && r[0] === o.hl; const c = el('circle', { cx: x, cy: f.Y(r[2]), r: hl ? 6 : 3.6, fill: hl ? 'var(--c3)' : 'var(--c1)', 'fill-opacity': hl ? 1 : .55, stroke: hl ? 'var(--bg)' : 'none', 'stroke-width': 1.5 }, s); tip(c, `<b>${r[0]}</b> · ${r[1]}<br>NIM ${fmt(r[2], 2)}%`); anim(c, (r[1] - 2018) * 120 + rnd(i) * 200) });
+  YEARS.forEach((y, k) => { const m = X.ymean.NIM[y], l = el('line', { x1: f.X(y) - 30, x2: f.X(y) + 30, y1: f.Y(m), y2: f.Y(m), stroke: 'var(--ink)', 'stroke-width': 3, 'stroke-linecap': 'round' }, s); anim(l, 800 + k * 80) });
+  const lg = el('g', {}, s); el('line', { x1: f.l, x2: f.l + 22, y1: h - 8, y2: h - 8, stroke: 'var(--ink)', 'stroke-width': 3 }, lg); txt(lg, f.l + 28, h - 4, T('trung bình mẫu theo năm', 'sample mean by year'), { size: 11 });
+  el('circle', { cx: f.l + 210, cy: h - 8, r: 4, fill: 'var(--c1)', 'fill-opacity': .6 }, lg); txt(lg, f.l + 220, h - 4, T('một ngân hàng – năm', 'one bank-year'), { size: 11 });
+  if (o.hl) { el('circle', { cx: f.l + 350, cy: h - 8, r: 5, fill: 'var(--c3)' }, lg); txt(lg, f.l + 360, h - 4, o.hl, { size: 11, fill: 'var(--c3s)', wt: 700 }) }
+}
 
-<!-- APPENDIX A -->
-<section id="sa"><div class="wrap">
-<div class="sh"><span class="sn">A</span><h2><span class="vi">Phụ lục A · Đối chiếu số liệu và ghi chú phương pháp</span><span class="en">Appendix A · Data reconciliation and method notes</span></h2></div>
-<p class="vi">Khi dựng lại bảng từ dữ liệu phụ lục, các số liệu bản in được đối chiếu từng điểm. Bảng dưới ghi lại phát hiện và cách báo cáo này xử lý, để người đọc theo dõi được từ số in đến số dùng.</p>
-<p class="en">When the tables were rebuilt from the appendix data, each printed figure was reconciled. The table records what was found and how this report handles it, so a reader can trace printed numbers to the ones used.</p>
-<div class="tw"><table><thead><tr><th>ID</th><th><span class="vi">Điểm đối chiếu</span><span class="en">Item</span></th><th><span class="vi">Phát hiện</span><span class="en">Finding</span></th><th><span class="vi">Cách xử lý trong báo cáo này</span><span class="en">Handling in this report</span></th></tr></thead><tbody>
-<tr class="fl"><td class="mono">N-1</td><td><span class="vi">Dấu của biến COVID</span><span class="en">Sign of the COVID variable</span></td><td><span class="vi">Biến mã Có = 1, Không = 2 (trung bình 1.333 = 2/3 số năm có cờ, Phụ lục 13); Stata gán mã theo thứ tự chữ cái.</span><span class="en">Variable coded Yes = 1, No = 2 (mean 1.333 = 2/3 of years flagged, Appendix 13); Stata assigns codes alphabetically.</span></td><td><span class="vi">Hệ số FGLS in −0.128 được đọc là +0.128; p-value và các hệ số khác không đổi. H6 không được ủng hộ.</span><span class="en">The printed FGLS −0.128 is read as +0.128; its p-value and all other coefficients are unchanged. H6 is not supported.</span></td></tr>
-<tr><td class="mono">N-2</td><td><span class="vi">Cửa sổ COVID trong dữ liệu</span><span class="en">COVID window in the data</span></td><td><span class="vi">Dữ liệu gắn cờ 2019–2022 (4 năm).</span><span class="en">The data flags 2019–2022 (4 years).</span></td><td><span class="vi">Giữ cờ như dữ liệu gốc; độ nhạy với cửa sổ 2020–2022 nằm ở Phụ lục B.</span><span class="en">The flag is kept as in the source data; sensitivity to a 2020–2022 window is in Appendix B.</span></td></tr>
-<tr><td class="mono">N-3</td><td><span class="vi">Thang đo SIZE và COVID ở Bảng 4.4</span><span class="en">Scale of SIZE and COVID in Table 4.4</span></td><td><span class="vi">Hệ số in nhỏ hơn khoảng 100 lần so với khi tính lại từ dữ liệu (SIZE Pooled 0.00376 so với 0.3765; COVID Pooled −0.00188 so với −0.1879). Bảng FGLS dùng đúng thang.</span><span class="en">Printed coefficients are about 100× smaller than recomputed from the data (Pooled SIZE 0.00376 vs 0.3765; COVID −0.00188 vs −0.1879). The FGLS table is on the right scale.</span></td><td><span class="vi">Bảng 4.4 được trình bày như bản in; kết luận dựa trên p-value và Bảng FGLS. SIZE là thang logarit, không phải tỷ lệ %.</span><span class="en">Table 4.4 is shown as printed; conclusions rest on p-values and the FGLS table. SIZE is a log scale, not a percentage.</span></td></tr>
-<tr><td class="mono">N-4</td><td><span class="vi">Lạm phát trung bình</span><span class="en">Mean inflation</span></td><td><span class="vi">Một câu trong văn bản nêu 3.25885%, trùng với NIM trung bình; Bảng 4.1 và dữ liệu cho INF trung bình 2.983%.</span><span class="en">One sentence in the text gives 3.25885%, which equals the mean NIM; Table 4.1 and the data give mean INF 2.983%.</span></td><td><span class="vi">Báo cáo này dùng 2.983%.</span><span class="en">This report uses 2.983%.</span></td></tr>
-<tr><td class="mono">N-5</td><td><span class="vi">Chiều đọc hệ số</span><span class="en">Direction of reading coefficients</span></td><td><span class="vi">Mục 4.2 gốc viết “NIM tăng 1% thì CAP tăng 0.1846%”, ngược với mô hình (NIM là biến phụ thuộc).</span><span class="en">Original section 4.2 reads “if NIM rises 1% then CAP rises 0.1846%”, the reverse of the model (NIM is dependent).</span></td><td><span class="vi">Báo cáo này đọc theo chiều đúng: khi biến giải thích tăng thì NIM thay đổi.</span><span class="en">This report reads it the right way round: when the regressor rises, NIM changes.</span></td></tr>
-<tr><td class="mono">N-6</td><td><span class="vi">Kết luận các kiểm định chẩn đoán</span><span class="en">Reading of the diagnostic tests</span></td><td><span class="vi">Phương sai sai số thay đổi, tự tương quan (p = 0.0009) và tương quan phần dư (p = 0.0092) đều có p &lt; 0.05; lời văn gốc ở hai kiểm định sau nói ngược lại.</span><span class="en">Heteroskedasticity, autocorrelation (p = 0.0009) and cross-sectional dependence (p = 0.0092) all have p &lt; 0.05; the original prose says the opposite for the last two.</span></td><td><span class="vi">Bảng ở mục 5.1 đọc theo số liệu: cả ba vi phạm đều tồn tại, nên dùng FGLS là hợp lý.</span><span class="en">The table in 5.1 is read from the numbers: all three violations exist, so FGLS is justified.</span></td></tr>
-<tr><td class="mono">N-7</td><td><span class="vi">NPL bằng 0</span><span class="en">Zero NPL values</span></td><td><span class="vi">3 giá trị 0: BVB 2018, VAB 2018, VAB 2019, có vẻ là dữ liệu không công bố được mã 0.</span><span class="en">3 zeros: BVB 2018, VAB 2018, VAB 2019, which look like undisclosed values coded 0.</span></td><td><span class="vi">Giữ nguyên như báo cáo gốc; kết quả NPL được đọc với lưu ý này.</span><span class="en">Kept as in the original; the NPL result is read with this caveat.</span></td></tr>
-<tr><td class="mono">N-8</td><td><span class="vi">Định nghĩa biến</span><span class="en">Variable definitions</span></td><td><span class="vi">Báo cáo gốc không nêu mẫu số của NIM hay công thức SIZE, CAP.</span><span class="en">The original gives no NIM denominator and no formula for SIZE or CAP.</span></td><td><span class="vi">Định nghĩa được giữ như báo cáo gốc; mục 3 mô tả biến theo đúng cách đó.</span><span class="en">Definitions are kept as in the original; section 3 describes the variables that way.</span></td></tr>
-<tr><td class="mono">N-9</td><td><span class="vi">FEM được chọn, FGLS được báo cáo</span><span class="en">FEM selected, FGLS reported</span></td><td><span class="vi">Kiểm định F và Hausman chọn FEM; mô hình FGLS cuối không nêu tuỳ chọn ước lượng và thường không chứa hiệu ứng riêng của từng ngân hàng.</span><span class="en">F and Hausman choose FEM; the final FGLS states no options and typically carries no bank-specific effects.</span></td><td><span class="vi">Cả hai mô hình được trình bày cạnh nhau (mục 5.1–5.2). NPL, SIZE, GDP cùng dấu và có ý nghĩa ở cả FEM và FGLS; CAP chỉ có ý nghĩa ở FGLS.</span><span class="en">Both models are shown side by side (5.1–5.2). NPL, SIZE and GDP share sign and significance in FEM and FGLS; CAP is significant only in FGLS.</span></td></tr>
-<tr><td class="mono">N-10</td><td><span class="vi">Biến vĩ mô theo năm</span><span class="en">Year-level macro variables</span></td><td><span class="vi">INF, GDP và COVID chỉ có 6 giá trị khác nhau cho cả 162 quan sát.</span><span class="en">INF, GDP and COVID take only 6 distinct values across all 162 observations.</span></td><td><span class="vi">Kết quả cho ba biến này được đọc là mô tả; sai số chuẩn có thể đánh giá quá cao độ chính xác.</span><span class="en">Results for these three are read as descriptive; standard errors may overstate precision.</span></td></tr>
-</tbody></table></div>
+/* 2. NIM definition diagram */
+function chNIMdef(host) {
+  const w = W0, h = 330, s = svgIn(host, w, h);
+  const bx = (x, y, ww, hh, fill, lab, sub, d) => { const g = el('g', {}, s); el('rect', { x, y, width: ww, height: hh, rx: 12, fill, 'fill-opacity': .16, stroke: fill, 'stroke-width': 1.6 }, g); txt(g, x + ww / 2, y + hh / 2 - 2, lab, { anchor: 'middle', size: 14, fill: 'var(--ink)', wt: 700 }); if (sub) txt(g, x + ww / 2, y + hh / 2 + 17, sub, { anchor: 'middle', size: 11 }); anim(g, d, 'rise'); return g };
+  bx(30, 40, 250, 70, 'var(--c1)', T('Thu nhập lãi', 'Interest income'), T('từ cho vay, chứng khoán, tiền gửi', 'loans, securities, deposits'), 0);
+  bx(360, 40, 250, 70, 'var(--c3)', T('Chi phí lãi', 'Interest expense'), T('trả cho tiền gửi và vốn vay', 'paid on deposits and funding'), 150);
+  txt(s, 320, 82, '−', { anchor: 'middle', size: 30, fill: 'var(--ink)', wt: 700 });
+  const ln = el('line', { x1: 40, x2: 600, y1: 160, y2: 160, stroke: 'var(--ink)', 'stroke-width': 2 }, s); anim(ln, 300);
+  bx(170, 190, 300, 70, 'var(--c4)', T('Tài sản sinh lãi bình quân', 'Average earning assets'), T('cho vay, chứng khoán đầu tư, tiền gửi tại TCTD', 'loans, investment securities, interbank'), 450);
+  txt(s, 320, 300, T('NIM trung bình của mẫu: 3,26%; dao động 0,59% – 9,43%', 'Sample mean NIM: 3.26%; range 0.59% – 9.43%'), { anchor: 'middle', size: 13, fill: 'var(--c1s)', wt: 700 });
+}
 
-<div class="bx a" style="margin-top:30px"><h3><span class="vi">Phụ lục B · Kiểm tra độc lập (không thuộc báo cáo gốc)</span><span class="en">Appendix B · Independent check (not part of the original report)</span></h3>
-<p class="vi">Một phiên tính lại bằng Python (mã và kết quả trong thư mục <span class="mono">reestimation/</span> của kho lưu trữ) tái lập được hệ số Pooled, FEM và REM của báo cáo gốc sau khi đưa SIZE và COVID về đúng thang. Khi đặt cửa sổ COVID là 2020–2022, hệ số FEM của COVID là +0.209 (p = 0.007 theo sai số gom theo ngân hàng); wild cluster bootstrap theo năm (6 cụm) cho p = 0.014 với COVID, 0.084 với GDP và 0.103 với INF. Với cờ 2019–2022 trong dữ liệu, hệ số là +0.145 (p = 0.059). Dự báo ngoài mẫu theo cửa sổ trượt: RMSE của FEM 0.72, của dự báo “giữ nguyên NIM năm trước” 0.55, tức mô hình giải thích khác biệt giữa các ngân hàng hơn là dự báo NIM năm sau. Các số này là kiểm tra bổ sung, không thay thế kết quả trong mục 5.</p>
-<p class="en">A Python recomputation (code and results in the <span class="mono">reestimation/</span> folder of the repository) reproduces the original Pooled, FEM and REM coefficients once SIZE and COVID are put on the correct scale. With the COVID window set to 2020–2022, the FEM COVID coefficient is +0.209 (p = 0.007 with bank-clustered errors); a wild cluster bootstrap by year (6 clusters) gives p = 0.014 for COVID, 0.084 for GDP and 0.103 for INF. With the 2019–2022 flag in the data, the coefficient is +0.145 (p = 0.059). Rolling-origin out-of-sample RMSE: FEM 0.72 versus 0.55 for a “last year’s NIM” forecast, so the model explains differences between banks rather than predicting next year’s NIM. These are supplementary checks and do not replace the results in section 5.</p></div>
-</div></section>
-</main>
+/* 3. Hypotheses: six arrows into NIM */
+function chHyp(host, res) {
+  const w = W0, h = 400, s = svgIn(host, w, h), cx = 470, cy = 200;
+  const hub = el('g', {}, s); el('circle', { cx, cy, r: 58, fill: 'var(--c1)', 'fill-opacity': .14, stroke: 'var(--c1)', 'stroke-width': 2 }, hub); txt(hub, cx, cy + 6, 'NIM', { anchor: 'middle', size: 22, fill: 'var(--ink)', wt: 800 }); anim(hub, 0);
+  ['NPL', 'SIZE', 'CAP', 'INF', 'GDP', 'COVID'].forEach((v, i) => {
+    const y = 40 + i * 64, x = 40, g = el('g', {}, s);
+    const col = res ? (res[v] === 'yes' ? 'var(--ok)' : res[v] === 'no' ? 'var(--bad)' : 'var(--c2)') : (EXP[v] === '+' ? 'var(--c1)' : EXP[v] === '−' ? 'var(--c3)' : 'var(--c2)');
+    el('rect', { x, y: y - 22, width: 230, height: 44, rx: 10, fill: 'var(--panel)', stroke: col, 'stroke-width': 1.6 }, g);
+    txt(g, x + 14, y - 3, 'H' + (i + 1) + ' · ' + v, { size: 13, fill: 'var(--ink)', wt: 700 });
+    txt(g, x + 14, y + 13, vn(v), { size: 10.5 });
+    const p = el('path', { d: `M${x + 232} ${y} C ${x + 320} ${y}, ${cx - 130} ${cy}, ${cx - 60} ${cy}`, fill: 'none', stroke: col, 'stroke-width': 2, 'stroke-opacity': .8 }, g);
+    const sx = x + 300, sy = y + (cy - y) * 0.22; el('circle', { cx: sx, cy: sy, r: 13, fill: col }, g); txt(g, sx, sy + 5, EXP[v], { anchor: 'middle', size: 15, fill: 'var(--onacc)', wt: 800 });
+    anim(g, 120 + i * 110, 'rise'); draw(p, 900, 200 + i * 110);
+  });
+  txt(s, w - 10, h - 6, res ? T('xanh: ủng hộ · đỏ: không ủng hộ · vàng: chưa kết luận', 'green: supported · red: not supported · amber: inconclusive') : T('dấu kỳ vọng theo lý thuyết', 'expected sign from theory'), { anchor: 'end', size: 11 });
+}
 
-<footer><div class="wrap">
-<p><span class="vi"><b>Nguồn.</b> Báo cáo thực hành nghề nghiệp gốc (2024), Chương 3–4 và Phụ lục 13; World Bank Open Data; CTCP Chứng khoán SSI (theo báo cáo gốc). Các bảng “như bản in” lấy nguyên từ báo cáo gốc; số liệu ghi “tính lại” lấy từ Phụ lục 13.</span><span class="en"><b>Sources.</b> Original professional practicum report (2024), Chapters 3–4 and Appendix 13; World Bank Open Data; SSI Securities (as cited by the original). Tables marked “as printed” come directly from the original; figures marked “recomputed” come from Appendix 13.</span></p>
-<p><span class="vi">Phân tích học thuật, không phải khuyến nghị đầu tư và không phải tài liệu của PGBank. Báo cáo này không nêu vai trò, nhiệm vụ hay đóng góp cá nhân tại đơn vị thực tập.</span><span class="en">Academic analysis, not investment advice and not a PGBank document. This report states no role, task or personal contribution at the internship unit.</span></p>
-</div></footer>
+/* 4. Exchange tiles of 27 banks, colored by mean NIM */
+function chTiles(host, hl) {
+  const w = W0, h = 400, s = svgIn(host, w, h), bm = X.bankmean;
+  const lo = 1.5, hi = 5.5, col = v => { const t = Math.max(0, Math.min(1, (v - lo) / (hi - lo))); return `color-mix(in srgb, var(--c1) ${Math.round(18 + t * 82)}%, var(--panel))` };
+  let y = 30; Object.entries(EXCH).forEach(([ex, list], gi) => {
+    txt(s, 20, y + 4, ex + ' · ' + list.length, { size: 12.5, fill: 'var(--ink)', wt: 700 }); y += 14;
+    list.forEach((b, i) => { const cx = 20 + (i % 9) * 68, cy = y + Math.floor(i / 9) * 62, g = el('g', {}, s); const r = el('rect', { x: cx, y: cy, width: 60, height: 52, rx: 9, fill: col(bm[b]), stroke: b === hl ? 'var(--c3)' : 'var(--line)', 'stroke-width': b === hl ? 3 : 1 }, g); txt(g, cx + 30, cy + 22, b, { anchor: 'middle', size: 13, fill: 'var(--ink)', wt: 700, extra: { style: 'stroke:none' } }); txt(g, cx + 30, cy + 40, fmt(bm[b], 2) + '%', { anchor: 'middle', size: 11, fill: 'var(--ink)', extra: { style: 'stroke:none' } }); tip(r, `<b>${b}</b> · ${ex}<br>${T('NIM trung bình', 'Mean NIM')} ${fmt(bm[b], 2)}%`); anim(g, gi * 200 + i * 35, 'rise') });
+    y += Math.ceil(list.length / 9) * 62 + 22
+  });
+  txt(s, w - 20, 18, T('Màu đậm hơn = NIM trung bình 2018–2023 cao hơn', 'Darker = higher mean NIM 2018–2023'), { anchor: 'end', size: 11 });
+}
 
-<script>
-var D=[["ABB",2018,2.4766,7.632,46.355,1.886],["ABB",2019,2.7147,7.647,46.543,2.31],["ABB",2020,2.2969,7.658,46.726,2.092],["ABB",2021,2.7704,9.699,46.781,2.344],["ABB",2022,3.2121,10.03,46.887,2.885],["ABB",2023,2.0617,8.316,47.204,2.912],["ACB",2018,3.5621,6.382,48.227,0.727],["ACB",2019,3.5688,7.24,48.446,0.539],["ACB",2020,3.6983,7.974,48.659,0.591],["ACB",2021,4.0886,8.508,48.907,0.773],["ACB",2022,4.3085,9.614,49.111,0.736],["ACB",2023,3.8899,9.872,49.353,1.207],["BAB",2018,1.9062,7.299,46.463,0.763],["BAB",2019,2.0518,7.243,46.617,0.686],["BAB",2020,1.9676,7.137,46.736,0.791],["BAB",2021,1.9801,7.556,46.768,0.775],["BAB",2022,2.2062,7.609,46.872,0.546],["BAB",2023,1.9393,7.125,47.114,0.917],["BID",2018,2.8684,4.155,50.222,1.902],["BID",2019,2.6444,5.212,50.404,1.745],["BID",2020,2.4527,5.251,50.43,1.76],["BID",2021,2.9167,4.9,50.646,1.0],["BID",2022,2.9302,4.913,50.913,1.158],["BID",2023,2.5786,5.342,51.031,1.25],["BVB",2018,2.0013,7.385,45.404,0.0],["BVB",2019,2.0537,7.209,45.558,2.508],["BVB",2020,2.099,6.367,45.796,2.791],["BVB",2021,2.2054,6.063,46.121,2.535],["BVB",2022,2.3225,6.327,46.168,2.789],["BVB",2023,1.8738,6.65,46.321,3.314],["CTG",2018,2.049,5.782,50.048,1.585],["CTG",2019,2.8683,6.235,50.14,1.156],["CTG",2020,2.8641,6.367,50.253,0.938],["CTG",2021,3.0158,6.115,50.444,1.265],["CTG",2022,2.9794,5.981,50.684,1.239],["CTG",2023,2.8675,6.276,50.852,1.127],["EIB",2018,2.2562,9.75,47.117,1.846],["EIB",2019,2.1201,9.4,47.251,1.707],["EIB",2020,2.1214,10.484,47.189,2.515],["EIB",2021,2.2579,10.725,47.237,1.96],["EIB",2022,3.3151,11.067,47.395,1.798],["EIB",2023,2.4667,11.144,47.517,2.654],["HDB",2018,4.0483,7.789,47.618,1.531],["HDB",2019,4.6952,8.882,47.705,1.365],["HDB",2020,4.7525,7.741,48.181,1.322],["HDB",2021,4.4403,8.219,48.412,1.653],["HDB",2022,5.0768,9.368,48.565,1.669],["HDB",2023,4.9378,7.704,49.098,1.794],["KLB",2018,2.7292,8.864,45.266,0.942],["KLB",2019,2.3612,7.42,45.538,1.021],["KLB",2020,1.8917,6.84,45.703,5.423],["KLB",2021,2.8904,5.583,46.252,1.892],["KLB",2022,2.6556,6.044,46.285,1.89],["KLB",2023,2.5949,6.62,46.306,1.934],["LPB",2018,3.1154,5.826,47.315,1.41],["LPB",2019,3.3688,6.226,47.522,1.445],["LPB",2020,3.1676,5.873,47.784,1.431],["LPB",2021,3.5316,5.81,48.039,1.37],["LPB",2022,3.9683,7.34,48.22,1.455],["LPB",2023,3.237,8.911,48.444,1.339],["MBB",2018,4.564,9.432,48.364,1.332],["MBB",2019,4.9045,9.693,48.548,1.158],["MBB",2020,4.7534,10.121,48.814,1.089],["MBB",2021,5.0893,10.292,49.109,0.899],["MBB",2022,5.7219,10.928,49.372,1.092],["MBB",2023,4.9456,10.234,49.747,1.605],["MSB",2018,2.7944,10.031,46.969,3.006],["MSB",2019,2.4651,9.469,47.158,2.045],["MSB",2020,3.3521,9.55,47.328,1.963],["MSB",2021,3.6552,10.821,47.533,1.742],["MSB",2022,4.3638,12.527,47.596,1.715],["MSB",2023,4.1031,11.722,47.924,2.87],["NAB",2018,2.7314,5.636,46.093,1.544],["NAB",2019,2.6925,5.239,46.428,1.975],["NAB",2020,2.4155,4.913,46.933,0.834],["NAB",2021,3.1242,5.237,47.123,1.571],["NAB",2022,3.2045,7.123,47.335,1.348],["NAB",2023,3.541,7.262,47.577,2.113],["NVB",2018,1.6429,4.464,46.041,1.67],["NVB",2019,1.8249,5.357,46.192,1.926],["NVB",2020,2.1375,4.758,46.349,1.51],["NVB",2021,2.0283,5.779,46.068,3.002],["NVB",2022,1.4174,6.416,46.353,17.93],["NVB",2023,0.5946,5.293,46.452,29.757],["OCB",2018,3.9598,8.8,46.506,2.288],["OCB",2019,3.9253,9.739,46.748,1.842],["OCB",2020,3.8794,11.431,47.116,1.69],["OCB",2021,3.6869,11.819,47.391,1.322],["OCB",2022,3.9648,13.027,47.463,2.229],["OCB",2023,3.5874,12.282,47.767,2.755],["PGB",2018,3.0353,12.33,44.765,3.061],["PGB",2019,2.946,11.91,44.844,3.159],["PGB",2020,2.809,10.87,45.039,2.44],["PGB",2021,2.0029,10.318,45.204,2.524],["PGB",2022,2.9036,9.358,45.478,2.563],["PGB",2023,2.6577,8.771,45.657,2.563],["SGB",2018,3.4481,16.859,44.212,2.201],["SGB",2019,3.6767,15.611,44.375,1.939],["SGB",2020,2.722,15.125,44.445,1.444],["SGB",2021,2.6043,15.072,44.484,1.971],["SGB",2022,3.5785,14.077,44.655,2.125],["SGB",2023,3.232,12.918,44.84,2.026],["SHB",2018,2.0007,5.052,48.2,2.396],["SHB",2019,2.4887,5.067,48.376,1.907],["SHB",2020,2.7943,5.824,48.552,1.832],["SHB",2021,3.6795,7.014,48.848,1.687],["SHB",2022,3.6458,7.788,48.969,2.814],["SHB",2023,3.6347,7.912,49.163,2.847],["SSB",2018,1.9597,5.909,46.997,1.508],["SSB",2019,2.1191,6.942,47.161,2.312],["SSB",2020,1.9252,7.586,47.357,1.856],["SSB",2021,2.8655,8.817,47.589,1.65],["SSB",2022,3.4234,11.335,47.718,1.598],["SSB",2023,3.0908,11.385,47.919,1.938],["STB",2018,2.3378,6.066,48.529,2.129],["STB",2019,2.4667,5.896,48.688,1.937],["STB",2020,2.739,5.879,48.807,1.699],["STB",2021,2.5953,6.575,48.889,1.503],["STB",2022,3.3519,6.526,49.072,0.98],["STB",2023,3.7874,6.782,49.261,2.275],["TCB",2018,4.2232,16.132,48.19,1.753],["TCB",2019,4.4514,16.177,48.447,1.334],["TCB",2020,5.0053,16.973,48.643,0.467],["TCB",2021,5.7942,16.36,49.015,0.66],["TCB",2022,5.3192,16.226,49.312,0.721],["TCB",2023,4.0326,15.495,49.594,1.157],["TPB",2018,3.695,7.8,46.953,1.116],["TPB",2019,4.1176,7.951,47.225,1.291],["TPB",2020,4.4766,8.116,47.552,1.184],["TPB",2021,4.3214,8.875,48.057,0.819],["TPB",2022,3.9873,9.81,48.223,0.843],["TPB",2023,3.9264,9.181,48.341,2.046],["VAB",2018,1.7749,5.94,46.019,0.0],["VAB",2019,1.4949,5.811,46.12,0.0],["VAB",2020,1.7614,6.615,46.298,2.298],["VAB",2021,1.862,6.313,46.522,1.858],["VAB",2022,1.6316,6.906,46.579,1.532],["VAB",2023,1.8582,7.14,46.673,1.593],["VBB",2018,2.4025,8.722,45.554,1.25],["VBB",2019,2.2154,7.281,45.97,1.317],["VBB",2020,0.7639,5.768,46.379,1.752],["VBB",2021,1.5974,5.557,46.555,3.651],["VBB",2022,1.7638,5.63,46.662,3.653],["VBB",2023,1.6698,4.988,46.974,2.565],["VCB",2018,2.7821,5.789,49.932,0.985],["VCB",2019,3.0995,6.62,50.119,0.731],["VCB",2020,2.9213,7.095,50.236,0.623],["VCB",2021,3.1576,7.716,50.33,0.637],["VCB",2022,3.4055,7.478,50.688,0.683],["VCB",2023,3.0147,9.164,50.708,0.98],["VIB",2018,3.7856,7.665,46.984,2.519],["VIB",2019,3.9362,7.278,47.391,1.963],["VIB",2020,4.0463,7.346,47.798,1.745],["VIB",2021,4.3846,7.848,48.137,2.318],["VIB",2022,4.7252,9.525,48.284,2.452],["VIB",2023,4.7052,9.256,48.542,3.144],["VPB",2018,8.7985,10.749,48.2,3.499],["VPB",2019,9.4261,11.19,48.422,3.421],["VPB",2020,8.7174,12.599,48.574,3.413],["VPB",2021,7.7043,15.761,48.96,4.572],["VPB",2022,7.608,16.403,49.165,5.735],["VPB",2023,5.6863,17.115,49.539,5.005]];
-var YR={2018:[3.5396,7.465,0],2019:[2.7958,7.359,1],2020:[3.2209,2.865,1],2021:[1.8347,2.562,1],2022:[3.1565,8.02,1],2023:[3.3533,5.053,0]};
-var Y=[2018,2019,2020,2021,2022,2023];
-var CORR=[["NIM",1],["CAP",.5517,1],["SIZE",.3663,-.1032,1],["NPL",-.1019,-.0183,-.1503,1],["INF",-.0396,-.0054,-.0275,.0651,1],["GDP",.0273,.0096,-.0559,.0161,.5052,1],["COVID",-.0618,.0018,-.0004,.0889,.5837,.2251,1]];
-var FG=[["CAP",.1846149,.0261627,0],["SIZE",.2938396,.0473408,0],["NPL",-.0522586,.0121852,0],["INF",-.0529798,.0459395,0],["GDP",.03122,.0121553,0],["COVID",-.1283786,.0637694,1]];
-var lang="vi",NS="http://www.w3.org/2000/svg";
-function T(v,e){return lang==="vi"?v:e}
-function mean(a){var s=0;for(var i=0;i<a.length;i++)s+=a[i];return s/a.length}
-function el(n,a,p,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;if(p)p.appendChild(e);return e}
-function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
-function by(id){return D.filter(function(r){return r[0]===id})}
-function yMean(y){return mean(D.filter(function(r){return r[1]===y}).map(function(r){return r[2]}))}
-var IDS=[];D.forEach(function(r){if(IDS.indexOf(r[0])<0)IDS.push(r[0])});
-var BM=IDS.map(function(i){var b=by(i);return{id:i,nim:mean(b.map(function(r){return r[2]})),cap:mean(b.map(function(r){return r[3]})),size:mean(b.map(function(r){return r[4]})),npl:mean(b.map(function(r){return r[5]}))}});
-function rank(key,id){var s=BM.slice().sort(function(a,b){return b[key]-a[key]});for(var i=0;i<s.length;i++)if(s[i].id===id)return i+1}
-function fmt(x,d){var s=x.toFixed(d);return lang==="vi"?s.replace(".",","):s}
-function clr(){return{ink:css("--ink"),mute:css("--mute"),acc:css("--acc"),line:css("--line"),warn:css("--warn")}}
+/* 5. Bank means bar, sorted */
+function chBankMeans(host, hl) {
+  const bm = Object.entries(X.bankmean), w = W0, h = 470, s = svgIn(host, w, h), f = frame(w, h, [40, 46, 30, 52], 0, 8.5, 0, bm.length);
+  axes(s, f, { yt: [], xt: [0, 2, 4, 6, 8], xf: v => v + '%' });
+  [0, 2, 4, 6, 8].forEach(v => el('line', { x1: f.X(v), x2: f.X(v), y1: f.t, y2: f.b, stroke: 'var(--grid)' }, s));
+  const rh = (f.b - f.t) / bm.length;
+  bm.forEach(([b, v], i) => { const y = f.t + i * rh, H = b === hl, g = el('g', {}, s); el('rect', { x: f.X(0), y: y + 2, width: f.X(v) - f.X(0), height: rh - 4, rx: 3, fill: H ? 'var(--c3)' : 'var(--c1)', 'fill-opacity': H ? 1 : .7 }, g); txt(g, f.l - 6, y + rh / 2 + 4, b, { anchor: 'end', size: 10.5, fill: H ? 'var(--c3s)' : 'var(--ink)', wt: H ? 800 : 500 }); txt(g, f.X(v) + 5, y + rh / 2 + 4, fmt(v, 2), { size: 10, fill: 'var(--mut)' }); anim(g, i * 25) });
+  const m = X.desc.NIM.mean, ml = el('line', { x1: f.X(m), x2: f.X(m), y1: f.t - 6, y2: f.b, stroke: 'var(--ink)', 'stroke-dasharray': '5 4', 'stroke-width': 1.6 }, s); txt(s, f.X(m) + 6, f.t - 12, T('trung bình mẫu ', 'sample mean ') + fmt(m, 2) + '%', { size: 11, fill: 'var(--ink)', wt: 600 });
+}
 
-function hero(){var s=document.getElementById("fHero");s.innerHTML="";var c=clr();
-var W=560,H=330,L=40,R=10,Tp=14,B=34,x0=L,x1=W-R,y0=H-B,y1=Tp,vmax=10;
-function X(i){return x0+(x1-x0)*(i+.5)/6}function Yv(v){return y0-(y0-y1)*v/vmax}
-for(var v=0;v<=10;v+=2){el("line",{x1:x0,x2:x1,y1:Yv(v),y2:Yv(v),stroke:c.line,"stroke-width":.7},s);el("text",{x:x0-8,y:Yv(v)+4,"text-anchor":"end","font-size":11,fill:c.mute,"font-family":"monospace"},s,v)}
-el("text",{x:x0+4,y:y1+10,"font-size":10.5,fill:c.mute,"font-family":"monospace"},s,"NIM %");
-Y.forEach(function(y,i){var cw=(x1-x0)/6;
-if(YR[y][2])el("rect",{x:X(i)-cw/2,y:y1,width:cw,height:y0-y1,fill:c.warn,opacity:.07},s);
-D.filter(function(r){return r[1]===y}).forEach(function(r,j){var jit=((j*37)%23-11)/11*cw*.32;var ci=el("circle",{cx:X(i)+jit,cy:Yv(r[2]),r:3.2,fill:c.mute,opacity:.55,"class":"an an-pop",style:"--i:"+(i*.1+j*.008).toFixed(3)},s);el("title",{},ci,r[0]+" "+y+": "+fmt(r[2],2)+"%")});
-var m=yMean(y);el("line",{x1:X(i)-cw*.4,x2:X(i)+cw*.4,y1:Yv(m),y2:Yv(m),stroke:c.acc,"stroke-width":2.6,"class":"an an-x",style:"--i:"+(i*.1+.4).toFixed(2)},s);
-el("text",{x:X(i),y:y0+18,"text-anchor":"middle","font-size":11.5,fill:c.ink,"font-family":"monospace"},s,y)});
-el("rect",{x:x1-196,y:y1+2,width:8,height:8,fill:c.warn,opacity:.25},s);
-el("text",{x:x1-184,y:y1+10,"font-size":10.5,fill:c.mute,"font-family":"monospace"},s,T("năm gắn cờ COVID trong dữ liệu","years flagged COVID in data"))}
+/* 6. Within vs between SD */
+function chWB(host) {
+  const vs = ['NIM', 'CAP', 'SIZE', 'NPL'], w = W0, h = 340, s = svgIn(host, w, h), f = frame(w, h, [40, 20, 46, 60], 0, vs.length, 0, 1);
+  vs.forEach((v, i) => {
+    const d = X.desc[v], tot = d.within + d.between, x = f.X(i) + 18, bw = (f.r - f.l) / vs.length - 36, g = el('g', {}, s);
+    const sw = d.within / tot, y0 = f.b; el('rect', { x, y: f.Y(sw), width: bw, height: y0 - f.Y(sw), fill: 'var(--c2)', rx: 4 }, g); el('rect', { x, y: f.Y(1), width: bw, height: f.Y(sw) - f.Y(1), fill: 'var(--c1)', rx: 4 }, g);
+    txt(g, x + bw / 2, f.b + 18, v, { anchor: 'middle', size: 13, fill: 'var(--ink)', wt: 700 });
+    txt(g, x + bw / 2, (f.Y(1) + f.Y(sw)) / 2 + 4, T('giữa ', 'between ') + Math.round((1 - sw) * 100) + '%', { anchor: 'middle', size: 11, fill: 'var(--onacc)', wt: 700 });
+    if (sw > .12) txt(g, x + bw / 2, (f.Y(sw) + f.b) / 2 + 4, T('trong ', 'within ') + Math.round(sw * 100) + '%', { anchor: 'middle', size: 11, fill: 'var(--onacc)', wt: 700 }); else txt(g, x + bw / 2, f.Y(sw) - 6, T('trong ', 'within ') + Math.round(sw * 100) + '%', { anchor: 'middle', size: 11, fill: 'var(--c2s)', wt: 700 });
+    anim(g, i * 150, 'rise')
+  });
+  txt(s, f.l, 22, T('Tỷ trọng độ lệch chuẩn: giữa các ngân hàng và trong từng ngân hàng', 'Share of standard deviation: between banks vs within each bank'), { size: 12, fill: 'var(--ink)', wt: 600 });
+  const lg = el('g', {}, s); el('rect', { x: f.l, y: h - 18, width: 12, height: 12, fill: 'var(--c1)', rx: 2 }, lg); txt(lg, f.l + 18, h - 8, T('giữa các ngân hàng', 'between banks'), { size: 11 }); el('rect', { x: f.l + 170, y: h - 18, width: 12, height: 12, fill: 'var(--c2)', rx: 2 }, lg); txt(lg, f.l + 188, h - 8, T('trong từng ngân hàng qua thời gian', 'within each bank over time'), { size: 11 });
+}
 
-function years(){var tb=document.querySelector("#tYear tbody");tb.innerHTML="";Y.forEach(function(y){var tr=document.createElement("tr");if(YR[y][2])tr.className="fl";
-tr.innerHTML="<td class='mono'>"+y+"</td><td class='n'>"+YR[y][0].toFixed(2)+"</td><td class='n'>"+YR[y][1].toFixed(2)+"</td><td class='n'>"+(YR[y][2]?T("Có","Yes"):T("Không","No"))+"</td><td class='n'>"+yMean(y).toFixed(2)+"</td>";tb.appendChild(tr)})}
+/* 7. Macro series (one value per year) */
+function chMacro(host) {
+  const w = W0, h = 340, s = svgIn(host, w, h), f = frame(w, h, [40, 30, 46, 46], 2017.6, 2023.4, 0, 9);
+  const c0 = f.X(2019.5), c1 = f.X(2022.5); el('rect', { x: c0, y: f.t, width: c1 - c0, height: f.b - f.t, fill: 'var(--c2)', 'fill-opacity': .1 }, s); txt(s, (c0 + c1) / 2, f.t + 14, 'COVID = 1', { anchor: 'middle', size: 11, fill: 'var(--c2s)', wt: 700 });
+  axes(s, f, { yt: [0, 3, 6, 9], xt: YEARS, yl: '%' });
+  [['GDP', 'var(--c1)'], ['INF', 'var(--c3)']].forEach(([v, c], k) => { const pts = YEARS.map(y => [f.X(y), f.Y(X.ymean[v][y])]), p = el('path', { d: 'M' + pts.map(q => q.join(' ')).join('L'), fill: 'none', stroke: c, 'stroke-width': 3 }, s); draw(p, 1000, k * 300); pts.forEach((q, i) => { const d = el('circle', { cx: q[0], cy: q[1], r: 5, fill: c, stroke: 'var(--bg)', 'stroke-width': 2 }, s); tip(d, `${v} ${YEARS[i]}: ${fmt(X.ymean[v][YEARS[i]], 2)}%`) }); txt(s, pts[5][0] + 8, pts[5][1] + 4, v, { size: 12, fill: c, wt: 800 }) });
+  txt(s, f.l, h - 8, T('Mỗi biến vĩ mô chỉ có 6 giá trị, giống nhau cho cả 27 ngân hàng trong một năm.', 'Each macro variable has 6 values only, identical for all 27 banks in a year.'), { size: 11 });
+}
 
-function banks(){var s=document.getElementById("fBanks");s.innerHTML="";var c=clr();var d=BM.slice().sort(function(a,b){return b.nim-a.nim});
-var W=900,H=300,L=36,B=30,Tp=10,n=d.length,bw=(W-L-6)/n,vmax=8.5,mu=mean(D.map(function(r){return r[2]}));
-function Yv(v){return H-B-(H-B-Tp)*v/vmax}
-for(var v=0;v<=8;v+=2){el("line",{x1:L,x2:W,y1:Yv(v),y2:Yv(v),stroke:c.line,"stroke-width":.7},s);el("text",{x:L-6,y:Yv(v)+4,"text-anchor":"end","font-size":11,fill:c.mute,"font-family":"monospace"},s,v)}
-d.forEach(function(b,i){var x=L+i*bw+bw*.18,w=bw*.64;var r=el("rect",{x:x,y:Yv(b.nim),width:w,height:H-B-Yv(b.nim),fill:c.mute,opacity:.62,"class":"an an-y",style:"--i:"+(i*.03).toFixed(2)},s);el("title",{},r,b.id+": "+fmt(b.nim,2)+"%");
-el("text",{x:x+w/2,y:H-B+12,"text-anchor":"middle","font-size":8.6,fill:c.mute,"font-family":"monospace",transform:"rotate(-60 "+(x+w/2)+" "+(H-B+12)+")"},s,b.id)});
-el("line",{x1:L,x2:W,y1:Yv(mu),y2:Yv(mu),stroke:c.acc,"stroke-width":1.4,"stroke-dasharray":"5 4","class":"an an-fade",style:"--i:1"},s);
-el("text",{x:W-4,y:Yv(mu)-5,"text-anchor":"end","font-size":11,fill:c.acc,"font-family":"monospace"},s,T("TB mẫu ","sample mean ")+fmt(mu,2)+"%")}
+/* 8. Coefficient plot: FE with 95% CI (+ RE, pooled markers) */
+function chCoef(host, o = {}) {
+  const vs = VARS.slice().sort((a, b) => ['NPL', 'SIZE', 'CAP', 'INF', 'GDP', 'COVID'].indexOf(a) - ['NPL', 'SIZE', 'CAP', 'INF', 'GDP', 'COVID'].indexOf(b));
+  const w = W0, h = 380, s = svgIn(host, w, h), f = frame(w, h, [40, 70, 50, 70], -0.35, 0.65, 0, vs.length);
+  axes(s, f, { yt: [], xt: [-0.2, 0, 0.2, 0.4, 0.6], xf: v => fmt(v, 1) });
+  [-0.2, 0.2, 0.4, 0.6].forEach(v => el('line', { x1: f.X(v), x2: f.X(v), y1: f.t, y2: f.b, stroke: 'var(--grid)' }, s));
+  el('line', { x1: f.X(0), x2: f.X(0), y1: f.t - 8, y2: f.b, stroke: 'var(--ink)', 'stroke-width': 1.5 }, s);
+  const rh = (f.b - f.t) / vs.length;
+  vs.forEach((v, i) => {
+    const y = f.t + rh * (i + .5), [b, se, p] = R.tab.fe[v], g = el('g', {}, s), sig = p < .05;
+    txt(g, f.l - 10, y + 4, v, { anchor: 'end', size: 13, fill: 'var(--ink)', wt: 700 });
+    const ci = el('line', { x1: f.X(b - 1.96 * se), x2: f.X(b + 1.96 * se), y1: y, y2: y, stroke: sig ? 'var(--c1)' : 'var(--mut)', 'stroke-width': 6, 'stroke-linecap': 'round', 'stroke-opacity': .45 }, g);
+    if (o.all) { const re = R.tab.re[v][0], po = R.tab.pooled[v][0]; el('rect', { x: f.X(re) - 4.5, y: y - 13, width: 9, height: 9, fill: 'none', stroke: 'var(--c4)', 'stroke-width': 1.8, transform: `rotate(45 ${f.X(re)} ${y - 8.5})` }, g); el('circle', { cx: f.X(po), cy: y + 10, r: 4, fill: 'none', stroke: 'var(--c2)', 'stroke-width': 1.8 }, g) }
+    const dot = el('circle', { cx: f.X(b), cy: y, r: 7, fill: sig ? 'var(--c1)' : 'var(--panel)', stroke: sig ? 'var(--c1)' : 'var(--mut)', 'stroke-width': 2 }, g);
+    txt(g, f.r + 8, y + 4, fsgn(b, 3), { size: 12, fill: 'var(--ink)', wt: 700 });
+    tip(dot, `<b>${v}</b> FEM: ${fsgn(b, 3)} (SE ${fmt(se, 3)}, p ${fp(p)})`); anim(g, i * 120, 'rise');
+  });
+  txt(s, f.l, 22, T('Hệ số FEM và khoảng tin cậy 95% (sai số chuẩn cụm theo ngân hàng)', 'FEM coefficients with 95% CI (bank-clustered standard errors)'), { size: 12, fill: 'var(--ink)', wt: 600 });
+  const lg = el('g', {}, s), ly = h - 10; el('circle', { cx: f.l + 4, cy: ly - 4, r: 5, fill: 'var(--c1)' }, lg); txt(lg, f.l + 14, ly, T('có ý nghĩa 5%', 'significant at 5%'), { size: 11 }); el('circle', { cx: f.l + 140, cy: ly - 4, r: 5, fill: 'var(--panel)', stroke: 'var(--mut)', 'stroke-width': 2 }, lg); txt(lg, f.l + 150, ly, T('không có ý nghĩa', 'not significant'), { size: 11 });
+  if (o.all) { el('rect', { x: f.l + 286, y: ly - 9, width: 8, height: 8, fill: 'none', stroke: 'var(--c4)', 'stroke-width': 1.8, transform: `rotate(45 ${f.l + 290} ${ly - 5})` }, lg); txt(lg, f.l + 300, ly, 'REM', { size: 11 }); el('circle', { cx: f.l + 354, cy: ly - 4, r: 4, fill: 'none', stroke: 'var(--c2)', 'stroke-width': 1.8 }, lg); txt(lg, f.l + 364, ly, 'Pooled OLS', { size: 11 }) }
+}
 
-function corr(){var t=document.getElementById("tCorr");var h="<thead><tr><th></th>";CORR.forEach(function(r){h+="<th class='mono'>"+r[0]+"</th>"});h+="</tr></thead><tbody>";
-CORR.forEach(function(r,i){h+="<tr><th class='mono' style='text-align:right;padding-right:8px'>"+r[0]+"</th>";for(var j=0;j<7;j++){if(j>i){h+="<td></td>";continue}var v=r[j+1];var a=Math.min(1,Math.abs(v))*.85;var col=v>=0?"50,127,118":"187,105,70";var diag=i===j;h+="<td class='hc' style='--i:"+(i*7+j)+";background:"+(diag?"transparent":"rgba("+col+","+a.toFixed(2)+")")+";color:"+(a>.5&&!diag?"#fff":"inherit")+"'>"+(diag?"1":v.toFixed(2))+"</td>"}h+="</tr>"});t.innerHTML=h+"</tbody>"}
+/* 9. Between scatter: bank-mean X vs bank-mean NIM, with between slope and within slope */
+function chBetween(host, v = 'CAP') {
+  const w = W0, h = 380, s = svgIn(host, w, h), banks = X.banks;
+  const pts = banks.map(b => { const r = byBank[b], ix = { CAP: 3, SIZE: 4, NPL: 5 }[v]; return [b, r.reduce((a, q) => a + q[ix], 0) / r.length, r.reduce((a, q) => a + q[2], 0) / r.length] });
+  const xs = pts.map(p => p[1]), x0 = Math.floor(Math.min(...xs)) - .5, x1 = Math.ceil(Math.max(...xs)) + .5;
+  const f = frame(w, h, [40, 24, 50, 46], x0, x1, 0, 8.5); axes(s, f, { yt: [0, 2, 4, 6, 8], xt: nice(x0, x1, 6), xf: z => fmt(z, 0), yl: T('NIM trung bình, %', 'mean NIM, %') });
+  txt(s, f.r, f.b + 38, T('trung bình ', 'mean ') + v + (v === 'SIZE' ? '' : ' (%)'), { anchor: 'end', size: 11.5, wt: 600 });
+  const mx = xs.reduce((a, b) => a + b, 0) / xs.length, my = pts.reduce((a, p) => a + p[2], 0) / pts.length;
+  const bb = R.between[v][0], bw = R.tab.fe[v][0];
+  const line = (b, c, dash, lab, dy) => { const p = el('path', { d: `M${f.X(x0)} ${f.Y(my + b * (x0 - mx))} L${f.X(x1)} ${f.Y(my + b * (x1 - mx))}`, stroke: c, 'stroke-width': 2.6, fill: 'none', 'stroke-dasharray': dash || '' }, s); draw(p, 900, 300); txt(s, f.X(x1) - 4, f.Y(my + b * (x1 - mx)) + dy, lab, { anchor: 'end', size: 11.5, fill: c, wt: 700 }) };
+  pts.forEach((p, i) => { const c = el('circle', { cx: f.X(p[1]), cy: f.Y(Math.min(p[2], 8.4)), r: 5.5, fill: p[0] === 'PGB' ? 'var(--c3)' : 'var(--c1)', 'fill-opacity': .75 }, s); tip(c, `<b>${p[0]}</b><br>${v} ${fmt(p[1], 2)} · NIM ${fmt(p[2], 2)}%`); anim(c, i * 20) });
+  { const pg = pts.find(p => p[0] === 'PGB'); txt(s, f.X(pg[1]) + 9, f.Y(pg[2]) + 4, 'PGB', { size: 11.5, fill: 'var(--c3s)', wt: 800 }) }
+  line(bb, 'var(--c1s)', '', T('giữa các NH: ', 'between banks: ') + fsgn(bb, 3), -8);
+  line(bw, 'var(--c2s)', '6 5', T('trong từng NH (FEM): ', 'within bank (FEM): ') + fsgn(bw, 3), 18);
+}
 
-function forest(){var s=document.getElementById("fForest");s.innerHTML="";var c=clr();var W=760,H=280,L=70,R=170,Tp=14,B=36,lo=-.30,hi=.42;
-function X(v){return L+(W-L-R)*(v-lo)/(hi-lo)}
-for(var v=-.3;v<=.4001;v+=.1){el("line",{x1:X(v),x2:X(v),y1:Tp,y2:H-B,stroke:c.line,"stroke-width":Math.abs(v)<.001?1.6:.6},s);el("text",{x:X(v),y:H-B+16,"text-anchor":"middle","font-size":11,fill:c.mute,"font-family":"monospace"},s,(v>0?"+":"")+v.toFixed(1))}
-var rh=(H-B-Tp)/FG.length;
-FG.forEach(function(f,i){var cy=Tp+rh*(i+.5),cov=f[3],b=cov?-f[1]:f[1],lo2=b-1.96*f[2],hi2=b+1.96*f[2],sig=lo2>0||hi2<0;var col=cov?c.warn:(sig?c.acc:c.mute);
-el("text",{x:L-10,y:cy+4,"text-anchor":"end","font-size":12.5,fill:c.ink,"font-family":"monospace"},s,f[0]);
-el("line",{x1:X(lo2),x2:X(hi2),y1:cy,y2:cy,stroke:col,"stroke-width":2.2,"class":"an an-x",style:"--i:"+(i*.12).toFixed(2)},s);
-el("circle",{cx:X(b),cy:cy,r:5,fill:col,"class":"an an-pop",style:"--i:"+(i*.12+.4).toFixed(2)},s);
-if(cov){el("circle",{cx:X(f[1]),cy:cy,r:4.5,fill:"none",stroke:c.mute,"stroke-width":1.4},s)}
-el("text",{x:W-R+14,y:cy+4,"font-size":11.5,fill:col,"font-family":"monospace","class":"an an-fade",style:"--i:"+(i*.12+.6).toFixed(2)},s,(b>=0?"+":"")+b.toFixed(3)+"  "+(sig?T("có ý nghĩa","significant"):T("không ý nghĩa","not sig.")))});
-el("text",{x:X(0),y:H-4,"text-anchor":"middle","font-size":10.5,fill:c.mute,"font-family":"monospace"},s,T("hệ số FGLS (đơn vị riêng của từng biến)","FGLS coefficient (each variable’s own units)"))}
+/* 10. Clustered p vs wild-bootstrap p for macro variables */
+function chBoot(host) {
+  const vs = ['INF', 'GDP', 'COVID'], w = W0, h = 320, s = svgIn(host, w, h), f = frame(w, h, [40, 30, 50, 60], 0, vs.length, 0, 0.12);
+  axes(s, f, { yt: [0, 0.05, 0.1], yf: z => fmt(z, 2), yl: 'p-value' });
+  el('line', { x1: f.l, x2: f.r, y1: f.Y(.05), y2: f.Y(.05), stroke: 'var(--c3)', 'stroke-dasharray': '5 4', 'stroke-width': 1.6 }, s); txt(s, f.r, f.Y(.05) - 6, T('ngưỡng 5%', '5% threshold'), { anchor: 'end', size: 11, fill: 'var(--c3s)', wt: 700 });
+  const bw = (f.r - f.l) / vs.length;
+  vs.forEach((v, i) => { const p1 = R.tab.fe[v][2], p2 = R.wild[v].p_wild, x = f.l + i * bw + bw * .18, ww = bw * .28, g = el('g', {}, s);
+    el('rect', { x, y: f.Y(Math.max(p1, .002)), width: ww, height: f.b - f.Y(Math.max(p1, .002)), fill: 'var(--c1)', rx: 3 }, g); txt(g, x + ww / 2, f.Y(Math.max(p1, .002)) - 6, fp(p1), { anchor: 'middle', size: 11, fill: 'var(--ink)' });
+    el('rect', { x: x + ww + 8, y: f.Y(p2), width: ww, height: f.b - f.Y(p2), fill: 'var(--c2)', rx: 3 }, g); txt(g, x + ww * 1.5 + 8, f.Y(p2) - 6, fmt(p2, 3), { anchor: 'middle', size: 11, fill: 'var(--ink)' });
+    txt(g, x + ww + 4, f.b + 18, v, { anchor: 'middle', size: 13, fill: 'var(--ink)', wt: 700 }); anim(g, i * 160, 'rise') });
+  const lg = el('g', {}, s); el('rect', { x: f.l, y: h - 18, width: 12, height: 12, fill: 'var(--c1)', rx: 2 }, lg); txt(lg, f.l + 18, h - 8, T('sai số chuẩn cụm theo ngân hàng', 'bank-clustered SE'), { size: 11 }); el('rect', { x: f.l + 230, y: h - 18, width: 12, height: 12, fill: 'var(--c2)', rx: 2 }, lg); txt(lg, f.l + 248, h - 8, T('wild bootstrap theo năm (G = 6)', 'wild bootstrap by year (G = 6)'), { size: 11 });
+}
 
-function pgb(){var s=document.getElementById("fPgb");s.innerHTML="";var c=clr();var P=by("PGB");var W=640,H=300,L=40,R=16,Tp=18,B=36,vmin=1.5,vmax=4;
-function X(i){return L+(W-L-R)*(i+.5)/6}function Yv(v){return H-B-(H-B-Tp)*(v-vmin)/(vmax-vmin)}
-for(var v=1.5;v<=4.01;v+=.5){el("line",{x1:L,x2:W-R,y1:Yv(v),y2:Yv(v),stroke:c.line,"stroke-width":.7},s);el("text",{x:L-6,y:Yv(v)+4,"text-anchor":"end","font-size":11,fill:c.mute,"font-family":"monospace"},s,v.toFixed(1))}
-var cw=(W-L-R)/6;Y.forEach(function(y,i){if(YR[y][2])el("rect",{x:X(i)-cw/2,y:Tp,width:cw,height:H-B-Tp,fill:c.warn,opacity:.07},s);el("text",{x:X(i),y:H-B+18,"text-anchor":"middle","font-size":11.5,fill:c.ink,"font-family":"monospace"},s,y)});
-var pm="",pp="";Y.forEach(function(y,i){pm+=(i?"L":"M")+X(i)+","+Yv(yMean(y))});P.forEach(function(r,i){pp+=(i?"L":"M")+X(i)+","+Yv(r[2])});
-el("path",{d:pm,fill:"none",stroke:c.mute,"stroke-width":2,"stroke-dasharray":"6 4","class":"an an-fade"},s);
-el("path",{d:pp,fill:"none",stroke:c.acc,"stroke-width":2.8,pathLength:1,"stroke-dasharray":1,"class":"an an-draw",style:"--i:.2"},s);
-P.forEach(function(r,i){el("circle",{cx:X(i),cy:Yv(r[2]),r:4.4,fill:c.acc,"class":"an an-pop",style:"--i:"+(.2+i*.25).toFixed(2)},s);var rk=D.filter(function(q){return q[1]===r[1]}).sort(function(a,b){return b[2]-a[2]}).map(function(q){return q[0]}).indexOf("PGB")+1;
-el("text",{x:X(i),y:Yv(r[2])+(r[1]===2021?22:-11),"text-anchor":"middle","font-size":11.5,fill:c.acc,"font-family":"monospace","font-weight":700,"class":"an an-fade",style:"--i:"+(.35+i*.25).toFixed(2)},s,fmt(r[2],2)+" · #"+rk)});
-el("text",{x:L+4,y:Tp-4,"font-size":11,fill:c.acc,"font-family":"monospace"},s,"— PGB");
-el("text",{x:L+64,y:Tp-4,"font-size":11,fill:c.mute,"font-family":"monospace"},s,"- - "+T("TB 27 ngân hàng","27-bank mean"));
-el("text",{x:W-R,y:Tp-4,"text-anchor":"end","font-size":11,fill:c.warn,"font-family":"monospace"},s,T("nền = năm gắn cờ COVID","shaded = COVID-flagged"));
-var tb=document.querySelector("#tPgb tbody");tb.innerHTML="";var pb=BM.filter(function(b){return b.id==="PGB"})[0];
-[["NIM %","nim"],["CAP %","cap"],["SIZE","size"],["NPL %","npl"]].forEach(function(k){var sm=mean(BM.map(function(b){return b[k[1]]}));tb.insertAdjacentHTML("beforeend","<tr><td class='mono'>"+k[0]+"</td><td class='n'>"+fmt(pb[k[1]],2)+"</td><td class='n'>"+fmt(sm,2)+"</td><td class='n'>"+rank(k[1],"PGB")+"</td></tr>")})}
+/* 11. Forecast RMSE */
+function chRMSE(host) {
+  const w = W0, h = 300, s = svgIn(host, w, h), m = R.rolling_mean, rows = [['naive', T('NIM năm trước', 'Previous-year NIM')], ['fe', 'FEM'], ['pooled', 'Pooled OLS']], f = frame(w, h, [40, 60, 40, 150], 0, 3, 0, 3);
+  axes(s, f, { yt: [], xt: [0, 1, 2, 3], xf: z => fmt(z, 1) }); [1, 2, 3].forEach(v => el('line', { x1: f.X(v), x2: f.X(v), y1: f.t, y2: f.b, stroke: 'var(--grid)' }, s));
+  const rh = (f.b - f.t) / 3; rows.forEach(([k, lab], i) => { const y = f.t + i * rh + 10, g = el('g', {}, s), c = k === 'naive' ? 'var(--c1)' : k === 'fe' ? 'var(--c2)' : 'var(--c3)'; el('rect', { x: f.l, y, width: f.X(m[k]) - f.l, height: rh - 20, rx: 4, fill: c }, g); txt(g, f.l - 10, y + (rh - 20) / 2 + 4, lab, { anchor: 'end', size: 12.5, fill: 'var(--ink)', wt: 600 }); txt(g, f.X(m[k]) + 8, y + (rh - 20) / 2 + 4, fmt(m[k], 2), { size: 12, fill: 'var(--ink)', wt: 700 }); anim(g, i * 150, 'rise') });
+  txt(s, f.l, 22, T('RMSE dự báo ngoài mẫu (cửa sổ mở rộng, 2021–2023; thấp hơn là tốt hơn)', 'Out-of-sample forecast RMSE (expanding window, 2021–2023; lower is better)'), { size: 12, fill: 'var(--ink)', wt: 600 });
+}
 
-function render(){hero();years();banks();corr();forest();pgb()}
-function setLang(l){lang=l;document.documentElement.lang=l;document.getElementById("bl").setAttribute("aria-pressed",l==="en");try{localStorage.setItem("thnn-lang",l)}catch(e){}render()}
-function setTheme(t){document.documentElement.setAttribute("data-theme",t);document.getElementById("bt").setAttribute("aria-pressed",t==="dark");try{localStorage.setItem("thnn-theme",t)}catch(e){}render()}
-document.getElementById("bl").onclick=function(){setLang(lang==="vi"?"en":"vi")};
-document.getElementById("bt").onclick=function(){setTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark")};
-var sl=null,st=null;try{sl=localStorage.getItem("thnn-lang");st=localStorage.getItem("thnn-theme")}catch(e){}
-if(st==="dark")document.documentElement.setAttribute("data-theme","dark");
-document.getElementById("bt").setAttribute("aria-pressed",document.documentElement.getAttribute("data-theme")==="dark");
-if(sl==="en"){lang="en";document.documentElement.lang="en";document.getElementById("bl").setAttribute("aria-pressed","true")}
-render();
-(function(){var links=[].slice.call(document.querySelectorAll(".nav a")),secs=links.map(function(a){return document.querySelector(a.getAttribute("href"))});
-if(!("IntersectionObserver" in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var i=secs.indexOf(e.target);links.forEach(function(l,j){l.classList.toggle("on",i===j)})}})},{rootMargin:"-45% 0px -50% 0px"});secs.forEach(function(s){if(s)io.observe(s)})})();
+/* 12. PGBank vs sample */
+function chPGB(host, v = 'NIM') {
+  const w = W0, h = 360, s = svgIn(host, w, h), d = X.pgb[v], ys = YEARS, vals = ys.map(y => d[y][0]).concat(ys.map(y => d[y][2])), lo = Math.floor(Math.min(...vals) - .5), hi = Math.ceil(Math.max(...vals) + .5);
+  const f = frame(w, h, [44, 50, 46, 46], 2017.6, 2023.4, Math.max(0, lo), hi); axes(s, f, { xt: ys, yd: v === 'SIZE' ? 0 : 1, yl: v + (v === 'SIZE' ? '' : ', %') });
+  const ln = (k, c, dash) => { const p = el('path', { d: 'M' + ys.map(y => f.X(y) + ' ' + f.Y(d[y][k])).join('L'), fill: 'none', stroke: c, 'stroke-width': 3, 'stroke-dasharray': dash || '' }, s); draw(p, 1000, k === 0 ? 0 : 200) };
+  ln(2, 'var(--mut)', '6 5'); ln(0, 'var(--c3)');
+  ys.forEach((y, i) => { const c = el('circle', { cx: f.X(y), cy: f.Y(d[y][0]), r: 6, fill: 'var(--c3)', stroke: 'var(--bg)', 'stroke-width': 2 }, s); const t = txt(s, f.X(y), f.Y(d[y][0]) - 12, '#' + d[y][1], { anchor: 'middle', size: 11, fill: 'var(--c3s)', wt: 700 }); anim(t, 600 + i * 90); tip(c, `PGB ${y}: ${fmt(d[y][0], 2)} · ${T('hạng', 'rank')} ${d[y][1]}/27 · ${T('TB mẫu', 'sample mean')} ${fmt(d[y][2], 2)}`) });
+  txt(s, f.X(2023) + 8, f.Y(d[2023][0]) + 4, 'PGB', { size: 12, fill: 'var(--c3s)', wt: 800 }); txt(s, f.X(2023) + 8, f.Y(d[2023][2]) + 4, T('TB 27 NH', '27-bank mean'), { size: 11 });
+  txt(s, f.l, h - 8, T('Nhãn #: thứ hạng của PGB trong 27 ngân hàng (1 = cao nhất).', 'Label #: PGB’s rank among 27 banks (1 = highest).'), { size: 11 });
+}
 
-(function(){var root=document.documentElement;
-var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-if(rm||!("IntersectionObserver" in window)){root.classList.remove("js");return}
-var pg=document.getElementById("pg"),tk=false;
-function prog(){var h=document.documentElement.scrollHeight-innerHeight;pg.style.transform="scaleX("+(h>0?Math.min(1,scrollY/h):0)+")";tk=false}
-addEventListener("scroll",function(){if(!tk){tk=true;requestAnimationFrame(prog)}},{passive:true});prog();
-var q='.sh,section>.wrap>*:not(.cols):not(.hgrid):not(.three):not(.sh),.hgrid>*,.hgrid>div>*,.cols>div>*,.cols>aside,.three>div,.flow li,footer p';
-var els=[].slice.call(document.querySelectorAll(q)).filter(function(e){return !e.classList.contains("hgrid")});
-var cnt={};[].slice.call(document.querySelectorAll('tbody')).forEach(function(tb){[].slice.call(tb.rows).forEach(function(r,k){r.style.setProperty('--r',Math.min(k,14))})});
-els.forEach(function(e){var par=e.parentNode;var k=par.__k=(par.__k||0);
- if(e.offsetParent!==null||e.matches("li")){par.__k=k+1}
- var d=e.matches(".flow li")?k*.22:Math.min(.5,k*.08);
- e.style.setProperty("--d",d.toFixed(2)+"s");e.classList.add("rv")});
-function count(el){[].slice.call(el.querySelectorAll("b[data-n]")).forEach(function(b){var n=+b.getAttribute("data-n"),t0=null;
- function f(t){if(t0===null)t0=t;var u=Math.min(1,(t-t0)/1100),v=1-Math.pow(1-u,3);b.textContent=Math.round(n*v);if(u<1)requestAnimationFrame(f)}
- b.textContent="0";requestAnimationFrame(f)})}
-var io=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;var e=en.target;e.classList.add("in");io.unobserve(e);
- if(e.matches("figure,.heat"))setTimeout(function(){e.classList.add("done")},4500);
- if(e.matches(".facts"))count(e)})},{threshold:.12,rootMargin:"0px 0px -6% 0px"});
-els.forEach(function(e){io.observe(e)});
-[].slice.call(document.querySelectorAll("figure,.heat")).forEach(function(e){io.observe(e)});
-})();
-</script>
-</body>
-</html>
+/* 13. Robustness: NPL coefficient across specifications */
+function chRobust(host) {
+  const rows = [
+    [T('FEM (chính)', 'FEM (main)'), R.tab.fe.NPL[0], R.tab.fe.NPL[2]],
+    ['REM', R.tab.re.NPL[0], R.tab.re.NPL[2]],
+    [T('FEM + hiệu ứng năm', 'FEM + year effects'), R.twfe.NPL[0], R.twfe.NPL[2]],
+    [T('Winsor hoá 1%', 'Winsorised 1%'), R.winsor.NPL[0], R.winsor.NPL[1]],
+    [T('Bỏ từng NH: nhỏ nhất', 'Leave-one-bank-out: min'), R.lobo_NPL.min[1], R.lobo_NPL.min[2]],
+    [T('Bỏ từng NH: lớn nhất', 'Leave-one-bank-out: max'), R.lobo_NPL.max[1], R.lobo_NPL.max[2]]];
+  const w = W0, h = 330, s = svgIn(host, w, h), f = frame(w, h, [40, 130, 34, 175], -0.26, 0.02, 0, rows.length);
+  axes(s, f, { yt: [], xt: [-0.25, -0.2, -0.15, -0.1, -0.05, 0], xf: z => fmt(z, 2) });
+  el('line', { x1: f.X(0), x2: f.X(0), y1: f.t, y2: f.b, stroke: 'var(--ink)' }, s);
+  const rh = (f.b - f.t) / rows.length; rows.forEach((r, i) => { const y = f.t + rh * (i + .5), g = el('g', {}, s); el('line', { x1: f.X(0), x2: f.X(r[1]), y1: y, y2: y, stroke: 'var(--c3)', 'stroke-width': 2, 'stroke-opacity': .5 }, g); el('circle', { cx: f.X(r[1]), cy: y, r: 6.5, fill: 'var(--c3)' }, g); txt(g, f.l - 10, y + 4, r[0], { anchor: 'end', size: 12, fill: 'var(--ink)' }); txt(g, f.r + 8, y + 4, fsgn(r[1], 3) + ' (p ' + fp(r[2]) + ')', { size: 11 }); anim(g, i * 110, 'rise') });
+  txt(s, f.l, 22, T('Hệ số NPL qua các đặc tả kiểm tra độ vững', 'NPL coefficient across robustness specifications'), { size: 12, fill: 'var(--ink)', wt: 600 });
+}
+
+/* 14. Correlation heatmap */
+function chCorr(host) {
+  const vs = ['NIM', 'CAP', 'SIZE', 'NPL', 'INF', 'GDP', 'COVID'], n = vs.length, w = W0, h = 420, s = svgIn(host, w, h), cs = 50, x0 = 140, y0 = 40;
+  vs.forEach((a, i) => { txt(s, x0 - 10, y0 + i * cs + cs / 2 + 4, a, { anchor: 'end', size: 12, fill: 'var(--ink)', wt: 700 }); txt(s, x0 + i * cs + cs / 2, y0 - 10, a, { anchor: 'middle', size: 11.5, fill: 'var(--ink)', wt: 700 });
+    vs.forEach((b, j) => { if (j > i) return; const v = X.corr[a][b], g = el('g', {}, s), c = v >= 0 ? 'var(--c1)' : 'var(--c3)'; el('rect', { x: x0 + j * cs + 2, y: y0 + i * cs + 2, width: cs - 4, height: cs - 4, rx: 5, fill: i === j ? 'var(--grid)' : c, 'fill-opacity': i === j ? 1 : Math.min(.9, .08 + Math.abs(v)) }, g); txt(g, x0 + j * cs + cs / 2, y0 + i * cs + cs / 2 + 4, fmt(v, 2), { anchor: 'middle', size: 11, fill: Math.abs(v) > .45 && i !== j ? 'var(--onacc)' : 'var(--ink)', wt: 600 , extra: { style: 'stroke:none' } }); anim(g, (i + j) * 30) }) });
+  txt(s, x0, h - 12, T('Tương quan Pearson; 162 quan sát.', 'Pearson correlations; 162 observations.'), { size: 11 });
+}
+
+function renderAll(){const g=id=>document.getElementById(id);chYearDots(g('f1'),{h:400});chBankMeans(g('f2'),'PGB');chWB(g('f3'));chMacro(g('f4'));chCorr(g('f5'));chCoef(g('f6'),{all:true});chBetween(g('f7'),'CAP');chBetween(g('f8'),'SIZE');chBoot(g('f9'));chRMSE(g('f10'));chPGB(g('f11'),'NIM')}
+const root=document.documentElement;
+function setLang(l){LANG=l;root.lang=l;try{localStorage.setItem('nim_lang',l)}catch(_){}document.querySelectorAll('#lg [data-l]').forEach(s=>s.className=s.dataset.l===l?'on':'off');document.title=l==='en'?'Determinants of NIM in Vietnamese banks, 2018–2023 · Report':'Yếu tố tác động đến NIM ngân hàng Việt Nam, 2018–2023 · Báo cáo';renderAll()}
+document.getElementById('lg').onclick=()=>setLang(LANG==='en'?'vi':'en');
+const th=document.getElementById('th'),isD=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;function ic(){th.textContent=isD()?'☀':'☾'}
+try{const t=localStorage.getItem('nim_theme');if(t)root.dataset.theme=t}catch(_){}ic();th.onclick=()=>{root.dataset.theme=isD()?'light':'dark';try{localStorage.setItem('nim_theme',root.dataset.theme)}catch(_){}ic()};
+const ls=[...document.querySelectorAll('#nav a')],ss=ls.map(a=>document.querySelector(a.getAttribute('href')));addEventListener('scroll',()=>{let k=0;ss.forEach((s,i)=>{if(s.offsetTop<=scrollY+120)k=i});ls.forEach((a,i)=>a.classList.toggle('on',i===k))},{passive:true});
+setLang(LANG);</script></body></html>
