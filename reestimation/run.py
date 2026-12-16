@@ -1,7 +1,7 @@
-"""Bank NIM practicum (27 banks, 2018-2023): corrected re-estimation.
+"""Determinants of bank NIM, 27 Vietnamese listed banks, 2018-2023.
 
-Usage:  python run.py --data <path-to-xlsx> [--out results]
-The raw workbook is NOT shipped with this repository (see README, "Data").
+Usage:  python run.py [--data ../data/panel_27_banks_2018_2023_clean.xlsx] [--out results]
+Reproduces every table and figure of the report from the cleaned panel in data/.
 """
 import argparse, itertools, json, os, sys, warnings, unicodedata as U
 from pathlib import Path
@@ -15,21 +15,18 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 from panelkit import *  # noqa  (panel diagnostics + robust inference helpers)
 warnings.filterwarnings("ignore")
 pd.set_option("display.width", 200)
-ap = argparse.ArgumentParser(); ap.add_argument("--data", required=True); ap.add_argument("--kltn-data", default=None, help="thesis workbook (only used to back-fill NPL missing values)"); ap.add_argument("--out", default="results")
+ap = argparse.ArgumentParser(); ap.add_argument("--data", default=str(Path(__file__).resolve().parent.parent/"data"/"panel_27_banks_2018_2023_clean.xlsx")); ap.add_argument("--out", default="results")
 args = ap.parse_args(); OUT = Path(args.out); OUT.mkdir(exist_ok=True, parents=True); (OUT/"figures").mkdir(exist_ok=True)
 
-a = pd.read_excel(args.data); a.columns = [c.strip() for c in a.columns]
-k = pd.read_excel(args.kltn_data, sheet_name="Full"); k.columns = [c.strip() for c in k.columns]
-a['covid_txt']=a.COVID.map(lambda s:U.normalize('NFC',s)=='Có')
-a['COVID']=a.Year.isin([2020,2021,2022]).astype(float)       # correct
-a['COVID_data']=a.covid_txt.astype(float)                    # label as stored in file (2019-2022)
-a['COVID_2021']=a.Year.isin([2020,2021]).astype(float)
-a=a.rename(columns={'ID':'bank','Year':'year'})
-# NPL zeros -> use KLTN file (flag)
-kk=k.rename(columns={'ID':'bank','Year':'year'})[['bank','year','NPL']].rename(columns={'NPL':'NPLk'})
-a=a.merge(kk,on=['bank','year'],how='left')
-zero=a.NPL==0; print('zeros',zero.sum())
-a['NPL_raw']=a.NPL; a.loc[zero,'NPL']=a.loc[zero,'NPLk']
+# Cleaned panel (see data/README): COVID = 1 for 2020-2022; COVID_source = flag as stored in the source table (2019-2022);
+# NPL_imputed = 1 where a zero in the source table was replaced from financial statements.
+a = pd.read_excel(args.data)
+a['COVID'] = a.COVID.astype(float)
+a['COVID_data'] = a.COVID_source.astype(float)
+a['covid_txt'] = a.COVID_source.astype(bool)
+a['COVID_2021'] = a.year.isin([2020, 2021]).astype(float)
+zero = a.NPL_imputed == 1
+a['NPL_raw'] = a.NPL.where(~zero, 0.0)   # values as stored in the source table (zeros)
 a['lnA']=a.SIZE*np.log(2)    # SIZE is log2
 xs=['NPL','SIZE','CAP','INF','GDP','COVID']; bankv=['NPL','SIZE','CAP']; mac=['INF','GDP','COVID']
 out={}
@@ -51,7 +48,7 @@ out['mundlak']=mundlak_test(P,'NIM',xs); out['wool']=wooldridge_ar(P,'NIM',xs)
 out['mwald']=modified_wald(f.fe.resids,len(xs)); out['cd_fe']=pesaran_cd(f.fe.resids,min_overlap=4); out['cd_tw']=pesaran_cd(f.twfe.resids,min_overlap=4)
 out['vif']=vif_table(P,xs).round(2).to_dict()
 for kx in ['F','BP','hausman','mundlak','wool','mwald','cd_fe','cd_tw','vif']: print(kx,out[kx])
-# Stata-coding reproduction of paper as-is data (NPL raw zeros)
+# Comparison specification: source coding of COVID (1 = yes, 2 = no) and NPL zeros as recorded
 a2=a.copy(); a2['COVID_s']=a2.covid_txt.map({True:1.0,False:2.0}); a2['NPL']=a2.NPL_raw
 P2=make_panel(a2,'bank','year',['NIM','NPL','SIZE','CAP','INF','GDP','COVID_s'])
 f2=fit_models(P2,'NIM',['NPL','SIZE','CAP','INF','GDP','COVID_s'])
@@ -135,4 +132,4 @@ out['dyn']={'pooled_rho':float(rp.params['L']),'fe_rho':float(rf.params['L']),'f
 ro=rolling_origin_eval(P,'NIM',bankv+['INF','GDP','COVID'],2021); print(ro); out['rolling']=ro.round(4).to_dict(); out['rolling_mean']=ro.mean().round(4).to_dict(); print(ro.mean())
 
 
-json.dump(out, open(OUT/'thnn_results.json','w'), indent=1, default=float)
+json.dump(out, open(OUT/'nim_results.json','w'), indent=1, default=float)
