@@ -170,7 +170,7 @@ figure svg circle{transition:r .15s}
 .js .rv.in{transform:none!important}
 .kv b span{font:inherit!important;display:inline!important;color:inherit!important;margin:0!important}
 aside.note .kv b{display:inline;font:600 26px/1 var(--serif);letter-spacing:-.01em;color:var(--ink);text-transform:none;margin:0}
-aside.note{position:sticky;top:72px}
+aside.note{position:static}html,body{overflow-x:clip}
 .kv{display:grid;gap:14px;margin-top:4px}
 .kv div{border-top:1px solid var(--line);padding-top:10px}
 .kv b{display:inline;font:600 26px/1 var(--serif);letter-spacing:-.01em;color:var(--ink);text-transform:none;margin:0}
@@ -243,7 +243,7 @@ td.em{font-weight:700}
 <ol class="rq en"><li>Which factors affect the NIM of Vietnamese commercial banks?</li><li>How large is each effect?</li><li>Where does PGBank stand relative to the sector, and what do the results imply for management?</li></ol>
 <h3><span class="vi">Sáu giả thuyết và dấu kỳ vọng</span><span class="en">Six hypotheses and expected signs</span></h3>
 <div class="tw"><table><thead><tr><th>#</th><th><span class="vi">Biến</span><span class="en">Variable</span></th><th class="n"><span class="vi">Kỳ vọng</span><span class="en">Expected</span></th><th><span class="vi">Lập luận</span><span class="en">Rationale</span></th></tr></thead><tbody>
-<tr><td>H1</td><td class="mono">NPL</td><td class="n sgn">−</td><td><span class="vi">Nợ xấu làm giảm tài sản sinh lãi và tăng chi phí dự phòng.</span><span class="en">Bad loans reduce earning assets and raise provisioning costs.</span></td></tr>
+<tr><td>H1</td><td class="mono">NPL</td><td class="n sgn">−</td><td><span class="vi">Nợ xấu ngừng ghi nhận lãi dự thu, làm giảm thu nhập lãi.</span><span class="en">Bad loans stop accruing interest, which lowers interest income.</span></td></tr>
 <tr><td>H2</td><td class="mono">SIZE</td><td class="n sgn">+</td><td><span class="vi">Lợi thế quy mô và chi phí huy động thấp hơn.</span><span class="en">Scale economies and cheaper funding.</span></td></tr>
 <tr><td>H3</td><td class="mono">CAP</td><td class="n sgn">+</td><td><span class="vi">Vốn chủ sở hữu có chi phí cao hơn, được bù đắp qua biên lãi.</span><span class="en">Equity is costlier funding, recovered through margins.</span></td></tr>
 <tr><td>H4</td><td class="mono">INF</td><td class="n sgn">±</td><td><span class="vi">Lạm phát có thể đẩy lãi suất cho vay lên hoặc làm tăng chi phí huy động và rủi ro tín dụng.</span><span class="en">Inflation may lift lending rates or raise funding costs and credit risk.</span></td></tr>
@@ -253,7 +253,7 @@ td.em{font-weight:700}
 </div>
 <aside class="note a"><b><span class="vi">Kết quả chính</span><span class="en">Main findings</span></b>
 <div class="kv">
-<div><b><span class="vi">−0,055</span><span class="en">−0.055</span></b><span class="vi">NIM thay đổi khi nợ xấu tăng 1 điểm % (FEM, p &lt; 0,001); vững qua mọi kiểm tra.</span><span class="en">Change in NIM per 1-pp rise in NPL (FEM, p &lt; 0.001); robust to every check.</span></div>
+<div><b><span class="vi">−0,055</span><span class="en">−0.055</span></b><span class="vi">NIM thay đổi khi nợ xấu tăng 1 điểm % (FEM, p &lt; 0,001); vững trong mọi đặc tả có hiệu ứng ngân hàng.</span><span class="en">Change in NIM per 1-pp rise in NPL (FEM, p &lt; 0.001); robust in every specification with bank effects.</span></div>
 <div><b><span class="vi">+0,21</span><span class="en">+0.21</span></b><span class="vi">NIM khi tổng tài sản tăng gấp đôi (FEM, p = 0,072).</span><span class="en">NIM per doubling of total assets (FEM, p = 0.072).</span></div>
 <div><b><span class="vi">+0,32</span><span class="en">+0.32</span></b><span class="vi">Hệ số CAP giữa các ngân hàng (p = 0,001); trong từng ngân hàng không có ý nghĩa.</span><span class="en">Between-bank CAP coefficient (p = 0.001); insignificant within banks.</span></div>
 <div><b><span class="vi">+0,21</span><span class="en">+0.21</span></b><span class="vi">NIM giai đoạn 2020–2022 so với các năm khác (p bootstrap = 0,014), trái kỳ vọng.</span><span class="en">NIM in 2020–2022 versus other years (bootstrap p = 0.014), contrary to expectation.</span></div>
@@ -403,8 +403,8 @@ td.em{font-weight:700}
 </tbody></table></div>
 </div>
 </div>
-<div class="vi"><p>Hệ số NPL âm và có ý nghĩa trong mọi đặc tả. SIZE và CAP nhạy cảm với việc thêm hiệu ứng năm, cho thấy biến động của hai biến này trong từng ngân hàng chủ yếu là xu hướng chung theo thời gian. Hệ số COVID dương với mọi cửa sổ thời gian. Với dự báo cửa sổ mở rộng, FEM kém hơn dự báo bằng NIM năm trước: mô hình phù hợp để giải thích khác biệt hơn là dự báo NIM năm sau.</p></div>
-<div class="en"><p>The NPL coefficient is negative and significant in every specification. SIZE and CAP are sensitive to year effects, indicating that their within-bank variation is largely a common time trend. The COVID coefficient is positive under every window. In an expanding-window forecast, the FEM does worse than last year’s NIM: the model is suited to explaining differences rather than forecasting next year’s NIM.</p></div>
+<div class="vi"><p>Hệ số NPL âm và có ý nghĩa trong mọi đặc tả có hiệu ứng ngân hàng; giữa các ngân hàng (trung bình 6 năm), hệ số không có ý nghĩa. SIZE và CAP nhạy cảm với việc thêm hiệu ứng năm, cho thấy biến động của hai biến này trong từng ngân hàng chủ yếu là xu hướng chung theo thời gian. Hệ số COVID dương với mọi cửa sổ thời gian. Với dự báo cửa sổ mở rộng, FEM kém hơn dự báo bằng NIM năm trước: mô hình phù hợp để giải thích khác biệt hơn là dự báo NIM năm sau.</p></div>
+<div class="en"><p>The NPL coefficient is negative and significant in every specification with bank effects; between banks (six-year means) it is not significant. SIZE and CAP are sensitive to year effects, indicating that their within-bank variation is largely a common time trend. The COVID coefficient is positive under every window. In an expanding-window forecast, the FEM does worse than last year’s NIM: the model is suited to explaining differences rather than forecasting next year’s NIM.</p></div>
 </div>
 </div></div></section>
 
@@ -436,14 +436,14 @@ td.em{font-weight:700}
 <div class="sh"><span class="sn">07</span><h2><span class="vi">Thảo luận và hàm ý</span><span class="en">Discussion and implications</span></h2></div>
 <div class="three">
 <div class="a"><h3 style="margin-top:0;font-size:17px"><span class="vi">Chất lượng tài sản</span><span class="en">Asset quality</span></h3>
-<p class="vi">Nợ xấu là yếu tố duy nhất vừa vững qua mọi kiểm tra vừa nằm trong tầm kiểm soát của ngân hàng. Quản trị rủi ro tín dụng và xử lý nợ xấu có tác động trực tiếp đến biên lãi. Mẫu có giá trị ngoại lệ (NVB 2022–2023), nên độ lớn hệ số cần đọc cùng kết quả winsor hoá.</p>
-<p class="en">Bad loans are the only factor that is both robust to every check and within a bank’s control. Credit-risk management and bad-debt resolution bear directly on margins. The sample has outliers (NVB 2022–2023), so magnitudes should be read alongside the winsorised results.</p></div>
+<p class="vi">Nợ xấu là yếu tố duy nhất vừa vững trong mọi đặc tả có hiệu ứng ngân hàng vừa nằm trong tầm kiểm soát của ngân hàng. NIM được tính trước chi phí dự phòng, nên ảnh hưởng của nợ xấu đến lợi nhuận lớn hơn mức mà hệ số này cho thấy. Mẫu có giá trị ngoại lệ (NVB 2022–2023), nên độ lớn hệ số cần đọc cùng kết quả winsor hoá.</p>
+<p class="en">Bad loans are the only factor that is both robust in every specification with bank effects and within a bank’s control. NIM is measured before provisions, so the effect of bad loans on profit is larger than this coefficient shows. The sample has outliers (NVB 2022–2023), so magnitudes should be read alongside the winsorised results.</p></div>
 <div><h3 style="margin-top:0;font-size:17px"><span class="vi">Quy mô và vốn chủ</span><span class="en">Size and equity</span></h3>
 <p class="vi">Ngân hàng lớn hơn và có vốn chủ cao hơn có NIM cao hơn khi so sánh với nhau, nhưng tăng vốn hoặc tăng quy mô trong ngắn hạn không đi kèm NIM cao hơn tương ứng. Khác biệt này có thể phản ánh mô hình kinh doanh, cơ cấu khách hàng và lợi thế thương hiệu, là những yếu tố cần thời gian để xây dựng.</p>
 <p class="en">Larger and better-capitalised banks have higher NIM when compared with each other, but short-run growth in capital or assets is not matched by a higher NIM. The gap may reflect business models, client mix and franchise value, which take time to build.</p></div>
 <div class="w"><h3 style="margin-top:0;font-size:17px"><span class="vi">Vĩ mô và COVID-19</span><span class="en">Macro and COVID-19</span></h3>
-<p class="vi">NIM tăng trong giai đoạn 2020–2022, phù hợp với chi phí huy động giảm khi lãi suất điều hành được hạ và các khoản cơ cấu nợ chưa phải trích lập đầy đủ. Với sáu năm dữ liệu, các hệ số vĩ mô nên được đọc như mô tả giai đoạn hơn là tham số ổn định.</p>
-<p class="en">NIM rose in 2020–2022, consistent with lower funding costs as policy rates were cut and with restructured loans not yet fully provisioned. With six years of data, macro coefficients describe the period rather than stable parameters.</p></div>
+<p class="vi">NIM tăng trong giai đoạn 2020–2022, phù hợp với chi phí huy động giảm khi lãi suất điều hành được hạ. Với sáu năm dữ liệu, các hệ số vĩ mô nên được đọc như mô tả giai đoạn hơn là tham số ổn định.</p>
+<p class="en">NIM rose in 2020–2022, consistent with lower funding costs as policy rates were cut. With six years of data, macro coefficients describe the period rather than stable parameters.</p></div>
 </div>
 <div class="bx" style="margin-top:30px"><h3><span class="vi">Hàm ý quản trị</span><span class="en">Management implications</span></h3>
 <ul class="pts vi"><li>Ưu tiên quản trị rủi ro tín dụng và xử lý nợ xấu, vì đây là kênh tác động vững nhất đến NIM.</li><li>Mở rộng quy mô đi kèm hiệu quả chi phí huy động; tăng tài sản đơn thuần không đảm bảo biên lãi cao hơn trong ngắn hạn.</li><li>Củng cố vốn chủ sở hữu như lợi thế dài hạn (giữ lại lợi nhuận, phát hành có cân nhắc).</li><li>Theo dõi chu kỳ lãi suất và chính sách tiền tệ khi lập kế hoạch biên lãi.</li></ul>
@@ -458,8 +458,8 @@ td.em{font-weight:700}
 <p class="vi">Trên 162 quan sát của 27 ngân hàng giai đoạn 2018–2023, nợ xấu là yếu tố giải thích NIM vững nhất (H1 được ủng hộ). Quy mô có tác động dương (H2, ở mức 10% trong FEM và 1% trong REM); vốn chủ sở hữu chỉ giải thích khác biệt giữa các ngân hàng (H3 ủng hộ một phần); lạm phát chưa có kết luận (H4); tăng trưởng GDP và giai đoạn COVID-19 đi kèm NIM cao hơn, trái với H5 và H6.</p>
 <p class="en">Across 162 observations of 27 banks over 2018–2023, bad loans are the most robust determinant of NIM (H1 supported). Size has a positive effect (H2, at 10% in the FEM and 1% in REM); equity explains only cross-bank differences (H3 partly supported); inflation is inconclusive (H4); GDP growth and the COVID-19 period go with higher NIM, contrary to H5 and H6.</p>
 <h3><span class="vi">Hạn chế</span><span class="en">Limitations</span></h3>
-<ol class="rq vi"><li>Mẫu gồm 27 trên 33 ngân hàng niêm yết và chỉ sáu năm; ngân hàng nước ngoài và liên doanh không thuộc phạm vi.</li><li>INF, GDP và COVID chỉ có sáu giá trị nên hiệu ứng vĩ mô được nhận diện yếu.</li><li>COVID là một biến giả, không tách được các kênh tác động (lãi suất, nợ cơ cấu, tăng trưởng tín dụng).</li><li>Kết quả là quan hệ thống kê, không phải tác động nhân quả; NIM có tính ổn định cao nên mô hình động là hướng mở rộng.</li></ol>
-<ol class="rq en"><li>27 of 33 listed banks over six years; foreign and joint-venture banks are out of scope.</li><li>INF, GDP and COVID take six values, so macro effects are weakly identified.</li><li>COVID is a single dummy and cannot separate channels (rates, restructured loans, credit growth).</li><li>Results are associations, not causal effects; NIM is highly persistent, so a dynamic model is a natural extension.</li></ol>
+<ol class="rq vi"><li>Mẫu gồm 27 trên 33 ngân hàng niêm yết và chỉ sáu năm; ngân hàng nước ngoài và liên doanh không thuộc phạm vi.</li><li>INF, GDP và COVID chỉ có sáu giá trị; ba biến này chỉ để lại hai bậc tự do ở cấp năm, nên giá trị p bootstrap của COVID (0,014) cần được đọc thận trọng.</li><li>COVID là một biến giả, không tách được các kênh tác động (lãi suất, nợ cơ cấu, tăng trưởng tín dụng).</li><li>Kết quả là quan hệ thống kê, không phải tác động nhân quả; NIM có tính ổn định cao nên mô hình động là hướng mở rộng.</li></ol>
+<ol class="rq en"><li>27 of 33 listed banks over six years; foreign and joint-venture banks are out of scope.</li><li>INF, GDP and COVID take only six values; the three variables leave two degrees of freedom at year level, so the bootstrap p-value of COVID (0.014) should be read with caution.</li><li>COVID is a single dummy and cannot separate channels (rates, restructured loans, credit growth).</li><li>Results are associations, not causal effects; NIM is highly persistent, so a dynamic model is a natural extension.</li></ol>
 </div>
 <aside class="note a"><b><span class="vi">Kỹ thuật sử dụng</span><span class="en">Techniques used</span></b>
 <span class="vi">Xây dựng và làm sạch dữ liệu bảng; chọn mô hình bằng chuỗi kiểm định; chẩn đoán phần dư; suy luận với sai số cụm và wild cluster bootstrap; kiểm tra độ vững; tách khác biệt giữa và trong từng ngân hàng; phân tích vị thế một ngân hàng trong ngành.</span>
@@ -471,17 +471,9 @@ td.em{font-weight:700}
 <div class="sh"><span class="sn">A</span><h2><span class="vi">Phụ lục · Chuẩn bị dữ liệu và tái lập kết quả</span><span class="en">Appendix · Data preparation and reproducibility</span></h2></div>
 <div class="cols">
 <div>
-<div class="vi"><p>Bộ dữ liệu được chuẩn hoá trước khi ước lượng: (1) COVID được mã hoá 0/1, bằng 1 cho giai đoạn 2020–2022; (2) ba giá trị NPL ghi nhận bằng 0 (BVB 2018, VAB 2018 và 2019) được thay bằng số liệu từ báo cáo tài chính (2,06%; 2,46%; 2,37%); (3) SIZE giữ ở thang log₂ tổng tài sản. Bảng dưới so sánh ước lượng FGLS ban đầu của đề tài với FEM của báo cáo này. Hai đặc tả cùng dấu với NPL và SIZE; khác biệt lớn nhất ở CAP, do FGLS không kiểm soát đặc điểm riêng của từng ngân hàng.</p></div>
-<div class="en"><p>The dataset was standardised before estimation: (1) COVID is coded 0/1, equal to 1 for 2020–2022; (2) three NPL values recorded as zero (BVB 2018, VAB 2018 and 2019) are replaced with figures from financial statements (2.06%, 2.46%, 2.37%); (3) SIZE is kept as log₂ total assets. The table compares the study’s initial FGLS estimates with this report’s FEM. Both agree in sign on NPL and SIZE; the largest difference is CAP, because FGLS does not control for bank-specific characteristics.</p></div>
-<div class="tw"><table><thead><tr><th><span class="vi">Biến</span><span class="en">Variable</span></th><th class="n"><span class="vi">FGLS ban đầu</span><span class="en">Initial FGLS</span></th><th class="n"><span class="vi">Thống kê</span><span class="en">Statistic</span></th><th class="n"><span class="vi">FEM (báo cáo này)</span><span class="en">FEM (this report)</span></th></tr></thead><tbody>
-<tr><td class="mono">CAP</td><td class="n"><span class="vi">+0,185</span><span class="en">+0.185</span></td><td class="n">z = <span class="vi">7,06</span><span class="en">7.06</span></td><td class="n"><span class="vi">+0,038</span><span class="en">+0.038</span></td></tr>
-<tr><td class="mono">SIZE</td><td class="n"><span class="vi">+0,294</span><span class="en">+0.294</span></td><td class="n">z = <span class="vi">6,21</span><span class="en">6.21</span></td><td class="n"><span class="vi">+0,207</span><span class="en">+0.207</span><sup>*</sup></td></tr>
-<tr><td class="mono">NPL</td><td class="n"><span class="vi">−0,052</span><span class="en">−0.052</span></td><td class="n">z = <span class="vi">−4,29</span><span class="en">−4.29</span></td><td class="n"><span class="vi">−0,055</span><span class="en">−0.055</span><sup>***</sup></td></tr>
-<tr><td class="mono">INF</td><td class="n"><span class="vi">−0,053</span><span class="en">−0.053</span></td><td class="n">p = <span class="vi">0,249</span><span class="en">0.249</span></td><td class="n"><span class="vi">−0,105</span><span class="en">−0.105</span><sup>**</sup></td></tr>
-<tr><td class="mono">GDP</td><td class="n"><span class="vi">+0,031</span><span class="en">+0.031</span></td><td class="n">p = <span class="vi">0,010</span><span class="en">0.010</span></td><td class="n"><span class="vi">+0,063</span><span class="en">+0.063</span><sup>***</sup></td></tr>
-<tr><td class="mono">COVID</td><td class="n"><span class="vi">+0,128</span><span class="en">+0.128</span></td><td class="n">p = <span class="vi">0,044</span><span class="en">0.044</span></td><td class="n"><span class="vi">+0,209</span><span class="en">+0.209</span><sup>***</sup></td></tr>
-</tbody></table></div>
-<p class="cap"><span class="vi">FGLS ban đầu dùng biến COVID gồm cả năm 2019; hệ số trình bày theo quy ước 1 = năm COVID.</span><span class="en">The initial FGLS used a COVID flag that included 2019; the coefficient is shown with 1 = COVID year.</span></p>
+<div class="vi"><p>Bộ dữ liệu được chuẩn hoá trước khi ước lượng: (1) COVID được mã hoá 0/1, bằng 1 cho giai đoạn 2020–2022; (2) ba giá trị NPL ghi nhận bằng 0 (BVB 2018, VAB 2018 và 2019) được thay bằng số liệu từ báo cáo tài chính (2,06%; 2,46%; 2,37%); (3) SIZE giữ ở thang log₂ tổng tài sản.</p></div>
+<div class="en"><p>The dataset was standardised before estimation: (1) COVID is coded 0/1, equal to 1 for 2020–2022; (2) three NPL values recorded as zero (BVB 2018, VAB 2018 and 2019) are replaced with figures from financial statements (2.06%, 2.46%, 2.37%); (3) SIZE is kept as log₂ total assets.</p></div>
+
 <h3><span class="vi">Tài liệu tham khảo</span><span class="en">References</span></h3>
 <ol class="refs">
 <li>Angbazo, L. (1997). Commercial bank net interest margins, default risk, interest-rate risk, and off-balance sheet banking. <i>Journal of Banking &amp; Finance</i>, 21(1), 55–87.</li>
@@ -629,5 +621,6 @@ els.forEach(function(e){io.observe(e)});
 })();
 
 </script>
-</body>
+<script id="homelink">(function(){var b=document.querySelector('header .brand,.bar .brand');if(!b)return;function go(e){if(e.type==='keydown'&&e.key!=='Enter')return;e.preventDefault();location.href='../index.html'}
+b.style.cursor='pointer';b.setAttribute('title','Trang tổng quan · Overview');if(b.tagName==='A')b.setAttribute('href','../index.html');else{b.setAttribute('role','link');b.tabIndex=0;b.addEventListener('keydown',go)}b.addEventListener('click',go)})()</script></body>
 </html>
