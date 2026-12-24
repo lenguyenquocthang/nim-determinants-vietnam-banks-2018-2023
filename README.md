@@ -16,7 +16,7 @@ Pooled OLS, fixed effects (FEM) and random effects (REM). The F test ($F=24.07$)
 ## Results (FEM, bank-clustered SE)
 | Variable | Expected | Coef. | p | Bootstrap p | Reading |
 |---|---|---|---|---|---|
-| NPL | − | −0.055 | <0.001 | – | supported; robust in every specification |
+| NPL | − | −0.055 | <0.001 | – | supported; robust in every specification with bank effects |
 | SIZE | + | +0.207 | 0.072 | – | supported; between-bank effect +0.454 (p = 0.001) |
 | CAP | + | +0.038 | 0.720 | – | partly supported: between-bank +0.317 (p = 0.001), not within |
 | INF | ± | −0.105 | 0.019 | 0.103 | inconclusive |
