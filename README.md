@@ -2,7 +2,7 @@
 
 Panel study of the net interest margin (NIM) of **27 listed Vietnamese joint-stock commercial banks, 2018–2023 (162 bank-years)**, with a PGBank case. Part of my [quant portfolio](https://github.com/lenguyenquocthang/quant-portfolio); a related study is [nim-determinants-vietnam-banks](https://github.com/lenguyenquocthang/nim-determinants-vietnam-banks).
 
-**Pages:** [Landing](https://lenguyenquocthang.github.io/nim-determinants-vietnam-banks-2018-2023/) · [Scroll presentation](https://lenguyenquocthang.github.io/nim-determinants-vietnam-banks-2018-2023/presentation/) · [Research report](https://lenguyenquocthang.github.io/nim-determinants-vietnam-banks-2018-2023/report/)
+**Pages:** [Landing](https://lenguyenquocthang.github.io/nim-determinants-vietnam-banks-2018-2023/) · [Presentation](https://lenguyenquocthang.github.io/nim-determinants-vietnam-banks-2018-2023/presentation/) · [Research report](https://lenguyenquocthang.github.io/nim-determinants-vietnam-banks-2018-2023/report/)
 
 ## Specification
 
@@ -35,7 +35,7 @@ Within $R^2$ = 0.20. A typical within-bank NPL movement (SD 2.15 pp) corresponds
 ## Repository
 | Path | Content |
 |---|---|
-| `presentation/` | Scroll presentation (VI/EN, light/dark) |
+| `presentation/` | Presentation (Vietnamese/English) |
 | `report/` | Research report (VI/EN) with a data appendix |
 | `data/` | Cleaned 27 × 6 panel and variable notes |
 | `code/` | Python code reproducing every table and figure |
