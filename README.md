@@ -17,7 +17,7 @@ Pooled OLS, fixed effects (FEM) and random effects (REM). The F test ($F=24.07$)
 | Variable | Expected | Coef. | p | Bootstrap p | Reading |
 |---|---|---|---|---|---|
 | NPL | − | −0.055 | <0.001 | – | supported; robust in every specification with bank effects |
-| SIZE | + | +0.207 | 0.072 | – | supported; between-bank effect +0.454 (p = 0.001) |
+| SIZE | + | +0.207 | 0.072 | – | supported at 10%; between banks +0.454 (p = 0.001) |
 | CAP | + | +0.038 | 0.720 | – | partly supported: between-bank +0.317 (p = 0.001), not within |
 | INF | ± | −0.105 | 0.019 | 0.103 | inconclusive |
 | GDP | − | +0.063 | <0.001 | 0.084 | opposite sign |
@@ -27,8 +27,10 @@ Within $R^2$ = 0.20. A typical within-bank NPL movement (SD 2.15 pp) corresponds
 
 **PGBank:** mean NIM 2.73% vs 3.26% (rank 18/27), second-smallest balance sheet, equity ratio rank 6, NPL rank 3; below the sector mean in all six years.
 
+**Relation to the 2013–2023 study.** The [companion study](https://github.com/lenguyenquocthang/nim-determinants-vietnam-banks) covers the same banks over 11 years. There equity is also significant within banks, and the COVID coefficient is not significant under year-level inference (p = 0.316), so the six-year COVID result should not be read as a pandemic effect.
+
 ## Limitations
-27 of 33 listed banks, six years; macro variables take six values each, so their effects are weakly identified; COVID is a single dummy; associations, not causal effects.
+27 banks, six years; macro variables take six values each, so their effects are weakly identified; COVID is a single dummy; associations, not causal effects.
 
 ## Repository
 | Path | Content |
@@ -36,11 +38,11 @@ Within $R^2$ = 0.20. A typical within-bank NPL movement (SD 2.15 pp) corresponds
 | `presentation/` | Scroll presentation (VI/EN, light/dark) |
 | `report/` | Research report (VI/EN) with a data appendix |
 | `data/` | Cleaned 27 × 6 panel and variable notes |
-| `reestimation/` | Python code reproducing every table and figure |
+| `code/` | Python code reproducing every table and figure |
 | `SUMMARY.md` | One-page summary |
 
 ```bash
-cd reestimation && pip install -r requirements.txt
+cd code && pip install -r requirements.txt
 python run.py            # reads ../data/panel_27_banks_2018_2023_clean.xlsx, writes results/nim_results.json
 python make_figures.py
 ```
